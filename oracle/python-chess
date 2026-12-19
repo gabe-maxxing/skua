@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+import sys
+import chess
+
+for move in sorted(m.uci() for m in chess.Board(sys.argv[1]).legal_moves):
+    print(move)

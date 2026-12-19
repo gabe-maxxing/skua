@@ -1,0 +1,9 @@
+Linux 6.18.64 x86_64
+Architecture:                            x86_64
+Model name:                              AMD EPYC 9V45 96-Core Processor
+5
+400000 100000
+17179869184
+5.3.0
+3.17.2
+Python 3.12.14

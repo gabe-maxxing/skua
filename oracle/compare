@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Both programs take one FEN argument and emit one UCI move per line."""
+from pathlib import Path
+import subprocess
+import sys
+
+
+def moves(command, fen):
+    output = subprocess.check_output([command, fen], text=True)
+    return output.splitlines()
+
+
+if len(sys.argv) != 3:
+    sys.exit("usage: oracle/compare ORACLE CORPUS")
+engine = Path(__file__).resolve().with_name("legal")
+count = 0
+for fen in Path(sys.argv[2]).read_text().splitlines():
+    if not fen.strip() or fen.startswith("#"):
+        continue
+    actual = moves(engine, fen)
+    expected = sorted(moves(sys.argv[1], fen))
+    if actual != expected:
+        sys.exit(f"{fen}\nengine {actual}\noracle {expected}")
+    count += 1
+if not count:
+    sys.exit("empty corpus")
+print(f"{count} positions agree")

@@ -1,4 +1,6 @@
 opam-version: "2.0"
+homepage: "https://github.com/gabe-maxxing/algorab"
+bug-reports: "https://github.com/gabe-maxxing/algorab/issues"
 synopsis: "Legal chess moves and perft experiments"
 maintainer: "gabe-maxxing"
 authors: ["Gabriel"]

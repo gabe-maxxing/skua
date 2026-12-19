@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+dune build bench/measure.exe
+echo layout,run,nodes,seconds,nodes_per_second,words_per_node,gc_ns,peak_kib
+for layout in boxed split; do
+  _build/default/bench/measure.exe "$layout"
+done
