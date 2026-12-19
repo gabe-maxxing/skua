@@ -20,6 +20,9 @@ Read [the handoff](docs/START-HERE.md) and [evidence ledger](docs/CLAIMS.md) fir
   GC pauses and avoidable I/O. Identify a cheaper alternative and its trade-off.
   Preserve behaviour. Use the [measurement guide](bench/README.md) and record
   negative results. Keep perft, search and playing strength distinct.
+- For search and data structures, review [Knuth–Moore and pattern matching](docs/research/ALGORITHMS.md).
+  State which invariant permits skipping work and what the index costs to build
+  and maintain. Keep exhaustive perft as the control.
 - For a rule change, name the invariant and an independent counterexample test.
   Use the [proof plan](proofs/README.md) to scope claims. A green build alone
   does not establish a theorem.

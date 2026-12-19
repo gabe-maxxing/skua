@@ -21,6 +21,7 @@ are designs. A research note does not authorise implementation.
 | Inspect OCaml code generation | [Assembly replay](performance/COMPILER.md) → [Experiment 001](../experiments/001-64th-bit/README.md) → [new experiment outline](../experiments/TEMPLATE.md) |
 | Check a proposed proof | [Proof plan](../proofs/README.md) → [contracts](../proofs/CONTRACTS.md) → [finite counterexample test](../proofs/TOGGLE-CHECK.md) → [toolchain choices](../proofs/TOOLCHAINS.md) |
 | Ask Claude for independent review | [Claude instructions](../CLAUDE.md) → [Review procedure](agents/REVIEW.md) → [prompts and handoff](agents/PROMPTS.md) |
+| Study pruning and bit-parallel matching | [Knuth–Moore path counts and attack masks](research/ALGORITHMS.md) |
 | Research later phases | [Strategy language](../lang/DESIGN.md) → [specialists](research/SPECIALISTS.md) → [Stockfish and Othello](research/OPPONENTS.md) |
 
 ## Working with this branch

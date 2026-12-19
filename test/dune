@@ -1,8 +1,16 @@
 (test
  (name perft)
+ (modules perft)
  (libraries engine))
 
 (rule
  (alias deep)
  (action
   (run %{exe:perft.exe} deep)))
+
+(tests
+ (names attack_masks leaf_paths)
+ (modules attack_masks leaf_paths)
+ (libraries engine)
+ (action
+  (run %{test} %{dep:../oracle/corpus.fen})))
