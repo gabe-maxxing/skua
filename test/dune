@@ -1,2 +1,8 @@
-(test (name perft) (libraries engine))
-(rule (alias deep) (action (run %{exe:perft.exe} deep)))
+(test
+ (name perft)
+ (libraries engine))
+
+(rule
+ (alias deep)
+ (action
+  (run %{exe:perft.exe} deep)))
