@@ -19,3 +19,6 @@ including counter overhead. GC time covers the union of OCaml runtime events
 EV_MINOR, EV_MAJOR and EV_MAJOR_SLICE between polls around each run.
 Lost events abort the sample. Peak RSS uses Linux VmHWM, a process high
 water mark including instrumentation. No CPU affinity or isolation.
+
+See the [second run and its raw samples](REPEAT.md). To preserve both
+traces, use the [scratch output commands](../../bench/README.md) for a new run.

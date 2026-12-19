@@ -1,19 +1,35 @@
-# Plan A
+# Plan A · Verify move generation
 
-Write a slow interpreter using a square array and explicit rule predicates.
-Keep attack detection, castling paths and en passant independent of engine code.
-Relate both states by piece placement, turn, rights, target and clocks.
+[Start here](../docs/START-HERE.md) · [Contracts](CONTRACTS.md) · [Toolchains](TOOLCHAINS.md)
 
-Target theorem for each reachable position p and related bitboard state b
-— decoding the legal moves of b gives exactly the spec moves of p, with
-no duplicates. Prove separately that each transition preserves the relation.
-Check promotions, discovered checks and attacked transit squares first.
+**CHECKED** — [perft tests](../test/perft.ml) exercise both representations on
+selected positions. The [toggle check](TOGGLE-CHECK.md) examines a finite sample.
+The following theorem remains a research target.
 
-Investigate isolated native routines before attempting the complete generator.
-Account for compiler output, allocation and the OCaml runtime in the model.
-A proof of one routine would cover only its stated assumptions.
+## The rules theorem
 
-[Snapshot and scope](https://github.com/gabe-maxxing/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56) — assume x86-64
-Linux only. Rattle is a research preview. Trust its frontend. Proofs end at
-a model of x86/Linux. Hardware and the running kernel remain outside that boundary.
-No proof is claimed.
+For every reachable orthodox chess position and related engine state, require
+the decoded engine list to contain each legal move of the reference interpreter
+exactly once. Applying any such move must produce related successors.
+
+1. Write a slow interpreter over an array of squares. Review its predicates
+   against [FIDE Article 3](https://handbook.fide.com/chapter/E012023).
+   Keep attack detection, castling paths and en passant independent of
+   [the engine](../engine/chess.ml). Shared mistakes would survive comparison.
+2. Relate the initial states by piece placement, turn, rights, target and clocks.
+   State the counter bounds. Establish the [bitboard contract](CONTRACTS.md)
+   for each representation before relying on it in attack generation.
+3. Prove agreement on attacks and transitions. Use induction on legal move
+   sequences to carry the state relation forward. Check the promotion piece
+   when comparing moves. Equal perft totals can hide a missing and an extra move.
+
+## Review boundary
+
+Exclude arbitrary FEN reachability, draw adjudication, timing and playing strength.
+Review the written rules independently even after a successful proof replay.
+Record the exact object covered in the [claims ledger](../docs/CLAIMS.md).
+A theorem about a reference model leaves the OCaml implementation open.
+
+The [Rattle research preview](TOOLCHAINS.md) is limited to x86-64 Linux.
+It trusts the frontend and its proofs end at a model of x86/Linux. Review the
+separate OCaml correspondence problem before attributing any result to Algorab.

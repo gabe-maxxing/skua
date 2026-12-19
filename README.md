@@ -3,7 +3,7 @@ Phase 0 of an OCaml chess rules engine. Research goal — higher Elo than
 stable Stockfish under fixed time and memory budgets with a smaller footprint.
 Search, playing strength and formal verification remain future work.
 
-[Claims and evidence](docs/CLAIMS.md) · [Architecture](docs/ARCHITECTURE.md)
+[Start here](docs/START-HERE.md) · [Claims and evidence](docs/CLAIMS.md) · [Architecture](docs/ARCHITECTURE.md)
 
 ## Build and check
 
