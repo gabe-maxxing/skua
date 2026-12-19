@@ -1,0 +1,8 @@
+(library
+ (name engine)
+ (modules bitboard chess))
+
+(executable
+ (name cli)
+ (modules cli)
+ (libraries engine))
