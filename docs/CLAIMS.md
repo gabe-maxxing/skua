@@ -13,6 +13,7 @@ No theorem about Algorab has this status yet.
 | CHECKED | Both board layouts match published leaf counts at depths 1–4 for positions 1–6 and mirrored 4 | [Tests and source](../test/perft.ml) · [CI](https://github.com/gabe-maxxing/algorab/pull/1/checks) |
 | CHECKED | FEN round trips, saved-parent undo, depth-2 divide totals and selected state transitions | [Regression tests](../test/perft.ml) · [trace](RULES.md) |
 | CHECKED | Sorted moves of the boxed CLI match python-chess on 17 positions | [Corpus](../oracle/corpus.fen) · [comparison](../oracle/compare) · [examples](../oracle/README.md) |
+| MEASURED | Mean absolute error in depth-three leaves across 80 held-out positions — training mean 10547.51, cubic 6932.45, linear 5242.22 | [Protocol](../pilot/results.md) · [data](../pilot/data.csv) · [script](../pilot/workload.py) |
 | CHECKED | Local start depth 5 and 1,199 sorted move lists from seeded games at 741625d | [Reproduction and results in PR 1](https://github.com/gabe-maxxing/algorab/pull/1) |
 | CHECKED | Ideal bound-tree path counts for level-regular examples and structural counts for five depth-3 positions | [Test](../test/leaf_paths.ml) · [Assumptions](research/ALGORITHMS.md) |
 | CHECKED | Bit-parallel attacks agree with both layouts on 36,224 square/colour checks each | [Test](../test/attack_masks.ml) · [Corpus](../oracle/corpus.fen) |
