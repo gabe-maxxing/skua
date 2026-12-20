@@ -24,6 +24,8 @@ are designs. A research note does not authorise implementation.
 | Study pruning and bit-parallel matching | [Knuth–Moore path counts and attack masks](research/ALGORITHMS.md) |
 | Research later phases | [Strategy language](../lang/DESIGN.md) → [specialists](research/SPECIALISTS.md) → [Stockfish and Othello](research/OPPONENTS.md) |
 
+See the [offline workload pilot](../pilot/results.md) for reproduction and limits.
+
 ## Working with this branch
 
 At initial review, [PR 1](https://github.com/gabe-maxxing/algorab/pull/1) targets
