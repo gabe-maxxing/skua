@@ -11,6 +11,7 @@
 - 2026-12-25: order is antigravity -> claude -> visual review with Gabriel -> codex. No new engine work before Gabriel approves the final plan. Publishing and verifying b615779 (T1, T2) continues.
 - 2026-12-26: greedy method. Look for large gains first, with small matches.
 - 2026-12-26: Gabriel delegated the three-heads choice to claude. Outcome: one head by default, specialists tested late.
+- 2026-12-26: design principle from Gabriel: a small, efficiently pruned search tree, like a bonsai.
 
 ## Proposed, not yet approved
 - Learning happens between matches, never during one.

@@ -16,6 +16,16 @@ Build the change with the largest expected gain per hour first. Look for jumps o
 - Fresh openings for each final test. Never tune on the openings that judge.
 - After three rejects in a row, stop and report to claude.
 
+## Design principle: small tree, few mistakes
+
+From Gabriel: Skua should win with a small, well-pruned search tree, not with raw node count.
+Report two numbers together for every search patch, on the same fixed positions:
+
+- **Growth:** geometric mean of `nodes(depth d) / nodes(depth d-1)` for depths 4 to 8. Lower is better.
+- **Missed:** regression-shield positions solved by the parent but not by the patch. Lower is better.
+
+A lower growth with more misses is over-pruning. These numbers guide the choice of patches. Only paired games accept one.
+
 ## Contracts for every commit
 
 One task = one or more small commits, one idea each. Perft unchanged. Same input gives the same move, score and node count in three fresh processes. No Stockfish code, weights or evaluations. Rollback = `git revert` of that commit. No push to main, no merge, no force-push.
