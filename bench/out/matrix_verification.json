@@ -1,0 +1,203 @@
+{
+  "status": "CONSISTENT",
+  "source_commit": "e6f61363de0981accbd2967977359d101e81e8d6",
+  "summary_sha256": "ce54739d11255b1d3c1fe5c9b3599e1807784699c58adbd5a92923c0689d1e16",
+  "raw_files_verified": 9,
+  "source_files_verified": 16,
+  "searches": 480,
+  "comparisons": 384,
+  "groups": 15,
+  "legal_bestmoves": 480,
+  "nonempty_pvs": 480,
+  "legal_pv_plies": 2405,
+  "node_budget_searches": 160,
+  "node_budget_reached_searches": 160,
+  "group_checks": [
+    {
+      "budget_id": "depth4",
+      "variant": "baseline",
+      "total_nodes": 486601,
+      "delta_nodes": {
+        "n": 0,
+        "mean": null,
+        "median": null
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "depth4",
+      "variant": "nmp_only",
+      "total_nodes": 385138,
+      "delta_nodes": {
+        "n": 32,
+        "mean": -3170.71875,
+        "median": -477.0
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "depth4",
+      "variant": "lmr_only",
+      "total_nodes": 485142,
+      "delta_nodes": {
+        "n": 32,
+        "mean": -45.59375,
+        "median": 0.0
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "depth4",
+      "variant": "futility_only",
+      "total_nodes": 399333,
+      "delta_nodes": {
+        "n": 32,
+        "mean": -2727.125,
+        "median": -874.5
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "depth4",
+      "variant": "all_cuts",
+      "total_nodes": 323499,
+      "delta_nodes": {
+        "n": 32,
+        "mean": -5096.9375,
+        "median": -1764.0
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "depth5",
+      "variant": "baseline",
+      "total_nodes": 1845389,
+      "delta_nodes": {
+        "n": 0,
+        "mean": null,
+        "median": null
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "depth5",
+      "variant": "nmp_only",
+      "total_nodes": 1695228,
+      "delta_nodes": {
+        "n": 32,
+        "mean": -4692.53125,
+        "median": -3141.0
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "depth5",
+      "variant": "lmr_only",
+      "total_nodes": 1348835,
+      "delta_nodes": {
+        "n": 32,
+        "mean": -15517.3125,
+        "median": -3428.0
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "depth5",
+      "variant": "futility_only",
+      "total_nodes": 1161192,
+      "delta_nodes": {
+        "n": 32,
+        "mean": -21381.15625,
+        "median": -9648.0
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "depth5",
+      "variant": "all_cuts",
+      "total_nodes": 992732,
+      "delta_nodes": {
+        "n": 32,
+        "mean": -26645.53125,
+        "median": -16602.0
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "nodes20000",
+      "variant": "baseline",
+      "total_nodes": 640000,
+      "delta_nodes": {
+        "n": 0,
+        "mean": null,
+        "median": null
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 0
+    },
+    {
+      "budget_id": "nodes20000",
+      "variant": "nmp_only",
+      "total_nodes": 640000,
+      "delta_nodes": {
+        "n": 32,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "bestmove_changes": 2,
+      "completed_depth_mismatches": 11
+    },
+    {
+      "budget_id": "nodes20000",
+      "variant": "lmr_only",
+      "total_nodes": 640000,
+      "delta_nodes": {
+        "n": 32,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 8
+    },
+    {
+      "budget_id": "nodes20000",
+      "variant": "futility_only",
+      "total_nodes": 640000,
+      "delta_nodes": {
+        "n": 32,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "bestmove_changes": 0,
+      "completed_depth_mismatches": 3
+    },
+    {
+      "budget_id": "nodes20000",
+      "variant": "all_cuts",
+      "total_nodes": 640000,
+      "delta_nodes": {
+        "n": 32,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "bestmove_changes": 2,
+      "completed_depth_mismatches": 18
+    }
+  ],
+  "limitations": [
+    "Finite file/accounting/budget/PV-legality consistency only; no engine rerun.",
+    "Source and binary digests identify inputs; this is not a proof of runtime execution or search/pruning soundness.",
+    "Timing arithmetic is checked; host scheduling, timing calibration and playing strength are not inferred.",
+    "Equal fixed-node budgets can complete different depths; shared baseline comparisons are dependent."
+  ]
+}

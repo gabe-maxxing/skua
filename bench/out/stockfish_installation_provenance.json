@@ -1,0 +1,51 @@
+{
+  "version": "Stockfish 19",
+  "release_tag": "sf_19",
+  "release_published_utc": "2026-09-05T08:33:17Z",
+  "prerelease": false,
+  "release_url": "https://github.com/official-stockfish/Stockfish/releases/tag/sf_19",
+  "announcement_url": "https://stockfishchess.org/blog/2026/stockfish-19/",
+  "archive_url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz",
+  "archive_name": "stockfish-linux-x86-64-universal.tar.gz",
+  "archive_bytes": 81388977,
+  "archive_sha256": "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f",
+  "github_published_archive_digest": "sha256:9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f",
+  "published_digest_matches": true,
+  "binary_name": "stockfish",
+  "archive_binary_member": "stockfish/stockfish-linux-x86-64-universal",
+  "binary_bytes": 103153472,
+  "binary_sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+  "platform": "linux-x86-64-universal",
+  "uci_id": [
+    "id name Stockfish 19",
+    "id author the Stockfish developers (see AUTHORS file)"
+  ],
+  "advertised_uci_options": [
+    "option name Debug Log File type string default <empty>",
+    "option name NumaPolicy type string default auto",
+    "option name Threads type spin default 1 min 1 max 1024",
+    "option name Hash type spin default 16 min 1 max 33554432",
+    "option name Clear Hash type button",
+    "option name Ponder type check default false",
+    "option name MultiPV type spin default 1 min 1 max 256",
+    "option name Skill Level type spin default 20 min 0 max 20",
+    "option name Move Overhead type spin default 10 min 0 max 5000",
+    "option name nodestime type spin default 0 min 0 max 10000",
+    "option name UCI_Chess960 type check default false",
+    "option name UCI_LimitStrength type check default false",
+    "option name UCI_Elo type spin default 1320 min 1320 max 3190",
+    "option name UCI_ShowWDL type check default false",
+    "option name SyzygyPath type string default <empty>",
+    "option name SyzygyProbeDepth type spin default 1 min 1 max 100",
+    "option name Syzygy50MoveRule type check default true",
+    "option name SyzygyProbeLimit type spin default 7 min 0 max 7",
+    "option name EvalFile type string default nn-1a298aa575a0.nnue"
+  ],
+  "license_files": [
+    "Copying.txt"
+  ],
+  "installed_utc": "2026-12-25T08:29:46.159268+00:00",
+  "scope": "External opponent executable only; no source files or standalone network weights extracted; no Skua source changes",
+  "verification": "Native uci/isready/quit session returned uciok, readyok, exit 0; no tournament run yet",
+  "license_notice": "GNU General Public License, version 3; full license retained as Copying.txt"
+}

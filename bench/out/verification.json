@@ -1,0 +1,11 @@
+{
+  "artifact_valid": true,
+  "schema_version": "skua-audit/2.0",
+  "run_status": "CHECKED_AND_MEASURED",
+  "raw_files_checked": 12,
+  "ablation_positions_checked": 32,
+  "games": 100,
+  "plies": 6480,
+  "complete_pairs": 50,
+  "scope": "Schema, raw bytes, finite arithmetic and legal-game consistency; not execution attestation or a proof of engine correctness."
+}

@@ -1,0 +1,31 @@
+dune build --profile release
+dune runtest --profile release
+Attack masks: 283 positions, 36224 square/colour checks per layout
+4x3x1: 6 of 12
+4x1x3: 12 of 12
+4: 4 of 4
+4x4: 7 of 16
+4x4x4: 19 of 64
+4x4x4x4: 31 of 256
+4x4x4x4x4: 79 of 1024
+Line 1: total 8902, forward union 464, reversed union 464
+Line 2: total 97862, forward union 2258, reversed union 2342
+Line 3: total 2812, forward union 244, reversed union 243
+Line 4: total 9467, forward union 260, reversed union 264
+Line 5: total 9467, forward union 311, reversed union 258
+search: 5 exhaustive PVS comparisons; terminal/draw/budget/PV/determinism/TT/context tests; 7 exercised cut combinations; native recursion cuts-off(depth3)=830 nodes/0 words, cuts-on(depth5)=12323 nodes/0 words
+invariants: 28 perft counts, 7 divide maps, 17929 hashes, 7936 round-trips, 1024 randomized oracle positions; native kernel allocated words make/unmake=0 perft=0
+boxed: 7 positions through depth 4
+split: 7 positions through depth 4
+python3 -m unittest discover -s bench -p 'test_*.py'
+.................................
+----------------------------------------------------------------------
+Ran 33 tests in 0.206s
+
+OK
+python3 -m unittest discover -s test -p 'test_uci.py'
+................
+----------------------------------------------------------------------
+Ran 16 tests in 2.087s
+
+OK

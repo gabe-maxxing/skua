@@ -1,0 +1,39 @@
+{
+  "schema_version": "skua-bundle-import/1.0",
+  "status": "CHECKED",
+  "verified_utc": "2026-12-25T08:41:43.870979+00:00",
+  "source_repository": "algorab",
+  "source_branch": "feat/skua-v1-bench",
+  "source_commit": "e6f61363de0981accbd2967977359d101e81e8d6",
+  "source_tree": "d0bddb1094c2663597adbae57b345997d742fb67",
+  "bundle": {
+    "path": "skua-v1-bench-round2.bundle",
+    "size_bytes": 156266,
+    "sha256": "009aecf7463e314753eccd89ac19b8ecba8f82dff976d7a4c46813cd61f38f72",
+    "format": "# v2 git bundle",
+    "refs": [
+      "refs/heads/feat/skua-v1-bench"
+    ],
+    "prerequisites": [],
+    "self_contained_history": true
+  },
+  "fresh_clone": {
+    "path": "../skua-v1-bench-round2-import",
+    "head": "e6f61363de0981accbd2967977359d101e81e8d6",
+    "tree": "d0bddb1094c2663597adbae57b345997d742fb67",
+    "tracked_worktree_clean": true
+  },
+  "checks": {
+    "git_bundle_verify": true,
+    "git_fsck_full_strict": true,
+    "head_equal": true,
+    "tree_equal": true,
+    "tracked_files_checked": 74,
+    "tracked_paths_modes_blob_ids_and_bytes_equal": true,
+    "tracked_manifest_sha256": "1d3abda069704a1348e8bab515c73691a84dd10fa0795411b39b6a7ff25595f2",
+    "manifest_definition": "git ls-tree -r -z HEAD order; canonical JSON array of {path,mode,git_blob,size_bytes,sha256}, sorted keys, compact UTF-8; both worktrees compared byte-for-byte to each HEAD blob"
+  },
+  "scope": "Import and tracked-source integrity only. No build, test, benchmark, engine execution, playing-strength claim or attestation of prior measurements was performed by this verification.",
+  "privacy": "Private local bundle; no upload or publication performed.",
+  "excluded": "Untracked and ignored files, compiler installations, generated reports and binaries are outside the Git bundle."
+}

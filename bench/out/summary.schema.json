@@ -1,0 +1,936 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gabe-maxxing/algorab/blob/feat/skua-v1-bench/bench/summary.schema.json",
+  "title": "Skua audit artifact schema v2",
+  "description": "A checked artifact records finite measurements, explicit missing evidence and raw-file identity. Checksums do not prove execution or playing strength.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "generated_utc",
+    "metadata",
+    "perft_ok",
+    "invariant_status",
+    "search_status",
+    "ablation_summary",
+    "stockfish_wdl",
+    "wilson_ci_95",
+    "unverified_or_skipped",
+    "raw_files"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "skua-audit/2.0"
+    },
+    "status": {
+      "enum": [
+        "FAILED",
+        "PARTIAL",
+        "CHECKED_AND_MEASURED"
+      ]
+    },
+    "generated_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "git_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "engine_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "run_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "git_branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_dirty_excluding_output": {
+          "type": "boolean"
+        },
+        "hash_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "threads": {
+          "const": 1
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "match_budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "ocaml_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dune_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "python_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cpu_model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "type": "object"
+        },
+        "stockfish": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "FOUND",
+                "SKIPPED"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "advertised_uci_options": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "type",
+                  "default",
+                  "min",
+                  "max",
+                  "var"
+                ]
+              }
+            },
+            "advertised_defaults": {
+              "type": "object"
+            },
+            "applied_options": {
+              "type": "object"
+            },
+            "protocol_cached_options": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "status"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "SKIPPED"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "reason"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "FOUND"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "sha256",
+                  "advertised_uci_options",
+                  "advertised_defaults",
+                  "applied_options",
+                  "protocol_cached_options"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "perft_ok": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "invariant_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "search_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invariant_checks": {
+      "type": "object"
+    },
+    "search_checks": {
+      "type": "object"
+    },
+    "ablation_summary": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_RUN",
+            "FAILED",
+            "MEASURED"
+          ]
+        },
+        "positions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_nodes_base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_nodes_cuts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bestmove_comparison_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bestmove_changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cp_score_changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mate_score_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completed_depth_mismatches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "incomplete_searches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pairs_with_incomplete_search": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "mean_delta_nodes": {
+          "type": "number"
+        },
+        "median_delta_nodes": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "MEASURED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "positions",
+              "total_nodes_base",
+              "total_nodes_cuts",
+              "bestmove_comparison_pairs",
+              "bestmove_changes",
+              "cp_score_changes",
+              "mate_score_pairs",
+              "completed_depth_mismatches",
+              "incomplete_searches",
+              "pairs_with_incomplete_search",
+              "budget",
+              "mean_delta_nodes",
+              "median_delta_nodes"
+            ],
+            "properties": {
+              "positions": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "stockfish_wdl": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_RUN",
+            "SKIPPED",
+            "MEASURED",
+            "PARTIAL",
+            "FAILED"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "W": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "D": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "L": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "N": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "attempted_games": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completed_games_before_pair_filter": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "censored_games": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeout_games": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error_games": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noncomplete_games": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "planned_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scheduled_games": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_additional_plies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "pair_bootstrap_percentiles_95": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "pair_hoeffding_ci_95": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/pairInterval"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "SKIPPED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason",
+              "W",
+              "D",
+              "L",
+              "N"
+            ],
+            "properties": {
+              "W": {
+                "const": null
+              },
+              "D": {
+                "const": null
+              },
+              "L": {
+                "const": null
+              },
+              "N": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "MEASURED",
+                  "PARTIAL"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "W",
+              "D",
+              "L",
+              "N",
+              "attempted_games",
+              "complete_pairs",
+              "excluded_pairs",
+              "completed_games_before_pair_filter",
+              "censored_games",
+              "timeout_games",
+              "error_games",
+              "noncomplete_games",
+              "planned_pairs",
+              "scheduled_games",
+              "max_additional_plies",
+              "budget",
+              "pair_bootstrap_percentiles_95",
+              "pair_hoeffding_ci_95"
+            ],
+            "properties": {
+              "W": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "D": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "L": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "N": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "wilson_ci_95": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "win_rate",
+            "non_loss_rate",
+            "interpretation"
+          ],
+          "properties": {
+            "win_rate": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/wilson"
+                }
+              ]
+            },
+            "non_loss_rate": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/wilson"
+                }
+              ]
+            },
+            "interpretation": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "unverified_or_skipped": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "raw_files": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/rawFile"
+      }
+    },
+    "raw_paths": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "error": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ablation_matrix": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "budget": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value",
+        "units"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "depth",
+            "nodes",
+            "movetime"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "units": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "rawFile": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "wilson": {
+      "type": "object",
+      "required": [
+        "successes",
+        "trials",
+        "estimate",
+        "low",
+        "high"
+      ],
+      "properties": {
+        "estimate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "low": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "high": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "successes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "trials": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "pairInterval": {
+      "type": "object",
+      "required": [
+        "method",
+        "confidence",
+        "n_pairs",
+        "half_width",
+        "win_rate",
+        "non_loss_rate",
+        "assumptions"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "const": 0.95
+        },
+        "n_pairs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "half_width": {
+          "type": "number",
+          "minimum": 0
+        },
+        "win_rate": {
+          "type": "object",
+          "required": [
+            "estimate",
+            "low",
+            "high"
+          ],
+          "properties": {
+            "estimate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "low": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "high": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": true
+        },
+        "non_loss_rate": {
+          "type": "object",
+          "required": [
+            "estimate",
+            "low",
+            "high"
+          ],
+          "properties": {
+            "estimate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "low": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "high": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": true
+        },
+        "assumptions": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PARTIAL",
+              "CHECKED_AND_MEASURED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "invariant_checks",
+          "search_checks"
+        ],
+        "properties": {
+          "perft_ok": {
+            "const": true
+          },
+          "metadata": {
+            "required": [
+              "base_commit",
+              "git_commit",
+              "source_tree",
+              "source_sha256",
+              "engine_sha256",
+              "run_label",
+              "git_branch",
+              "source_dirty_excluding_output",
+              "hash_mb",
+              "threads",
+              "seed",
+              "budget",
+              "match_budget",
+              "ocaml_version",
+              "dune_version",
+              "python_version",
+              "cpu_model",
+              "os",
+              "stockfish"
+            ]
+          },
+          "invariant_checks": {
+            "type": "object",
+            "required": [
+              "perft_ok",
+              "roundtrip_ok",
+              "zobrist_ok"
+            ],
+            "properties": {
+              "perft_ok": {
+                "const": true
+              },
+              "roundtrip_ok": {
+                "const": true
+              },
+              "zobrist_ok": {
+                "const": true
+              }
+            },
+            "additionalProperties": true
+          },
+          "search_checks": {
+            "type": "object",
+            "required": [
+              "search_ok",
+              "pvs_reference_ok",
+              "terminals_ok",
+              "budget_cancel_ok",
+              "pv_legality_ok",
+              "determinism_ok",
+              "tt_bounds_context_ok"
+            ],
+            "properties": {
+              "search_ok": {
+                "const": true
+              },
+              "pvs_reference_ok": {
+                "const": true
+              },
+              "terminals_ok": {
+                "const": true
+              },
+              "budget_cancel_ok": {
+                "const": true
+              },
+              "pv_legality_ok": {
+                "const": true
+              },
+              "determinism_ok": {
+                "const": true
+              },
+              "tt_bounds_context_ok": {
+                "const": true
+              }
+            },
+            "additionalProperties": true
+          },
+          "ablation_summary": {
+            "properties": {
+              "status": {
+                "const": "MEASURED"
+              }
+            }
+          },
+          "stockfish_wdl": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "SKIPPED",
+                  "MEASURED",
+                  "PARTIAL"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FAILED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stockfish_wdl": {
+            "properties": {
+              "status": {
+                "const": "SKIPPED"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "wilson_ci_95": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stockfish_wdl": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "MEASURED",
+                  "PARTIAL"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "wilson_ci_95": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

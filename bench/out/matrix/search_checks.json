@@ -1,0 +1,33 @@
+{
+  "search_ok": true,
+  "pvs_reference_ok": true,
+  "exhaustive_pvs_cases": 5,
+  "exhaustive_depths": [
+    1,
+    3,
+    3,
+    2,
+    2
+  ],
+  "terminals_ok": true,
+  "budget_cancel_ok": true,
+  "strict_node_budgets": [
+    1,
+    17,
+    257,
+    1001
+  ],
+  "pv_legality_ok": true,
+  "determinism_ok": true,
+  "tt_bounds_context_ok": true,
+  "cut_configurations_checked": 7,
+  "native_search_depth": 3,
+  "native_search_nodes": 830,
+  "native_search_allocated_words": 0,
+  "native_search_cuts_depth": 5,
+  "native_search_cuts_nodes": 12323,
+  "native_search_cuts_allocated_words": 0,
+  "allocation_scope": "warmed native negamax with fresh TT, cuts-off depth 3 and all-cuts depth 5; excludes setup, clocks, protocol and reporting",
+  "formal_proof": false,
+  "audit_wall_seconds": 0.3782239600000139
+}

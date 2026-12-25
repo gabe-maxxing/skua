@@ -1,0 +1,624 @@
+{
+  "schema_version": "skua-audit/2.0",
+  "status": "CHECKED_AND_MEASURED",
+  "generated_utc": "2026-12-25T08:40:53.146659+00:00",
+  "metadata": {
+    "base_commit": "632765e29492f369711d1329c5af9153d4270dbe",
+    "git_commit": "e6f61363de0981accbd2967977359d101e81e8d6",
+    "source_tree": "d0bddb1094c2663597adbae57b345997d742fb67",
+    "run_label": "round2",
+    "recovery_provenance": {
+      "prior_exports_unavailable": true,
+      "note": "Recovered exact source tree b507642dde86942f5eef87b55608bfe252e32c34 from GitHub object d1d830b9f0a6a11815afe9e424ff779e8efe4310 into a new root snapshot. Original export bytes and original local Git ancestry were unavailable. All measurements here are new executions.",
+      "measurement_origin": "New execution in this run; source recovery does not recover old measurements."
+    },
+    "git_branch": "feat/skua-v1-bench",
+    "source_dirty_excluding_output": false,
+    "dirty_paths": [],
+    "source_sha256": "d76d0006ded3e49267aaa80cd222ebc2be1f6ef57c731148077ec9c853d48332",
+    "source_files_hashed": 74,
+    "source_digest_definition": "sorted git-tracked and nonignored untracked repo files except generated output; path NUL length NUL bytes",
+    "engine_binary": "_build/default/engine/skua.exe",
+    "engine_sha256": "2993d3aee026836ef43a556f2f7d20db18da4a8c0567428c6dc3097e906dbb16",
+    "ocaml_version": "5.3.0",
+    "dune_version": "3.17.2",
+    "compiler_config": {
+      "version": "5.3.0",
+      "architecture": "amd64",
+      "model": "default",
+      "word_size": "64",
+      "flambda": "false",
+      "native_c_compiler": "gcc -O2 -fno-strict-aliasing -fwrapv  -pthread   -D_FILE_OFFSET_BITS=64 ",
+      "native_c_libraries": " -lm  -lpthread",
+      "ccomp_type": "cc"
+    },
+    "build_config_files": [
+      {
+        "file": "engine/dune",
+        "sha256": "c68115e8c92436111d9588bd92d3ab4e980db4aaf2409108432464cd00910eb6"
+      },
+      {
+        "file": "dune-project",
+        "sha256": "59b2cc0b22e7b34fa928eb79e4753f81bca34a86cfb2eb10b2b03328c570c512"
+      }
+    ],
+    "compiler_flags": {
+      "status": "RECORDED",
+      "raw_commands": "bench/out/build_commands.txt",
+      "command_count": 44,
+      "contains_skua_native_link": true,
+      "build_log_not_older_than_binary": true,
+      "build_profile": "release",
+      "build_invocation": "# dune build --profile release",
+      "build_log_sha256": "89508ae9dd6b4f26931699c6bf19cdb440db2ae904009e0c78bc7399f680c761"
+    },
+    "python_version": "3.12.16",
+    "python_chess_distribution": "1.999",
+    "chess_version": "1.11.2",
+    "os": {
+      "system": "Linux",
+      "release": "6.18.64",
+      "machine": "x86_64"
+    },
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "logical_cpus": 9,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "cgroup_limits": {},
+    "threads": 1,
+    "hash_mb": 16,
+    "budget": {
+      "kind": "depth",
+      "value": 4,
+      "units": "plies"
+    },
+    "match_budget": {
+      "kind": "nodes",
+      "value": 20000,
+      "units": "reported search nodes"
+    },
+    "seed": 20261225,
+    "command_argv": [
+      "python3",
+      "bench/run_audit.py",
+      "--engine",
+      "_build/default/engine/skua.exe",
+      "--invariants",
+      "_build/default/test/test_invariants.exe",
+      "--search-tests",
+      "_build/default/test/test_search.exe",
+      "--output",
+      "bench/out",
+      "--budget",
+      "depth",
+      "--depth",
+      "4",
+      "--match-budget",
+      "nodes",
+      "--match-nodes",
+      "20000",
+      "--run-label",
+      "round2",
+      "--hash-mb",
+      "16",
+      "--threads",
+      "1",
+      "--seed",
+      "20261225",
+      "--max-plies",
+      "400",
+      "--timeout",
+      "120.0",
+      "--invariant-timeout",
+      "600.0",
+      "--stockfish",
+      "stockfish",
+      "--stockfish-sha256",
+      "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "--prior-exports-unavailable",
+      "--recovery-note",
+      "Recovered exact source tree b507642dde86942f5eef87b55608bfe252e32c34 from GitHub object d1d830b9f0a6a11815afe9e424ff779e8efe4310 into a new root snapshot. Original export bytes and original local Git ancestry were unavailable. All measurements here are new executions."
+    ],
+    "reproducibility": "Deterministic position/order/configuration inputs. Wall time, scheduling and movetime output can vary. Fixed depth is not equal compute across engines; equal requested nodes are not equal elapsed time or identical work. Actual per-ply nodes, including opponent overshoot, are retained.",
+    "corpora": {
+      "ablation": {
+        "path": "bench/ablation.epd",
+        "positions": 32,
+        "sha256": "a98350264956dc2924ab4e904b7e3e94554b4ce18f21ec970caedb27e6885284"
+      },
+      "openings": {
+        "path": "bench/openings.epd",
+        "positions": 50,
+        "sha256": "43a20fd7c0ec7f384da0f3dd38bcf875d3e1a9c2900b4a773f3e1dd4a56b688b"
+      }
+    },
+    "skua_uci": {
+      "uci_name": "skua-v1.0",
+      "options_base": {
+        "Hash": 16,
+        "Threads": 1,
+        "EnableNMP": false,
+        "EnableLMR": false,
+        "EnableFutility": false
+      },
+      "options_cuts": {
+        "Hash": 16,
+        "Threads": 1,
+        "EnableNMP": true,
+        "EnableLMR": true,
+        "EnableFutility": true
+      }
+    },
+    "stockfish": {
+      "status": "FOUND",
+      "binary": "stockfish",
+      "sha256": "0f83d24cc46d2c66c60f16001af5444873bc112b7d028594513426894c12da19",
+      "uci_name": "Stockfish 19",
+      "options": {
+        "Hash": 16,
+        "Threads": 1,
+        "UCI_LimitStrength": false,
+        "SyzygyPath": "",
+        "Skill Level": 20
+      },
+      "advertised_uci_options": [
+        {
+          "name": "Debug Log File",
+          "type": "string",
+          "default": "<empty>",
+          "min": null,
+          "max": null,
+          "var": []
+        },
+        {
+          "name": "NumaPolicy",
+          "type": "string",
+          "default": "auto",
+          "min": null,
+          "max": null,
+          "var": []
+        },
+        {
+          "name": "Threads",
+          "type": "spin",
+          "default": 1,
+          "min": 1,
+          "max": 1024,
+          "var": []
+        },
+        {
+          "name": "Hash",
+          "type": "spin",
+          "default": 16,
+          "min": 1,
+          "max": 33554432,
+          "var": []
+        },
+        {
+          "name": "Clear Hash",
+          "type": "button",
+          "default": null,
+          "min": null,
+          "max": null,
+          "var": []
+        },
+        {
+          "name": "Ponder",
+          "type": "check",
+          "default": false,
+          "min": null,
+          "max": null,
+          "var": []
+        },
+        {
+          "name": "MultiPV",
+          "type": "spin",
+          "default": 1,
+          "min": 1,
+          "max": 256,
+          "var": []
+        },
+        {
+          "name": "Skill Level",
+          "type": "spin",
+          "default": 20,
+          "min": 0,
+          "max": 20,
+          "var": []
+        },
+        {
+          "name": "Move Overhead",
+          "type": "spin",
+          "default": 10,
+          "min": 0,
+          "max": 5000,
+          "var": []
+        },
+        {
+          "name": "nodestime",
+          "type": "spin",
+          "default": 0,
+          "min": 0,
+          "max": 10000,
+          "var": []
+        },
+        {
+          "name": "UCI_Chess960",
+          "type": "check",
+          "default": false,
+          "min": null,
+          "max": null,
+          "var": []
+        },
+        {
+          "name": "UCI_LimitStrength",
+          "type": "check",
+          "default": false,
+          "min": null,
+          "max": null,
+          "var": []
+        },
+        {
+          "name": "UCI_Elo",
+          "type": "spin",
+          "default": 1320,
+          "min": 1320,
+          "max": 3190,
+          "var": []
+        },
+        {
+          "name": "UCI_ShowWDL",
+          "type": "check",
+          "default": false,
+          "min": null,
+          "max": null,
+          "var": []
+        },
+        {
+          "name": "SyzygyPath",
+          "type": "string",
+          "default": "<empty>",
+          "min": null,
+          "max": null,
+          "var": []
+        },
+        {
+          "name": "SyzygyProbeDepth",
+          "type": "spin",
+          "default": 1,
+          "min": 1,
+          "max": 100,
+          "var": []
+        },
+        {
+          "name": "Syzygy50MoveRule",
+          "type": "check",
+          "default": true,
+          "min": null,
+          "max": null,
+          "var": []
+        },
+        {
+          "name": "SyzygyProbeLimit",
+          "type": "spin",
+          "default": 7,
+          "min": 0,
+          "max": 7,
+          "var": []
+        },
+        {
+          "name": "EvalFile",
+          "type": "string",
+          "default": "nn-1a298aa575a0.nnue",
+          "min": null,
+          "max": null,
+          "var": []
+        }
+      ],
+      "advertised_defaults": {
+        "Debug Log File": "<empty>",
+        "NumaPolicy": "auto",
+        "Threads": 1,
+        "Hash": 16,
+        "Ponder": false,
+        "MultiPV": 1,
+        "Skill Level": 20,
+        "Move Overhead": 10,
+        "nodestime": 0,
+        "UCI_Chess960": false,
+        "UCI_LimitStrength": false,
+        "UCI_Elo": 1320,
+        "UCI_ShowWDL": false,
+        "SyzygyPath": "<empty>",
+        "SyzygyProbeDepth": 1,
+        "Syzygy50MoveRule": true,
+        "SyzygyProbeLimit": 7,
+        "EvalFile": "nn-1a298aa575a0.nnue"
+      },
+      "applied_options": {
+        "Hash": 16,
+        "Threads": 1,
+        "UCI_LimitStrength": false,
+        "SyzygyPath": "",
+        "Skill Level": 20
+      },
+      "protocol_cached_options": {
+        "Debug Log File": "<empty>",
+        "NumaPolicy": "auto",
+        "Threads": 1,
+        "Hash": 16,
+        "Ponder": false,
+        "MultiPV": 1,
+        "Skill Level": 20,
+        "Move Overhead": 10,
+        "nodestime": 0,
+        "UCI_Chess960": false,
+        "UCI_LimitStrength": false,
+        "UCI_Elo": 1320,
+        "UCI_ShowWDL": false,
+        "SyzygyPath": "",
+        "SyzygyProbeDepth": 1,
+        "Syzygy50MoveRule": true,
+        "SyzygyProbeLimit": 7,
+        "EvalFile": "nn-1a298aa575a0.nnue"
+      },
+      "option_evidence": "Defaults advertised at UCI startup plus requested settings accepted by the pinned client. protocol_cached_options is python-chess state, not engine readback. Per-game actual sent setoption commands are retained in stockfish_options.jsonl; defaults need not cause a redundant setoption command.",
+      "probe_sent_setoption_commands": [
+        "setoption name SyzygyPath value "
+      ],
+      "evaluation": "External binary's installed default; no labels or weights imported into Skua",
+      "pin": "REQUIRED_AND_MATCHED"
+    }
+  },
+  "perft_ok": true,
+  "invariant_status": "CHECKED: perft_ok, roundtrip_ok, zobrist_ok",
+  "search_status": "CHECKED",
+  "ablation_summary": {
+    "status": "MEASURED",
+    "positions": 32,
+    "budget": {
+      "kind": "depth",
+      "value": 4,
+      "units": "plies"
+    },
+    "delta_definition": "nodes_cuts - nodes_base; negative means fewer counted nodes in this run",
+    "mean_delta_nodes": -5096.9375,
+    "median_delta_nodes": -1764.0,
+    "total_nodes_base": 486601,
+    "total_nodes_cuts": 323499,
+    "bestmove_comparison_pairs": 32,
+    "bestmove_changes": 0,
+    "cp_score_changes": 0,
+    "mate_score_pairs": 0,
+    "completed_depth_mismatches": 0,
+    "incomplete_searches": 0,
+    "pairs_with_incomplete_search": 0,
+    "order": "seeded AB/BA per FEN, fresh process per variant; one observation per variant",
+    "interpretation": "Ablation is a finite search-work comparison, not move-quality evidence. Depth-0 fallback searches have no completed iteration and are excluded from score differences/bestmove comparisons. Selective cuts can change scores and moves. Equal node budgets do not imply equal completed depth; movetime is environment-dependent."
+  },
+  "stockfish_wdl": {
+    "W": 0,
+    "D": 2,
+    "L": 98,
+    "N": 100,
+    "attempted_games": 100,
+    "complete_pairs": 50,
+    "excluded_pairs": 0,
+    "completed_games_before_pair_filter": 100,
+    "censored_games": 0,
+    "timeout_games": 0,
+    "error_games": 0,
+    "noncomplete_games": 0,
+    "pair_bootstrap_percentiles_95": {
+      "resampling_unit": "whole opening pair",
+      "seed": 20261225,
+      "resamples": 5000,
+      "win_rate": [
+        0.0,
+        0.0
+      ],
+      "non_loss_rate": [
+        0.0,
+        0.05
+      ],
+      "interpretation": "Exploratory percentile bootstrap, conditional on completed pairs in this fixed book. Boundary samples can give degenerate intervals; related opening lines may remain dependent."
+    },
+    "pair_hoeffding_ci_95": {
+      "method": "Hoeffding bound on independent [0,1] pair means",
+      "confidence": 0.95,
+      "n_pairs": 50,
+      "half_width": 0.19206455826398416,
+      "win_rate": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.19206455826398416
+      },
+      "non_loss_rate": {
+        "estimate": 0.02,
+        "low": 0.0,
+        "high": 0.21206455826398415
+      },
+      "assumptions": "Conditional on independent opening-pair outcomes; within-pair dependence allowed. This fixed book is not a random population sample. Related opening lines and selective censoring can invalidate coverage; no extrapolated win probability."
+    },
+    "status": "MEASURED",
+    "planned_pairs": 50,
+    "scheduled_games": 100,
+    "population": "Only complete paired-color games from this exact fixed opening corpus",
+    "draw_policy": "python-chess outcome(claim_draw=True): legal claimable draws are taken symmetrically before the next search",
+    "censor_policy": "Ply caps, timeouts and engine errors retain distinct statuses without W/D/L. Both games of an incomplete pair are excluded from rates. Per-game failures do not cancel later scheduled games.",
+    "budget": {
+      "kind": "nodes",
+      "value": 20000,
+      "units": "reported search nodes"
+    },
+    "skua_options": {
+      "Hash": 16,
+      "Threads": 1,
+      "EnableNMP": true,
+      "EnableLMR": true,
+      "EnableFutility": true
+    },
+    "max_additional_plies": 400,
+    "fresh_processes_per_game": true
+  },
+  "wilson_ci_95": {
+    "win_rate": {
+      "successes": 0,
+      "trials": 100,
+      "estimate": 0.0,
+      "low": 3.469446951953614e-18,
+      "high": 0.03699349820698568
+    },
+    "non_loss_rate": {
+      "successes": 2,
+      "trials": 100,
+      "estimate": 0.02,
+      "low": 0.00550196755016235,
+      "high": 0.07001179072854388
+    },
+    "interpretation": "Marginal binomial reference only: games within an opening pair are dependent. No independent-game coverage claim or extrapolation."
+  },
+  "unverified_or_skipped": [
+    "No formal proof of search, hashing or selective pruning soundness.",
+    "A 64-bit Zobrist key can collide; round-trip tests are finite correctness checks, not collision-freedom proof.",
+    "No Elo estimate or claim of Stockfish dominance is inferred from this run.",
+    "Opening corpus is a fixed synthetic selection of legal opening-line prefixes, not a random population sample.",
+    "Single thread only. Hash MB limits the requested TT budget, not whole-process resident memory.",
+    "Environment deviation: Python 3.12.16 used; original README pin is 3.12.14."
+  ],
+  "invariant_checks": {
+    "perft_ok": true,
+    "roundtrip_ok": true,
+    "zobrist_ok": true,
+    "perft_positions": 7,
+    "perft_checks": 28,
+    "perft_max_depth": 4,
+    "divide_checks": 7,
+    "hash_checks": 17929,
+    "roundtrip_checks": 7936,
+    "random_oracle_positions": 1024,
+    "zobrist_seed": "0x534b55415f563130",
+    "native_make_unmake_10000_allocated_words": 0,
+    "native_perft3_allocated_words": 0,
+    "formal_proof": false,
+    "audit_wall_seconds": 1.2750535069999387
+  },
+  "search_checks": {
+    "search_ok": true,
+    "pvs_reference_ok": true,
+    "exhaustive_pvs_cases": 5,
+    "exhaustive_depths": [
+      1,
+      3,
+      3,
+      2,
+      2
+    ],
+    "terminals_ok": true,
+    "budget_cancel_ok": true,
+    "strict_node_budgets": [
+      1,
+      17,
+      257,
+      1001
+    ],
+    "pv_legality_ok": true,
+    "determinism_ok": true,
+    "tt_bounds_context_ok": true,
+    "cut_configurations_checked": 7,
+    "native_search_depth": 3,
+    "native_search_nodes": 830,
+    "native_search_allocated_words": 0,
+    "native_search_cuts_depth": 5,
+    "native_search_cuts_nodes": 12323,
+    "native_search_cuts_allocated_words": 0,
+    "allocation_scope": "warmed native negamax with fresh TT, cuts-off depth 3 and all-cuts depth 5; excludes setup, clocks, protocol and reporting",
+    "formal_proof": false,
+    "audit_wall_seconds": 0.3443534460000137
+  },
+  "raw_paths": {
+    "ablation_nodes.csv": "bench/out/ablation_nodes.csv",
+    "stockfish_games.csv": "bench/out/stockfish_games.csv",
+    "stockfish_games.pgn": "bench/out/stockfish_games.pgn",
+    "stockfish_moves.csv": "bench/out/stockfish_moves.csv",
+    "stockfish_options.jsonl": "bench/out/stockfish_options.jsonl",
+    "invariants.json": "bench/out/invariants.json",
+    "invariants.stdout.txt": "bench/out/invariants.stdout.txt",
+    "invariants.stderr.txt": "bench/out/invariants.stderr.txt",
+    "search_checks.json": "bench/out/search_checks.json",
+    "search_checks.stdout.txt": "bench/out/search_checks.stdout.txt",
+    "search_checks.stderr.txt": "bench/out/search_checks.stderr.txt",
+    "build_commands.txt": "bench/out/build_commands.txt"
+  },
+  "raw_files": {
+    "ablation_nodes.csv": {
+      "path": "ablation_nodes.csv",
+      "sha256": "fb8e88d64a17748650c8db35b6d328cb56c23c35ddbb6f9c285a99030ff17d02",
+      "size_bytes": 6586
+    },
+    "stockfish_games.csv": {
+      "path": "stockfish_games.csv",
+      "sha256": "44cc91d577f07100cbb808bffdd6f658c887d19eec4c563f37e62622927a4728",
+      "size_bytes": 16537
+    },
+    "stockfish_games.pgn": {
+      "path": "stockfish_games.pgn",
+      "sha256": "e08b39a7088ab4c0b53e2ce92cd516f1b79df2c4727ada396f205705ffcef545",
+      "size_bytes": 77197
+    },
+    "stockfish_moves.csv": {
+      "path": "stockfish_moves.csv",
+      "sha256": "14818761d0ce75e0768429377226538c562dac6507701f9b961e8eabba618257",
+      "size_bytes": 489080
+    },
+    "stockfish_options.jsonl": {
+      "path": "stockfish_options.jsonl",
+      "sha256": "b78094d424fb8c903fd433935d228a50eabae91caf97b5a370f0b7ab0c0586ab",
+      "size_bytes": 102500
+    },
+    "invariants.json": {
+      "path": "invariants.json",
+      "sha256": "0c75d1bfc63f66770b987343c5001f297b60fa504c315df6214b3e3866fd0de8",
+      "size_bytes": 444
+    },
+    "invariants.stdout.txt": {
+      "path": "invariants.stdout.txt",
+      "sha256": "e850360087404117ad28882287bf54529a867b3c07e0b9241c42cf7646057f9a",
+      "size_bytes": 343
+    },
+    "invariants.stderr.txt": {
+      "path": "invariants.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "search_checks.json": {
+      "path": "search_checks.json",
+      "sha256": "1af5411ea98c76c1ab621cc97db5d27d7e916aa422c6b351e3658fd44a9cdc9e",
+      "size_bytes": 807
+    },
+    "search_checks.stdout.txt": {
+      "path": "search_checks.stdout.txt",
+      "sha256": "159fed942865fb1c1e736dcb1af1d441ef0bb6e9f9485378601d65bf935073b6",
+      "size_bytes": 635
+    },
+    "search_checks.stderr.txt": {
+      "path": "search_checks.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "build_commands.txt": {
+      "path": "build_commands.txt",
+      "sha256": "9ed0741441e5c115ecbda09548af0b05e0407550397f4a6da7e926193dbde916",
+      "size_bytes": 12230
+    }
+  }
+}

@@ -1,0 +1,33 @@
+id,category,fen,budget_kind,budget_value,depth,depth_base,depth_cuts,same_completed_depth,run_order,nodes_base,nodes_cuts,delta_nodes,bestmove_base,bestmove_cuts,score_cp_base,score_cp_cuts,score_mate_base,score_mate_cuts,score_diff,elapsed_ms_base,elapsed_ms_cuts,engine_time_ms_base,engine_time_ms_cuts,completed_base,completed_cuts
+A01,opening,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,depth,4,4,4,4,True,base/cuts,2331,2344,13,b1c3,b1c3,10,10,,,0,9.634865999942122,9.50223800009553,7.0,8.0,True,True
+A02,castling and tactics,r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1,depth,4,4,4,4,True,cuts/base,58814,50995,-7819,e2a6,e2a6,0,0,,,0,283.5939760000201,242.71908100013206,281.0,240.0,True,True
+A03,rook and pawn endgame,8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1,depth,4,4,4,4,True,base/cuts,2105,1411,-694,b4f4,b4f4,140,140,,,0,8.479985000121815,5.834890999949494,7.0,3.0,True,True
+A04,promotion and check,r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1,depth,4,4,4,4,True,cuts/base,19556,16678,-2878,d2d4,d2d4,-464,-464,,,0,82.82933400005277,68.25221200006126,81.0,66.0,True,True
+A05,mirrored promotion and check,r2q1rk1/pP1p2pp/Q4n2/bbp1p3/Np6/1B3NBn/pPPP1PPP/R3K2R b KQ - 0 1,depth,4,4,4,4,True,base/cuts,31031,28812,-2219,d7d5,d7d5,-464,-464,,,0,130.492699999877,119.71173899996757,127.0,117.0,True,True
+A06,promotion tactics,rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8,depth,4,4,4,4,True,cuts/base,23437,4938,-18499,d7c8q,d7c8q,508,508,,,0,102.1926959999746,23.16389500015248,100.0,21.0,True,True
+A07,middlegame,r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10,depth,4,4,4,4,True,cuts/base,37825,18754,-19071,c3d5,c3d5,36,36,,,0,194.74799199997506,93.11460000003535,192.0,91.0,True,True
+A08,en passant,4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2,depth,4,4,4,4,True,base/cuts,363,363,0,e1e2,e1e2,18,18,,,0,2.7706509999916307,2.071789999945395,0.0,0.0,True,True
+A09,pinned en passant,4k3/8/8/r4pPK/8/8/8/8 w - f6 0 2,depth,4,4,4,4,True,base/cuts,1130,1122,-8,g5g6,g5g6,-514,-514,,,0,4.058500999917669,3.998863000106212,2.0,2.0,True,True
+A10,black en passant,4k3/8/8/8/3Pp3/8/8/4K3 b - d3 0 2,depth,4,4,4,4,True,cuts/base,358,358,0,e8d7,e8d7,18,18,,,0,2.6902510001036717,2.0616140000129235,0.0,0.0,True,True
+A11,castling,r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1,depth,4,4,4,4,True,base/cuts,1923,1266,-657,a8a1,a8a1,1070,1070,,,0,7.371571000021504,7.281216999899698,6.0,5.0,True,True
+A12,castling through attack,4kr2/8/8/8/8/8/8/4K2R w K - 0 1,depth,4,4,4,4,True,base/cuts,2682,2499,-183,h1h7,h1h7,20,20,,,0,10.328049999998257,14.568683999868881,8.0,8.0,True,True
+A13,underpromotion,1r2k3/P7/8/8/8/8/8/4K3 w - - 0 1,depth,4,4,4,4,True,base/cuts,1661,991,-670,a7b8q,a7b8q,956,956,,,0,5.413081000142483,3.837311999859594,3.0,2.0,True,True
+A16,pinned rook,k3r3/8/8/8/8/8/4R3/4K3 w - - 0 1,depth,4,4,4,4,True,cuts/base,420,443,23,e2e8,e2e8,552,552,,,0,2.638413999875411,2.387439000131053,1.0,1.0,True,True
+A17,check evasion,k3r3/8/8/8/1b6/8/8/4K3 w - - 0 1,depth,4,4,4,4,True,cuts/base,1303,1303,0,e1f2,e1f2,-866,-866,,,0,4.151480000018637,5.121265999832758,2.0,3.0,True,True
+B01,opening Italian,r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5,depth,4,4,4,4,True,cuts/base,26368,10428,-15940,b2b4,b2b4,16,16,,,0,127.00355199990554,60.70526799999243,124.0,58.0,True,True
+B02,opening Petrov,rnbqkb1r/ppp2ppp/3p4/8/4n3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 5,depth,4,4,4,4,True,cuts/base,24745,8753,-15992,b1c3,b1c3,2,2,,,0,148.34583099991505,60.957337999980155,146.0,58.0,True,True
+B03,opening Caro Kann Advance,rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5,depth,4,4,4,4,True,base/cuts,24735,17777,-6958,b1c3,b1c3,30,30,,,0,142.54058400001668,98.76901600000565,140.0,96.0,True,True
+B04,opening Queens Gambit Declined,rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5,depth,4,4,4,4,True,base/cuts,35346,32597,-2749,g1f3,g1f3,20,20,,,0,162.19490399998904,139.91030600004706,160.0,138.0,True,True
+B05,opening Nimzo Indian,rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR w KQ - 1 5,depth,4,4,4,4,True,base/cuts,12508,10435,-2073,f1d3,f1d3,28,28,,,0,48.1794270001501,45.94158999998399,46.0,43.0,True,True
+B06,opening Dutch,rnbqk2r/ppppb1pp/4pn2/5p2/3P4/5NP1/PPP1PPBP/RNBQK2R w KQkq - 2 5,depth,4,4,4,4,True,base/cuts,13335,7979,-5356,b1c3,b1c3,16,16,,,0,61.79825999993227,40.197580000040034,59.0,38.0,True,True
+B07,opening Italian,r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6,depth,4,4,4,4,True,cuts/base,28027,14036,-13991,b2b4,b2b4,24,24,,,0,136.81688299993766,70.05591799998001,134.0,68.0,True,True
+B08,opening Petrov,rnbqkb1r/ppp2ppp/8/3p4/3Pn3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 6,depth,4,4,4,4,True,base/cuts,30733,17106,-13627,b1c3,b1c3,-10,-10,,,0,161.17306199998893,93.10490799998661,159.0,89.0,True,True
+B09,opening Caro Kann Advance,rn1qkbnr/pp3ppp/4p3/2ppPb2/3P4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6,depth,4,4,4,4,True,cuts/base,56437,41569,-14868,b1c3,b1c3,42,42,,,0,252.68662999997105,199.52872999988358,250.0,195.0,True,True
+B10,opening Closed Sicilian,r1bqk1nr/pp2ppbp/2np2p1/2p5/4P3/2NP2P1/PPP2PBP/R1BQK1NR w KQkq - 0 6,depth,4,4,4,4,True,cuts/base,12861,9939,-2922,g1f3,g1f3,2,2,,,0,59.67376700004934,49.662818999877345,57.0,47.0,True,True
+B11,opening Grunfeld,rnbqkb1r/ppp1pp1p/6p1/8/3PP3/2n5/PP3PPP/R1BQKBNR w KQkq - 0 6,depth,4,4,4,4,True,base/cuts,17476,4446,-13030,b2c3,b2c3,22,22,,,0,68.51044899985936,23.918045000073107,66.0,22.0,True,True
+B12,opening Reti,rnbq1rk1/ppp1bppp/4pn2/3p4/2P5/5NP1/PP1PPPBP/RNBQ1RK1 w - - 5 6,depth,4,4,4,4,True,cuts/base,13380,11925,-1455,b1c3,b1c3,-18,-18,,,0,58.34279800001241,47.3391680000077,56.0,45.0,True,True
+E01,pawn endgame,8/8/8/3k4/8/3K4/4P3/8 w - - 0 1,depth,4,4,4,4,True,base/cuts,282,282,0,e2e4,e2e4,140,140,,,0,2.1441379999487253,2.3029540000152338,0.0,0.0,True,True
+E02,rook endgame,8/6pk/5p1p/8/8/5PP1/6KP/3R3r w - - 0 1,depth,4,4,4,4,True,base/cuts,875,632,-243,d1h1,d1h1,516,516,,,0,3.755139000077179,3.171202999965317,1.0,1.0,True,True
+E03,bishop endgame,8/5pk1/6p1/2b5/2B5/6P1/5PK1/8 w - - 0 1,depth,4,4,4,4,True,base/cuts,2431,1681,-750,f2f4,f2f4,10,10,,,0,7.382697999901211,6.466593000141074,5.0,5.0,True,True
+E04,knight endgame,8/5pk1/6p1/2n5/2N5/6P1/5PK1/8 b - - 0 1,depth,4,4,4,4,True,cuts/base,1866,1380,-486,f7f5,f7f5,10,10,,,0,8.458533000066382,5.3903080001873604,6.0,4.0,True,True
+E05,opposed pawns,8/8/4k3/3p4/3P4/4K3/8/8 w - - 0 1,depth,4,4,4,4,True,cuts/base,257,257,0,e3f4,e3f4,10,10,,,0,2.5022160000389704,2.0180189999337017,0.0,0.0,True,True

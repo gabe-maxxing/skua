@@ -1,0 +1,17 @@
+{
+  "perft_ok": true,
+  "roundtrip_ok": true,
+  "zobrist_ok": true,
+  "perft_positions": 7,
+  "perft_checks": 28,
+  "perft_max_depth": 4,
+  "divide_checks": 7,
+  "hash_checks": 17929,
+  "roundtrip_checks": 7936,
+  "random_oracle_positions": 1024,
+  "zobrist_seed": "0x534b55415f563130",
+  "native_make_unmake_10000_allocated_words": 0,
+  "native_perft3_allocated_words": 0,
+  "formal_proof": false,
+  "audit_wall_seconds": 1.2750535069999387
+}
