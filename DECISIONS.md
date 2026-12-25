@@ -18,3 +18,4 @@
 
 ## Open
 - May Skua later use its own neural evaluation, trained on its own games?
+- May weights be tuned on results of games against Stockfish belts, or only on Skua against Skua? AGENTS.md bans labels derived from Stockfish. Until Gabriel decides: Skua against Skua only.

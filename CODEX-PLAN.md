@@ -58,10 +58,14 @@ One task = one or more small commits, one idea each. Perft unchanged. Same input
 1. **Quiescence with exchange evaluation.** Resolve captures at the leaves, skip losing captures, search all evasions in check. Check the exchange routine against a slow recursive oracle.
 2. **Tapered material and piece-square tables**, handwritten. `(mg * phase + eg * (24 - phase)) / 24`. Colour-mirror test.
 3. **Move ordering:** hash move, good captures, killers, history, losing captures.
-4. **Pruning profile.** `tactical = in check, gives check, last move was a capture or promotion, or 2+ attackers near the king`. Quiet: null move, late-move reductions, futility on. Tactical: null move and futility off, reductions one ply less. Ablate each switch alone on 200+ positions.
+4. **Pruning profile.** `tactical = in check, gives check, last move was a capture or promotion, or 2+ attackers near the king`. Quiet: null move, late-move reductions, futility on. Tactical: null move and futility off, reductions one ply less. Ablate each switch alone on 200+ positions. Then test verified null-move as a variant: when the null search fails high, continue at reduced depth instead of cutting off ([paper](https://arxiv.org/abs/0808.1125)). Include zugzwang positions.
 5. **Pawns:** passed, doubled, isolated, with a pawn hash.
 6. **King safety:** shield and attack units, middlegame only.
 7. **Mop-up**, then **aspiration windows** and **check/recapture extensions**.
+
+8. **Weight tuning**, only after items 2, 5 and 6. Fit few weights to results of Skua's own games, split by game, frozen during matches. Start with material and phase, not hundreds of weights.
+
+Parked: multi-cut and singular extensions, until move ordering is accepted.
 
 - Reorder only on evidence from P6 or the parked list. Tell claude why.
 
@@ -69,12 +73,14 @@ One task = one or more small commits, one idea each. Perft unchanged. Same input
 - Depends on: P2. Runs beside P5, after each match, offline.
 - Replay lost and drawn games with Skua at 20x nodes. Store the first move that is at least 100 centipawns worse: FEN, played, preferred, gap, phase, motif, SHA, game id. Label `SELF-JUDGED`.
 - Split by game: 80% visible, 20% hidden. The largest visible motif suggests the next item in P5.
+- **Regression shield:** collect up to 200 confirmed mistakes (hanging pieces, missed short mates) from the visible part. Run it with a fixed node limit before every match. A patch that solves clearly fewer positions than its parent does not start a match. The shield can stop a patch, never accept one.
+- Use games against several belts, not only self-play, so the ledger sees varied opponents.
 - Never learn during a match. Never store replies to one opponent.
 - Gate: the same input gives the same ledger, and a planted hanging-piece blunder is found.
 
 ## P7. The dragon: specialists, not a parliament
 - Depends on: P5 items 1 to 4 decided. Three search profiles with one shared evaluation: `attack`, `guard`, `deep`.
-- **Step 1, selector.** Only **one** profile searches each move, with the full node budget. First measure whether profiles differ by opening family. Choose the profile per family from training games only, then test on unseen games against the best single profile.
+- **Step 1, selector.** Only **one** profile searches each move, with the full node budget. First measure whether profiles differ by opening family. Choose the profile per family from training games only, then test on unseen games **within the same families** against the best single profile.
 - Stop if no family shows a stable difference, or if the selector does not beat the best single profile. Record the negative result.
 - **Step 2, consultation**, only with extra cores and after step 1 is decided. Each head gets a full search. On disagreement, `guard` searches every candidate to equal depth and the highest score wins. No majority vote. Must beat ordinary Lazy SMP with the same number of cores at equal time.
 - Transposition scores stay inside a profile. Move hints may be shared.
