@@ -13,3 +13,7 @@ Corrections:
 6. **Three heads.** Published Lazy SMP gains come from extra processors. They are not evidence for heads that split one fixed node budget. The equal-node test stays required.
 
 Status: waiting for Gabriel's choices, then claude writes `CODEX-PLAN.md`.
+
+## Decision after Gabriel's reply, 2026-12-26
+Question 2: A, greedy. Question 4: delegated to claude, outcome in `CODEX-PLAN.md` P7.
+Sources: [consultation in chess](https://researchers.uec.ac.jp/search/detail.html?systemId=3a0c5842399ae35f520e17560c007669&lang=en&st=researcher) (abstract only), [optimistic selection](https://link.springer.com/chapter/10.1007/978-3-642-17928-0_16) (abstract only), [Diversifying AI](https://arxiv.org/html/2308.09175v3).

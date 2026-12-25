@@ -9,10 +9,12 @@
 - 2026-12-25: the repository is renamed to `skua` and made public. This replaces the "keep private" lines in AGENTS.md and CLAUDE.md, which still need an update after T1.
 - 2026-12-25: go for the Antigravity research. It runs in a chat without web or git, from pasted code. Its claims are unverified until claude checks them.
 - 2026-12-25: order is antigravity -> claude -> visual review with Gabriel -> codex. No new engine work before Gabriel approves the final plan. Publishing and verifying b615779 (T1, T2) continues.
+- 2026-12-26: greedy method. Look for large gains first, with small matches.
+- 2026-12-26: Gabriel delegated the three-heads choice to claude. Outcome: one head by default, specialists tested late.
 
 ## Proposed, not yet approved
 - Learning happens between matches, never during one.
-- The three heads must beat one head at equal total nodes on one thread before parallel work starts.
+- `CODEX-PLAN.md`, waiting for Gabriel's go.
 
 ## Open
 - May Skua later use its own neural evaluation, trained on its own games?

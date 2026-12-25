@@ -1,0 +1,94 @@
+# CODEX-PLAN
+
+Status: **READY FOR GABRIEL'S GO.** Until then only P0 and P1 may run.
+Needs only `AGENTS.md` besides this file. Replaces the plans in `files/01`, `files/02` and `files/04`.
+Weights, margins and limits are proposals, not results. "Pair" = one opening played with both colours.
+
+## Method: greedy
+
+Build the change with the largest expected gain per hour first. Look for jumps of about +35 Elo, not +5.
+
+- **Judge:** the previous accepted Skua build, 1 thread, fixed nodes, paired openings, same binary settings.
+- **Test:** sequential test on pentanomial pairs, H0 = 0 Elo, H1 = +35 Elo, alpha = beta = 0.05, at most 400 pairs.
+- **Verdict:** accept, reject, or `PARKED` when 400 pairs do not decide. Parked is not accepted.
+- **Speed changes** need another gate, because fixed nodes cannot see them: identical node counts and scores, plus higher nodes/s on the same host.
+- **Escape from local optima:** after every five decided patches, test all compatible parked patches together once. If the bundle passes, accept the bundle.
+- Fresh openings for each final test. Never tune on the openings that judge.
+- After three rejects in a row, stop and report to claude.
+
+## Contracts for every commit
+
+One task = one or more small commits, one idea each. Perft unchanged. Same input gives the same move, score and node count in three fresh processes. No Stockfish code, weights or evaluations. Rollback = `git revert` of that commit. No push to main, no merge, no force-push.
+
+## P0. Publish the engine
+- Depends on: rescue package. Do: the message "ONLY OPEN TASK: publish b615779" plus the public-repo scan.
+- Gate: `git ls-remote origin feat/skua-v1-bench` = `b615779ba2f145704d37c8082393b41a79d1251a`.
+
+## P1. Verify and inventory
+- Depends on: P0. Fresh clone: build, tests, depth-4 ablation, recount W/D/L from raw games.
+- Also deliver `docs/INVENTORY.md`: for each item in P5 to P7, state `present`, `partial` or `absent`, with file and function.
+- Gate: ablation counts equal the stored output exactly. Skip later work that already exists: test it instead.
+- Out of scope: engine edits.
+
+## P2. Audit log
+- Depends on: P1. Files: match runner, `bench/`.
+- `games.jsonl`: run, pair, opening id and FEN, game in pair, colour, result, termination, plies, both binary hashes, opponent options, limit, threads, hash size, host, PGN hash.
+- `pairs.csv`: run, pair, opening, both scores, pair score in {0, 0.5, 1, 1.5, 2}.
+- Report: W/D/L, pentanomial counts, 95% t-interval over pairs, cluster bootstrap with fixed seed, sequential-test state.
+- Failing test first: a run with one missing pair half must be refused.
+- Gate: the existing 100 games are backfilled from raw records and match P1.
+
+## P3. Belts
+- Depends on: P2. 25 pairs each: random mover, material-only depth 1, Stockfish minus queen (one sanity rung), Stockfish at 1, 100, 1,000 and 10,000 nodes.
+- Pin the Stockfish tag and binary hash, 1 thread, fixed hash, `ucinewgame` per game.
+- Output: measured order, and the rung where Skua scores 25-75%. Repeat 25 pairs there after each accepted patch.
+- Belts show progress. They never accept a patch. Full strength stays locked until the 1-node lower bound exceeds 50%.
+
+## P4. One board
+- Depends on: P1. One mutable board, `make` and `unmake`, undo stack indexed by ply.
+- Undo stores: captured piece, castling, en passant, halfmove clock, previous key.
+- Masks: two plain `int array`s of 12 (squares 0-62 and square 63). Do **not** reuse `Split.t`: `Split.toggle` builds a new pair each time. Alternative to measure: Bigarray int64 with direct monomorphic access.
+- Failing test first: corrupt one undo field on purpose, the round-trip test must catch it.
+- Tests: compare with the copying version after every make and unmake, including castling, en passant, promotion, square 63.
+- Gate: perft equal, search node counts equal, `Gc.minor_words` delta 0 over 1M nodes after warmup, nodes/s higher.
+
+## P5. Greedy queue: search and evaluation
+- Depends on: P2, P3, P4. One item at a time, in this order. Skip what P1 marks present and tested.
+
+1. **Quiescence with exchange evaluation.** Resolve captures at the leaves, skip losing captures, search all evasions in check. Check the exchange routine against a slow recursive oracle.
+2. **Tapered material and piece-square tables**, handwritten. `(mg * phase + eg * (24 - phase)) / 24`. Colour-mirror test.
+3. **Move ordering:** hash move, good captures, killers, history, losing captures.
+4. **Pruning profile.** `tactical = in check, gives check, last move was a capture or promotion, or 2+ attackers near the king`. Quiet: null move, late-move reductions, futility on. Tactical: null move and futility off, reductions one ply less. Ablate each switch alone on 200+ positions.
+5. **Pawns:** passed, doubled, isolated, with a pawn hash.
+6. **King safety:** shield and attack units, middlegame only.
+7. **Mop-up**, then **aspiration windows** and **check/recapture extensions**.
+
+- Reorder only on evidence from P6 or the parked list. Tell claude why.
+
+## P6. Error memory
+- Depends on: P2. Runs beside P5, after each match, offline.
+- Replay lost and drawn games with Skua at 20x nodes. Store the first move that is at least 100 centipawns worse: FEN, played, preferred, gap, phase, motif, SHA, game id. Label `SELF-JUDGED`.
+- Split by game: 80% visible, 20% hidden. The largest visible motif suggests the next item in P5.
+- Never learn during a match. Never store replies to one opponent.
+- Gate: the same input gives the same ledger, and a planted hanging-piece blunder is found.
+
+## P7. The dragon: specialists, not a parliament
+- Depends on: P5 items 1 to 4 decided. Three search profiles with one shared evaluation: `attack`, `guard`, `deep`.
+- **Step 1, selector.** Only **one** profile searches each move, with the full node budget. First measure whether profiles differ by opening family. Choose the profile per family from training games only, then test on unseen games against the best single profile.
+- Stop if no family shows a stable difference, or if the selector does not beat the best single profile. Record the negative result.
+- **Step 2, consultation**, only with extra cores and after step 1 is decided. Each head gets a full search. On disagreement, `guard` searches every candidate to equal depth and the highest score wins. No majority vote. Must beat ordinary Lazy SMP with the same number of cores at equal time.
+- Transposition scores stay inside a profile. Move hints may be shared.
+
+Evidence:
+- Consultation with four full programs scored 60% against one (Hoki, Omori, Ito 2014). That used more total computing. It does not support splitting one budget.
+- Selecting by highest evaluation beat majority voting in shogi (Sugiyama et al. 2010).
+- Selecting one specialist per opening, at equal search per move, gave AlphaZero's diverse league about +50 Elo (Zahavy et al. 2023). Those were trained neural players, so transfer to Skua is `OPEN`.
+
+## P8. Local DeepSeek as breaker
+- Depends on: P1. As in the message to codex-mac: 10 planted bugs, 10 harmless changes. Keep it at 3+ found and at most 5 false alarms. Never during matches.
+
+## Parked for later
+Parallel search on OCaml Domains, and a small neural evaluation trained only on Skua's own games. Revisit after P7.
+
+## Report per task
+SHA, verdict, pentanomial counts, pairs played, nodes/s, words per node, failures. Send to claude, then wait for the review before the next strength item.
