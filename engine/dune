@@ -1,0 +1,13 @@
+(library
+ (name engine)
+ (modules bitboard chess position evaluation transposition search))
+
+(executable
+ (name cli)
+ (modules cli)
+ (libraries engine))
+
+(executable
+ (name skua)
+ (modules skua)
+ (libraries engine unix threads))

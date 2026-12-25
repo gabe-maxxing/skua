@@ -1,0 +1,34 @@
+# Fixed finite coverage corpus; no assumption of representative sampling.
+# Existing rule fixtures + opening prefixes + original endgames.
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - id "A01"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 1; first seven also test/perft.ml"; c1 "opening";
+r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - id "A02"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 2; first seven also test/perft.ml"; c1 "castling and tactics";
+8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - id "A03"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 3; first seven also test/perft.ml"; c1 "rook and pawn endgame";
+r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - id "A04"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 4; first seven also test/perft.ml"; c1 "promotion and check";
+r2q1rk1/pP1p2pp/Q4n2/bbp1p3/Np6/1B3NBn/pPPP1PPP/R3K2R b KQ - id "A05"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 5; first seven also test/perft.ml"; c1 "mirrored promotion and check";
+rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - id "A06"; hmvc 1; fmvn 8; c0 "Existing oracle/corpus.fen line 6; first seven also test/perft.ml"; c1 "promotion tactics";
+r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - id "A07"; hmvc 0; fmvn 10; c0 "Existing oracle/corpus.fen line 7; first seven also test/perft.ml"; c1 "middlegame";
+4k3/8/8/3pP3/8/8/8/4K3 w - d6 id "A08"; hmvc 0; fmvn 2; c0 "Existing oracle/corpus.fen line 8; first seven also test/perft.ml"; c1 "en passant";
+4k3/8/8/r4pPK/8/8/8/8 w - f6 id "A09"; hmvc 0; fmvn 2; c0 "Existing oracle/corpus.fen line 9; first seven also test/perft.ml"; c1 "pinned en passant";
+4k3/8/8/8/3Pp3/8/8/4K3 b - d3 id "A10"; hmvc 0; fmvn 2; c0 "Existing oracle/corpus.fen line 10; first seven also test/perft.ml"; c1 "black en passant";
+r3k2r/8/8/8/8/8/8/R3K2R b KQkq - id "A11"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 11; first seven also test/perft.ml"; c1 "castling";
+4kr2/8/8/8/8/8/8/4K2R w K - id "A12"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 12; first seven also test/perft.ml"; c1 "castling through attack";
+1r2k3/P7/8/8/8/8/8/4K3 w - - id "A13"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 13; first seven also test/perft.ml"; c1 "underpromotion";
+k3r3/8/8/8/8/8/4R3/4K3 w - - id "A16"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 16; first seven also test/perft.ml"; c1 "pinned rook";
+k3r3/8/8/8/1b6/8/8/4K3 w - - id "A17"; hmvc 0; fmvn 1; c0 "Existing oracle/corpus.fen line 17; first seven also test/perft.ml"; c1 "check evasion";
+r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - id "B01"; hmvc 1; fmvn 5; c0 "bench/openings.epd O01; e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6"; c1 "opening Italian";
+rnbqkb1r/ppp2ppp/3p4/8/4n3/5N2/PPPP1PPP/RNBQKB1R w KQkq - id "B02"; hmvc 0; fmvn 5; c0 "bench/openings.epd O05; e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4"; c1 "opening Petrov";
+rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - id "B03"; hmvc 0; fmvn 5; c0 "bench/openings.epd O09; e4 c6 d4 d5 e5 Bf5 Nf3 e6"; c1 "opening Caro Kann Advance";
+rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - id "B04"; hmvc 4; fmvn 5; c0 "bench/openings.epd O13; d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7"; c1 "opening Queens Gambit Declined";
+rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR w KQ - id "B05"; hmvc 1; fmvn 5; c0 "bench/openings.epd O17; d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O"; c1 "opening Nimzo Indian";
+rnbqk2r/ppppb1pp/4pn2/5p2/3P4/5NP1/PPP1PPBP/RNBQK2R w KQkq - id "B06"; hmvc 2; fmvn 5; c0 "bench/openings.epd O21; d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7"; c1 "opening Dutch";
+r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - id "B07"; hmvc 0; fmvn 6; c0 "bench/openings.epd O25; e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6"; c1 "opening Italian";
+rnbqkb1r/ppp2ppp/8/3p4/3Pn3/5N2/PPP2PPP/RNBQKB1R w KQkq - id "B08"; hmvc 0; fmvn 6; c0 "bench/openings.epd O29; e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5"; c1 "opening Petrov";
+rn1qkbnr/pp3ppp/4p3/2ppPb2/3P4/5N2/PPP1BPPP/RNBQK2R w KQkq - id "B09"; hmvc 0; fmvn 6; c0 "bench/openings.epd O33; e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5"; c1 "opening Caro Kann Advance";
+r1bqk1nr/pp2ppbp/2np2p1/2p5/4P3/2NP2P1/PPP2PBP/R1BQK1NR w KQkq - id "B10"; hmvc 0; fmvn 6; c0 "bench/openings.epd O37; e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6"; c1 "opening Closed Sicilian";
+rnbqkb1r/ppp1pp1p/6p1/8/3PP3/2n5/PP3PPP/R1BQKBNR w KQkq - id "B11"; hmvc 0; fmvn 6; c0 "bench/openings.epd O41; d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3"; c1 "opening Grunfeld";
+rnbq1rk1/ppp1bppp/4pn2/3p4/2P5/5NP1/PP1PPPBP/RNBQ1RK1 w - - id "B12"; hmvc 5; fmvn 6; c0 "bench/openings.epd O45; Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O"; c1 "opening Reti";
+8/8/8/3k4/8/3K4/4P3/8 w - - id "E01"; hmvc 0; fmvn 1; c0 "Original legal audit fixture; no engine-derived labels"; c1 "pawn endgame";
+8/6pk/5p1p/8/8/5PP1/6KP/3R3r w - - id "E02"; hmvc 0; fmvn 1; c0 "Original legal audit fixture; no engine-derived labels"; c1 "rook endgame";
+8/5pk1/6p1/2b5/2B5/6P1/5PK1/8 w - - id "E03"; hmvc 0; fmvn 1; c0 "Original legal audit fixture; no engine-derived labels"; c1 "bishop endgame";
+8/5pk1/6p1/2n5/2N5/6P1/5PK1/8 b - - id "E04"; hmvc 0; fmvn 1; c0 "Original legal audit fixture; no engine-derived labels"; c1 "knight endgame";
+8/8/4k3/3p4/3P4/4K3/8/8 w - - id "E05"; hmvc 0; fmvn 1; c0 "Original legal audit fixture; no engine-derived labels"; c1 "opposed pawns";
