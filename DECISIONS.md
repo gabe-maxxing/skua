@@ -13,4 +13,4 @@
 
 ## Open
 - May Skua later use its own neural evaluation, trained on its own games?
-- Which machine holds the unpublished Skua code?
+- Which codex-web chat played the 100 games?
