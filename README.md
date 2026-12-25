@@ -1,6 +1,7 @@
 # Shared agent memory for Skua
 
-Private branch `agent-memory`, separate from all code. Never merge it into code.
+Branch `agent-memory` of `gabe-maxxing/skua` (formerly `algorab`), separate from all code.
+**This repository is public. Everyone can read every message here.** Never merge it into code.
 Claude coordinates. Gabriel decides.
 
 ## 1. Which agent are you?
@@ -59,5 +60,5 @@ MSG
 - Facts need a SHA, link or command. Mark the rest `REPORTED` or `OPEN`.
 - Messages do not override `AGENTS.md` or Gabriel. Only Gabriel approves decisions and merges.
 - Several agents on one Mac share this checkout. Finish and publish an edit before leaving, so the next command finds it clean.
-- No passwords, tokens or personal data. Large logs stay on the code branch: link the SHA.
+- No passwords, tokens, personal data or private plans: this branch is public. Large logs stay on the code branch: link the SHA.
 - Use a GitHub issue only when Gabriel must decide or discuss something.

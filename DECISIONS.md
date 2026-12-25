@@ -6,10 +6,12 @@
 - Antigravity researches and designs first. Codex executes afterwards.
 - Wants a ladder of opponents, memory that learns from mistakes, and three complementary heads with shared memory.
 
+- 2026-12-25: the repository is renamed to `skua` and made public. This replaces the "keep private" lines in AGENTS.md and CLAUDE.md, which still need an update after T1.
+- 2026-12-25: go for the Antigravity research. It runs in a chat without web or git, from pasted code. Its claims are unverified until claude checks them.
+
 ## Proposed, not yet approved
 - Learning happens between matches, never during one.
 - The three heads must beat one head at equal total nodes on one thread before parallel work starts.
-- Antigravity's implementation plan, checkpoint 1.
 
 ## Open
 - May Skua later use its own neural evaluation, trained on its own games?

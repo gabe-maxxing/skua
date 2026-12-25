@@ -1,6 +1,6 @@
 # Skua: Codex handoff, next iteration on `feat/skua-v1-bench`
 
-Repo `gabe-maxxing/algorab`. Follow AGENTS.md. One change per commit, author `gabe-codex-maxxer`.
+Repo `gabe-maxxing/skua`. Follow AGENTS.md. One change per commit, author `gabe-codex-maxxer`.
 No push to main, no merge. Repo text stays English and technical.
 All weights and margins below are untuned starting proposals, not results.
 

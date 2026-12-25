@@ -8,7 +8,7 @@ Agents change only the status and link of their own rows.
 | T1 | Publish rescued commit `b615779` without force | codex-mac | TODO | Bundle on the Mac | `origin/feat/skua-v1-bench` equals `b615779` |
 | T2 | Verify the published code on the Mac | codex-mac | WAITING | T1 | Fresh clone builds, tests pass, ablation node counts match, W/D/L recounted |
 | T3 | Trial DeepSeek as breaker | codex-mac | WAITING | T2 | Trial numbers reported, keep or stop |
-| T4 | Research and architecture | antigravity | WAITING | Gabriel's go | `CODEX-PLAN.md` delivered |
+| T4 | Research and architecture | antigravity | DOING | - | `CODEX-PLAN.md` delivered |
 | T5 | Review the architecture and plan | claude | WAITING | T4 | Findings sent, decision list for Gabriel |
 | T6 | A: audit schema, backfill of the existing pairs | codex-mac | WAITING | T2 | Pair-level report from raw games |
 | T7 | B: sparring ladder | codex-mac | WAITING | T6 | A tier with 25-75% score found |
