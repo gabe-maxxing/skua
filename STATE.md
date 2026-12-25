@@ -12,5 +12,6 @@ Updated 2026-12-25 by claude.
 |---|---|
 | codex | Native Mac app. Builds, tests, verifies |
 | codex-web | Web, 200 plan. Publishes the engine from its cloud environment |
+| deepseek | Local on the Mac. Breaker: proposes bugs with a test. On trial, not connected yet |
 | antigravity | Researches and designs, writes only `docs/research/skua/` |
 | claude | Reviews, orchestrates, writes handoffs |
