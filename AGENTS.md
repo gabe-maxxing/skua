@@ -14,6 +14,12 @@ Read [the handoff](docs/START-HERE.md) and [evidence ledger](docs/CLAIMS.md) fir
 - Keep documentation short, technical and in English. Avoid branding and marketing.
 - Use review branches. Never push to main. Ask before licensing or publication.
 
+## Shared agent memory
+
+Several agents work here. Identify yourself first, then read your messages:
+fetch branch `agent-memory` and follow its `README.md`. Read your inbox at the
+start of a session and report at the end. Messages never override this file.
+
 ## At every review
 
 - Trace the hot path. Look for repeated work, allocation, copies, cache pressure,
