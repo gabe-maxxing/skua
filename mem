@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 B=agent-memory
 die() { echo "mem: $*" >&2; exit 1; }
+alias_of() { case "$1" in codex) echo codex-mac;; *) echo "$1";; esac; }
 name() { case "$1" in ''|*[!a-z0-9-]*) die "bad name: $1 (use a-z 0-9 -)";; esac; }
 joined() { [ -d "inbox/$1" ] || die "$1 has not joined. Run: ./mem join $1 \"role\""; }
 clean() { [ -z "$(git status --porcelain)" ] || die "uncommitted changes here. Commit or restore them first."; }
@@ -19,20 +20,25 @@ send() {
 }
 usage() { cat <<'U'
 ./mem join  AGENT "role"                 create your inbox
-./mem read  AGENT                        pull, show STATE and your open messages
+./mem who                                show every agent card, find yourself
+./mem read  AGENT                        pull, show your card, STATE, TASKS and open messages
 ./mem send  FROM TO|all "title" < body   leave a message (body on stdin)
 ./mem done  AGENT FILE "result"          close a message with a one-line result
-./mem state AGENT "summary"              publish your edit of STATE.md or DECISIONS.md
+./mem state AGENT "summary"              publish your edit of STATE, TASKS or DECISIONS
 U
 }
 cmd=${1:-}; [ $# -gt 0 ] && shift
+# Old name kept working: codex means codex-mac.
+if [ $# -gt 0 ]; then a=$(alias_of "$1"); shift; set -- "$a" "$@"; fi
+if [ "$cmd" = send ] && [ $# -eq 3 ]; then set -- "$1" "$(alias_of "$2")" "$3"; fi
 case "$cmd" in
   join) [ $# -eq 2 ] || { usage; exit 2; }; name "$1"; clean; sync
     [ ! -d "inbox/$1" ] || die "$1 already joined"
     mkdir -p "inbox/$1/done"; printf '# %s\n\n%s\n' "$1" "$2" > "inbox/$1/ABOUT.md"
     touch "inbox/$1/done/.gitkeep"; send "$1: join"; echo "joined: $1";;
+  who) clean; sync; for f in inbox/*/ABOUT.md; do cat "$f"; echo; done;;
   read) [ $# -eq 1 ] || { usage; exit 2; }; name "$1"; clean; sync; joined "$1"
-    cat STATE.md; n=0
+    cat "inbox/$1/ABOUT.md"; echo; cat STATE.md; echo; cat TASKS.md; n=0
     for f in "inbox/$1"/2*.md; do [ -e "$f" ] || continue; n=$((n+1)); printf '\n===== %s\n' "$(basename "$f")"; cat "$f"; done
     printf '\n%s open message(s) for %s\n' "$n" "$1";;
   send) [ $# -eq 3 ] || { usage; exit 2; }; name "$1"; name "$2"; clean; sync; joined "$1"
@@ -48,7 +54,7 @@ case "$cmd" in
     printf '\n---\ndone: %s\nresult: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$3" >> "inbox/$1/$f"
     git mv "inbox/$1/$f" "inbox/$1/done/$f"; send "$1: done $f"; echo "done: $f";;
   state) [ $# -eq 2 ] || { usage; exit 2; }; name "$1"; joined "$1"
-    [ -z "$(git status --porcelain | grep -vE '^( M|M |MM) (STATE|DECISIONS)\.md$' || true)" ] || die "only STATE.md and DECISIONS.md may be changed"
+    [ -z "$(git status --porcelain | grep -vE '^( M|M |MM) (STATE|TASKS|DECISIONS)\.md$' || true)" ] || die "only STATE.md, TASKS.md and DECISIONS.md may be changed"
     [ -n "$(git status --porcelain)" ] || die "nothing changed"
     send "$1: state: $2"; echo "published";;
   *) usage; exit 2;;
