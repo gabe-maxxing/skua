@@ -8,6 +8,7 @@
 
 - 2026-12-25: the repository is renamed to `skua` and made public. This replaces the "keep private" lines in AGENTS.md and CLAUDE.md, which still need an update after T1.
 - 2026-12-25: go for the Antigravity research. It runs in a chat without web or git, from pasted code. Its claims are unverified until claude checks them.
+- 2026-12-25: order is antigravity -> claude -> visual review with Gabriel -> codex. No new engine work before Gabriel approves the final plan. Publishing and verifying b615779 (T1, T2) continues.
 
 ## Proposed, not yet approved
 - Learning happens between matches, never during one.
