@@ -8,8 +8,13 @@ strength and formal verification are not established by the correctness tests.
 
 ## Play, test and export
 
-This implementation branch is `feat/skua-v1-bench`, based exactly on
+This implementation branch is `feat/skua-v1-bench`. Its original base was
 `632765e29492f369711d1329c5af9153d4270dbe` from `handoff/workload-68e4a6b`.
+After the temporary workspace and exports became unavailable, the source was
+recovered from GitHub commit `d1d830b9f0a6a11815afe9e424ff779e8efe4310`:
+all 69 file blobs match tree `b507642dde86942f5eef87b55608bfe252e32c34`.
+The recovery is a new root snapshot, not a reconstruction of the original Git
+ancestry. Replay and round-2 exports are new executions, not recovered old data.
 After the pinned setup below:
 
 ```sh
@@ -49,6 +54,28 @@ Stockfish is used only when already installed, with 50 openings and both colors.
 If absent, its status is `SKIPPED: stockfish not found`; W/D/L and intervals are
 null. Node savings do not establish stronger play. See [the audit protocol](bench/AUDIT.md)
 for draw claims, censored games, paired statistics and replay pins.
+
+For round 2, the match budget is separate from the ablation budget. Install an
+official external Stockfish binary, then pin its SHA-256 explicitly:
+
+```sh
+make audit-export AUDIT_ARGS='--stockfish /path/to/stockfish --stockfish-sha256 <binary-sha256> --match-budget nodes --match-nodes 20000 --run-label round2 --prior-exports-unavailable'
+make audit-verify
+make audit-matrix
+```
+
+`audit-matrix` compares baseline, NMP only, LMR only, futility only and all cuts
+at depth 4, depth 5 and 20,000 nodes: 480 searches and 384 baseline comparisons.
+It records reported NPS and measured elapsed time separately, plus legal PVs,
+actual completed depth, best-move stability and explicit failure statuses.
+Run the matrix and opponent suite sequentially when comparing their timing.
+The schema and verifier are `bench/summary.schema.json` and
+`bench/verify_audit.py`. `make test` also executes their regression tests.
+Generated outputs are ignored by Git; the source commit and raw-file checksums
+in each report identify the measured run.
+Exporters refuse to overwrite existing evidence by default. Choose a fresh
+`--output` directory, or pass `--replace-output` explicitly when replacement is
+intended. Keep the published replay and round-2 directories separate.
 
 Share the JSON/HTML and raw files directly. The feature branch stays in the
 private repository; this helper does not publish to Pages or create a Gist.

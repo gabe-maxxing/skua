@@ -4,3 +4,6 @@ _opam/
 *.events
 __pycache__/
 *.pyc
+bench/replay/
+bench/out/
+bench/matrix/

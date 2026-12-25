@@ -81,9 +81,11 @@ Each opening is played twice with opposite Skua colors. Opening order and the
 first color are seeded; both engines start fresh per game. Python-chess checks
 move legality and determines game outcomes. Claimable draws are taken
 symmetrically with `outcome(claim_draw=True)`. A maximum of 400 additional plies
-is a censoring limit, **not an automatic draw**. A protocol/engine error is
-censored and aborts further matches. Raw per-ply counts and timings retain any
-opponent node-budget overshoot.
+is a censoring limit, **not an automatic draw**. A timeout, protocol error, or
+engine error has its own status and no W/D/L result; later scheduled games
+continue. Raw per-ply counts and timings retain any opponent node-budget
+overshoot. Bound-tagged opponent scores remain explicitly tagged and do not
+invalidate an otherwise legal move or completed game.
 
 Only pairs in which both games completed with opposite colors and the same FEN
 enter W/D/L rates. Raw CSV/PGN retains censored/unpaired games. Exclusions and
@@ -105,6 +107,10 @@ also resamples whole opening pairs 5,000 times and records exploratory 2.5/97.5
 percentiles. These are conditional on this completed fixed corpus. Related
 opening lines can still be dependent, and boundary samples can give degenerate
 bootstrap intervals. There is no significance, Elo or dominance conclusion.
+The pair-level Hoeffding interval is also reported as a bounded-mean reference
+under an explicit independent-pairs assumption. The fixed, related opening
+prefixes do not establish that assumption. In particular, an all-loss bootstrap
+interval collapsing to zero is not evidence that the underlying rate is zero.
 
 Primary references:
 
@@ -124,7 +130,7 @@ file links remain relative and it needs no CDN. No absolute personal path,
 credential or token belongs in the report.
 
 Raw files: `ablation_nodes.csv`, `stockfish_games.csv`, `stockfish_games.pgn`,
-`stockfish_moves.csv`, `invariants.json`, `search_checks.json`, both test
+`stockfish_moves.csv`, `stockfish_options.jsonl`, `invariants.json`, `search_checks.json`, both test
 executables' stdout/stderr and
 `build_commands.txt`. The summary SHA identifies the code used, not a later
 commit that only adds generated reports. Keep code and report commits distinct
@@ -132,3 +138,21 @@ to avoid a self-referential commit identifier.
 
 The harness does not publish or upload files. Share the generated files directly;
 publishing from this private repository needs a separate explicit decision.
+
+## Round-2 matrix and artifact checks
+
+`make audit-matrix` uses the same fixed 32-position corpus and compares five
+configurations (baseline, NMP only, LMR only, futility only, all cuts) at depth 4,
+depth 5, and 20,000 nodes. Its 480 searches and 384 comparisons are exported to
+`bench/matrix`. One fresh process per search prevents TT carry-over. Reported
+engine NPS and play wall-time NPS have separate columns. A fixed node budget
+compares reached depth and move stability; equal node totals at that cap are not
+an efficiency improvement. Timings are single observations on a shared host.
+
+`make audit-verify` independently checks schema v2, raw byte hashes, CSV sums,
+complete color-pair accounting, Wilson intervals, pair intervals, legal PGN
+replay, and CSV/PGN agreement. This verifies consistency of the delivered
+evidence; it is not an attestation of execution or a formal engine proof.
+Stockfish options include advertised defaults and actual per-game transmitted
+`setoption` commands. Null, missing, skipped, timeout, and censored results keep
+their distinct meanings.

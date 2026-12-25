@@ -13,6 +13,7 @@ import datetime as dt
 import hashlib
 import html
 import importlib.metadata
+import io
 import json
 import math
 import os
@@ -46,7 +47,7 @@ GAME_FIELDS = [
 ]
 MOVE_FIELDS = [
     "game_id", "played_ply", "engine", "color", "move", "depth", "nodes",
-    "score_cp", "score_mate", "completed_iteration", "elapsed_ms", "engine_time_ms",
+    "score_cp", "score_mate", "score_bound", "completed_iteration", "elapsed_ms", "engine_time_ms",
 ]
 
 
@@ -155,6 +156,29 @@ def quantile(values: list[float], probability: float) -> float:
     return values[lower] + (values[upper] - values[lower]) * (index - lower)
 
 
+def pair_hoeffding(win_rate: float, non_loss_rate: float, pairs: int) -> dict[str, Any] | None:
+    """Conditional interval for bounded pair means; no game-independence claim.
+
+    For independent Xi in [0,1], Hoeffding gives
+    P(|mean(X)-mean(E[X])| >= e) <= 2 exp(-2 m e^2).
+    Games inside Xi may be dependent. Independence across opening pairs and a
+    probability model for those outcomes are assumptions, not facts of this
+    fixed deterministic experiment. Related prefixes/censoring can violate it.
+    Reference: Hoeffding (1963), DOI 10.1080/01621459.1963.10500830.
+    """
+    if pairs == 0:
+        return None
+    if pairs < 0 or not 0 <= win_rate <= non_loss_rate <= 1:
+        raise ValueError("invalid bounded pair observations")
+    half = math.sqrt(math.log(2 / .05) / (2 * pairs))
+    def interval(value: float) -> dict[str, float]:
+        return {"estimate": value, "low": max(0.0, value - half), "high": min(1.0, value + half)}
+    return {"method": "Hoeffding bound on independent [0,1] pair means", "confidence": .95,
+            "n_pairs": pairs, "half_width": half,
+            "win_rate": interval(win_rate), "non_loss_rate": interval(non_loss_rate),
+            "assumptions": "Conditional on independent opening-pair outcomes; within-pair dependence allowed. This fixed book is not a random population sample. Related opening lines and selective censoring can invalidate coverage; no extrapolated win probability."}
+
+
 def pair_statistics(rows: list[dict[str, Any]], seed: int, resamples: int = 5000) -> dict[str, Any]:
     """Exclude an entire pair if either color is censored, missing or erroneous."""
     groups: dict[str, list[dict[str, Any]]] = {}
@@ -194,13 +218,16 @@ def pair_statistics(rows: list[dict[str, Any]], seed: int, resamples: int = 5000
             "excluded_pairs": len(groups) - len(complete),
             "completed_games_before_pair_filter": sum(row["status"] == "COMPLETE" for row in rows),
             "censored_games": sum(row["status"] == "CENSORED" for row in rows),
+            "timeout_games": sum(row["status"] == "TIMEOUT" for row in rows),
             "error_games": sum(row["status"] == "ERROR" for row in rows),
-            "wilson_ci_95": reference, "pair_bootstrap_percentiles_95": bootstrap}
+            "noncomplete_games": sum(row["status"] != "COMPLETE" for row in rows),
+            "wilson_ci_95": reference, "pair_bootstrap_percentiles_95": bootstrap,
+            "pair_hoeffding_ci_95": pair_hoeffding(counts["W"] / n, (counts["W"] + counts["D"]) / n, len(complete)) if n else None}
 
 
 def open_csv(path: Path, fields: list[str]):
     stream = path.open("w", encoding="utf-8", newline="")
-    writer = csv.DictWriter(stream, fieldnames=fields)
+    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
     writer.writeheader()
     stream.flush()
     return stream, writer
@@ -216,6 +243,73 @@ def limit(args: argparse.Namespace):
     if args.budget == "movetime":
         return chess.engine.Limit(time=args.movetime / 1000)
     return chess.engine.Limit(**{args.budget: getattr(args, args.budget)})
+
+
+def match_arguments(args: argparse.Namespace) -> argparse.Namespace:
+    """Keep the match budget independent of the ablation workload."""
+    values = vars(args).copy()
+    values.update(budget=args.match_budget, depth=args.match_depth,
+                  nodes=args.match_nodes, movetime=args.match_movetime)
+    return argparse.Namespace(**values)
+
+
+def open_traced_engine(path: Path, timeout: float, commands: list[str]):
+    """Record actual outgoing UCI option commands without collecting search logs."""
+    chess = require_oracle()
+    class TracedProtocol(chess.engine.UciProtocol):
+        latest_score_bound: str | None = None
+
+        def send_line(self, line: str) -> None:
+            if line.startswith("setoption "):
+                commands.append(sanitized_text(line))
+            if line.startswith("go "):
+                self.latest_score_bound = None
+            super().send_line(line)
+
+        def line_received(self, line: str) -> None:
+            bound = uci_score_bound(line)
+            if bound is not None:
+                self.latest_score_bound = bound
+            super().line_received(line)
+    return chess.engine.SimpleEngine.popen(TracedProtocol, str(path), timeout=timeout)
+
+
+def uci_score_bound(line: str) -> str | None:
+    """Bound from this score line, before python-chess merges stale info flags."""
+    fields = line.split()
+    if len(fields) < 2 or fields[0] != "info" or fields[1] == "string" or "score" not in fields:
+        return None
+    index = fields.index("score")
+    if len(fields) <= index + 2 or fields[index + 1] not in {"cp", "mate"}:
+        return None
+    try:
+        int(fields[index + 2])
+    except ValueError:
+        return None
+    tag = fields[index + 3] if len(fields) > index + 3 else None
+    return "LOWER" if tag == "lowerbound" else "UPPER" if tag == "upperbound" else "EXACT"
+
+
+def latest_score_info(engine: Any, info: dict[str, Any]) -> dict[str, Any]:
+    """Keep the score's actual tag, rather than a flag from an earlier info row."""
+    observed = engine.protocol.latest_score_bound
+    if observed is None:
+        return info
+    result = {key: value for key, value in info.items() if key not in {"lowerbound", "upperbound"}}
+    if observed != "EXACT":
+        result["lowerbound" if observed == "LOWER" else "upperbound"] = True
+    return result
+
+
+def option_metadata(engine: Any, requested: dict[str, Any]) -> dict[str, Any]:
+    advertised = [{"name": option.name, "type": option.type, "default": option.default,
+                   "min": option.min, "max": option.max, "var": option.var}
+                  for option in engine.options.values()]
+    return {"advertised_uci_options": advertised,
+            "advertised_defaults": {item["name"]: item["default"] for item in advertised if item["type"] != "button"},
+            "applied_options": requested,
+            "protocol_cached_options": dict(engine.protocol.config),
+            "option_evidence": "Defaults advertised at UCI startup plus requested settings accepted by the pinned client. protocol_cached_options is python-chess state, not engine readback. Per-game actual sent setoption commands are retained in stockfish_options.jsonl; defaults need not cause a redundant setoption command."}
 
 
 def configure(engine: Any, args: argparse.Namespace, skua: bool, cuts: bool) -> dict[str, Any]:
@@ -237,19 +331,24 @@ def configure(engine: Any, args: argparse.Namespace, skua: bool, cuts: bool) -> 
     return requested
 
 
-def search_result(info: dict[str, Any], board: Any, move: Any, elapsed: float) -> dict[str, Any]:
+def search_result(info: dict[str, Any], board: Any, move: Any, elapsed: float,
+                  allow_bound: bool = False) -> dict[str, Any]:
     if "nodes" not in info or "depth" not in info or "score" not in info:
         raise AuditError("Search omitted required UCI nodes, depth or score")
     if any(not isinstance(info[key], int) or info[key] < 0 for key in ("nodes", "depth")):
         raise AuditError("Search reported invalid negative/noninteger depth or node count")
-    if info.get("lowerbound") or info.get("upperbound"):
+    bounded = bool(info.get("lowerbound") or info.get("upperbound"))
+    if info.get("lowerbound") and info.get("upperbound"):
+        raise AuditError("Root score is tagged with contradictory bounds")
+    if bounded and not allow_bound:
         raise AuditError("Root score is a bound, not an exact completed-iteration score")
     if move is None or move not in board.legal_moves:
         raise AuditError("Engine returned no legal move for a nonterminal fixture")
     score = info["score"].pov(board.turn)
     return {"nodes": int(info["nodes"]), "depth": int(info["depth"]),
             "score_cp": score.score(), "score_mate": score.mate(),
-            "completed": info["depth"] > 0,
+            "score_bound": "LOWER" if info.get("lowerbound") else "UPPER" if info.get("upperbound") else "EXACT",
+            "completed": info["depth"] > 0 and not bounded,
             "bestmove": move.uci(), "elapsed_ms": elapsed * 1000,
             "engine_time_ms": info["time"] * 1000 if "time" in info else None}
 
@@ -333,8 +432,31 @@ def find_stockfish(argument: str | None) -> Path | None:
     return next((path.resolve() for path in candidates if path.is_file() and os.access(path, os.X_OK)), None)
 
 
+def validate_game_pgn(text: str, opening_fen: str, final_board: Any,
+                      played_plies: int, result: str) -> None:
+    """Check every exported move and the exact six-field initial/final position."""
+    chess = require_oracle()
+    source = io.StringIO(text)
+    game = chess.pgn.read_game(source)
+    if game is None or game.errors or chess.pgn.read_game(source) is not None:
+        raise AuditError("PGN export did not parse as exactly one valid game")
+    board = game.board()
+    initial = chess.Board(opening_fen)
+    if board.fen(en_passant="fen") != initial.fen(en_passant="fen") or game.headers["Result"] != result:
+        raise AuditError("PGN opening/result differs from the measured game")
+    count = 0
+    for move in game.mainline_moves():
+        if move not in board.legal_moves:
+            raise AuditError("PGN export contains an illegal move")
+        board.push(move)
+        count += 1
+    if count != played_plies or board.fen(en_passant="fen") != final_board.fen(en_passant="fen"):
+        raise AuditError("PGN replay differs from the measured final board")
+
+
 def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
-             skua_white: bool, stockfish_path: Path, move_writer: Any) -> tuple[dict[str, Any], str]:
+             skua_white: bool, stockfish_path: Path, move_writer: Any,
+             option_writer: Any = None) -> tuple[dict[str, Any], str]:
     chess = require_oracle()
     board = chess.Board(opening["fen"])
     ident = f"{pair_id:03d}-{'W' if skua_white else 'B'}"
@@ -344,11 +466,15 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
     played = 0
     totals: dict[str, int | None] = {"skua": 0, "stockfish": 0}
     names = {"skua": "skua-v1.0", "stockfish": "Stockfish"}
+    sent: dict[str, list[str]] = {"skua": [], "stockfish": []}
+    requested: dict[str, Any] = {}
+    opened: dict[str, Any] = {}
     try:
-        with chess.engine.SimpleEngine.popen_uci(str(args.engine), timeout=args.timeout) as skua, \
-             chess.engine.SimpleEngine.popen_uci(str(stockfish_path), timeout=args.timeout) as opponent:
-            configure(skua, args, skua=True, cuts=True)
-            configure(opponent, args, skua=False, cuts=False)
+        with open_traced_engine(args.engine, args.timeout, sent["skua"]) as skua, \
+             open_traced_engine(stockfish_path, args.timeout, sent["stockfish"]) as opponent:
+            opened.update(skua=skua, stockfish=opponent)
+            requested["skua"] = configure(skua, args, skua=True, cuts=True)
+            requested["stockfish"] = configure(opponent, args, skua=False, cuts=False)
             names = {"skua": skua.id.get("name", "skua-v1.0"), "stockfish": opponent.id.get("name", "Stockfish")}
             for ply in range(args.max_plies):
                 outcome = board.outcome(claim_draw=True)
@@ -359,7 +485,8 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
                 engine = skua if is_skua else opponent
                 tick = time.monotonic()
                 response = engine.play(board, limit(args), game=ident, info=chess.engine.INFO_ALL)
-                measured = search_result(response.info, board, response.move, time.monotonic() - tick)
+                measured = search_result(latest_score_info(engine, response.info), board, response.move,
+                                         time.monotonic() - tick, allow_bound=True)
                 # Stockfish may stop after an iteration rather than the precise
                 # requested node; retain actual counts instead of hiding overshoot.
                 totals[name] = int(totals[name]) + measured["nodes"]
@@ -367,6 +494,7 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
                                       "color": "white" if board.turn else "black", "move": measured["bestmove"],
                                       "depth": measured["depth"], "nodes": measured["nodes"],
                                       "score_cp": measured["score_cp"], "score_mate": measured["score_mate"],
+                                      "score_bound": measured["score_bound"],
                                       "completed_iteration": measured["completed"],
                                       "elapsed_ms": measured["elapsed_ms"], "engine_time_ms": measured["engine_time_ms"]})
                 board.push(response.move)
@@ -376,10 +504,15 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
                 status = "COMPLETE"
                 result_text = outcome.result()
                 termination = outcome.termination.name
+    except (TimeoutError, subprocess.TimeoutExpired) as error:
+        status, error_text = "TIMEOUT", safe_error(error)
+        result_text = "*"
+        termination = "engine/protocol timeout; no W/D/L assignment"
     except Exception as error:
         # A protocol failure is evidence about the run, never an invented loss
         # for the opponent or a draw assigned by the ply cap.
         status, error_text = "ERROR", safe_error(error)
+        result_text = "*"
         termination = "engine/protocol failure; censored without a W/D/L assignment"
     skua_result = None
     if status == "COMPLETE":
@@ -395,37 +528,51 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
     game.headers.update({"Event": "Skua audit", "Site": "local", "Date": dt.datetime.now(dt.timezone.utc).strftime("%Y.%m.%d"),
                          "Round": ident, "White": names["skua"] if skua_white else names["stockfish"],
                          "Black": names["stockfish"] if skua_white else names["skua"], "Result": result_text,
-                         "Termination": termination, "OpeningId": opening["id"], "PairId": str(pair_id)})
-    return row, str(game.accept(chess.pgn.StringExporter(headers=True, variations=False, comments=True)))
+                         "Termination": termination, "OpeningId": opening["id"], "PairId": str(pair_id),
+                         "SetUp": "1", "FEN": opening["fen"],
+                         "RunLabel": args.run_label, "BudgetKind": args.budget,
+                         "BudgetValue": str(budget(args)["value"]), "HashMB": str(args.hash_mb),
+                         "Threads": str(args.threads)})
+    pgn = str(game.accept(chess.pgn.StringExporter(headers=True, variations=False, comments=True)))
+    validate_game_pgn(pgn, opening["fen"], board, played, result_text)
+    if option_writer is not None:
+        option_writer.write(json.dumps({"game_id": ident, "opening_id": opening["id"], "status": status,
+                           "requested_options": requested,
+                           "protocol_cached_options": {name: dict(engine.protocol.config) for name, engine in opened.items()},
+                           "sent_setoption_commands": sent}, allow_nan=False, sort_keys=True) + "\n")
+        option_writer.flush()
+    return row, pgn
 
 
 def stockfish_match(args: argparse.Namespace, openings: list[dict[str, Any]], path: Path | None) -> tuple[dict[str, Any], Any, dict[str, Any]]:
     game_stream, game_writer = open_csv(args.output / "stockfish_games.csv", GAME_FIELDS)
     move_stream, move_writer = open_csv(args.output / "stockfish_moves.csv", MOVE_FIELDS)
     pgn_stream = (args.output / "stockfish_games.pgn").open("w", encoding="utf-8")
+    option_stream = (args.output / "stockfish_options.jsonl").open("w", encoding="utf-8")
     try:
         if path is None:
             return {"status": "SKIPPED", "reason": "stockfish not found", "W": None, "D": None, "L": None, "N": None}, None, {"status": "SKIPPED", "reason": "stockfish not found"}
-        chess = require_oracle()
+        match_args = match_arguments(args)
         fingerprint = sha256_file(path)
         if args.stockfish_sha256 and fingerprint != args.stockfish_sha256.lower():
             raise AuditError("Stockfish binary SHA256 differs from the requested pin")
-        with chess.engine.SimpleEngine.popen_uci(str(path), timeout=args.timeout) as engine:
-            config = configure(engine, args, skua=False, cuts=False)
+        probe_commands: list[str] = []
+        with open_traced_engine(path, args.timeout, probe_commands) as engine:
+            config = configure(engine, match_args, skua=False, cuts=False)
             metadata = {"status": "FOUND", "binary": path.name, "sha256": fingerprint,
                         "uci_name": engine.id.get("name", "UNVERIFIED"), "options": config,
+                        **option_metadata(engine, config), "probe_sent_setoption_commands": probe_commands,
                         "evaluation": "External binary's installed default; no labels or weights imported into Skua",
-                        "pin": "Use --stockfish-sha256 with this digest on replay"}
+                        "pin": "REQUIRED_AND_MATCHED" if args.stockfish_sha256 else "UNPINNED: use --stockfish-sha256 with this digest on replay"}
         order = list(enumerate(openings, 1))
         rng = random.Random(args.seed)
         rng.shuffle(order)
         rows = []
-        abort = False
         for pair_id, opening in order:
             colors = [True, False]
             rng.shuffle(colors)
             for skua_white in colors:
-                row, pgn = one_game(args, opening, pair_id, skua_white, path, move_writer)
+                row, pgn = one_game(match_args, opening, pair_id, skua_white, path, move_writer, option_stream)
                 game_writer.writerow(row)
                 game_stream.flush()
                 move_stream.flush()
@@ -433,18 +580,16 @@ def stockfish_match(args: argparse.Namespace, openings: list[dict[str, Any]], pa
                 pgn_stream.flush()
                 rows.append(row)
                 print(f"stockfish {len(rows)}/{2 * len(openings)} {row['game_id']}: {row['status']} {row['skua_result'] or '*'}", flush=True)
-                if row["status"] == "ERROR":
-                    abort = True
-                    break
-            if abort:
-                break
+        if sha256_file(path) != fingerprint:
+            raise AuditError("Stockfish binary changed while the match was running")
         stats = pair_statistics(rows, args.seed)
         wilson_data = stats.pop("wilson_ci_95")
-        stats.update({"status": "PARTIAL" if stats["error_games"] or stats["censored_games"] or stats["attempted_games"] < 2 * len(openings) else "MEASURED",
+        stats.update({"status": "PARTIAL" if stats["noncomplete_games"] or stats["attempted_games"] < 2 * len(openings) else "MEASURED",
                       "planned_pairs": len(openings), "scheduled_games": len(openings) * 2,
                       "population": "Only complete paired-color games from this exact fixed opening corpus",
                       "draw_policy": "python-chess outcome(claim_draw=True): legal claimable draws are taken symmetrically before the next search",
-                      "censor_policy": "Ply cap and engine failures are censored; both games of an incomplete pair are excluded from W/D/L rates",
+                      "censor_policy": "Ply caps, timeouts and engine errors retain distinct statuses without W/D/L. Both games of an incomplete pair are excluded from rates. Per-game failures do not cancel later scheduled games.",
+                      "budget": budget(match_args),
                       "skua_options": {"Hash": args.hash_mb, "Threads": args.threads, **{name: True for name in CUT_OPTIONS}},
                       "max_additional_plies": args.max_plies, "fresh_processes_per_game": True})
         return stats, wilson_data, metadata
@@ -452,6 +597,7 @@ def stockfish_match(args: argparse.Namespace, openings: list[dict[str, Any]], pa
         game_stream.close()
         move_stream.close()
         pgn_stream.close()
+        option_stream.close()
 
 
 def machine_metadata(args: argparse.Namespace) -> dict[str, Any]:
@@ -497,6 +643,8 @@ def machine_metadata(args: argparse.Namespace) -> dict[str, Any]:
                  "--invariants", relative_name(args.invariants), "--search-tests", relative_name(args.search_tests),
                  "--output", relative_name(args.output),
                  "--budget", args.budget, "--" + args.budget, str(getattr(args, args.budget)),
+                 "--match-budget", args.match_budget, "--match-" + args.match_budget,
+                 str(getattr(args, "match_" + args.match_budget)), "--run-label", args.run_label,
                  "--hash-mb", str(args.hash_mb), "--threads", str(args.threads), "--seed", str(args.seed),
                  "--max-plies", str(args.max_plies), "--timeout", str(args.timeout),
                  "--invariant-timeout", str(args.invariant_timeout)]
@@ -504,7 +652,18 @@ def machine_metadata(args: argparse.Namespace) -> dict[str, Any]:
         requested.extend(["--stockfish", Path(args.stockfish).name])
     if args.stockfish_sha256:
         requested.extend(["--stockfish-sha256", args.stockfish_sha256])
+    if args.prior_exports_unavailable:
+        requested.append("--prior-exports-unavailable")
+    if args.recovery_note:
+        requested.extend(["--recovery-note", sanitized_text(args.recovery_note)])
+    if args.replace_output:
+        requested.append("--replace-output")
     return {"base_commit": BASE_COMMIT, "git_commit": command_output(["git", "rev-parse", "HEAD"]),
+            "source_tree": command_output(["git", "rev-parse", "HEAD^{tree}"]),
+            "run_label": args.run_label,
+            "recovery_provenance": {"prior_exports_unavailable": args.prior_exports_unavailable,
+                                    "note": sanitized_text(args.recovery_note),
+                                    "measurement_origin": "New execution in this run; source recovery does not recover old measurements."},
             "git_branch": command_output(["git", "branch", "--show-current"]),
             "source_dirty_excluding_output": bool(dirty), "dirty_paths": dirty,
             "source_sha256": digest.hexdigest() if included else None,
@@ -520,8 +679,9 @@ def machine_metadata(args: argparse.Namespace) -> dict[str, Any]:
             "os": {"system": platform.system(), "release": platform.release(), "machine": platform.machine()},
             "cpu_model": cpu, "logical_cpus": os.cpu_count(), "cpu_affinity": affinity,
             "cgroup_limits": cgroups, "threads": args.threads, "hash_mb": args.hash_mb,
-            "budget": budget(args), "seed": args.seed, "command_argv": requested,
-            "reproducibility": "Deterministic position/order/configuration inputs. Wall time, scheduling and movetime output can vary. Fixed depth is not equal compute across different engines."}
+            "budget": budget(args), "match_budget": budget(match_arguments(args)),
+            "seed": args.seed, "command_argv": requested,
+            "reproducibility": "Deterministic position/order/configuration inputs. Wall time, scheduling and movetime output can vary. Fixed depth is not equal compute across engines; equal requested nodes are not equal elapsed time or identical work. Actual per-ply nodes, including opponent overshoot, are retained."}
 
 
 def write_build_commands(output: Path, binary: Path) -> dict[str, Any]:
@@ -601,13 +761,18 @@ def render_html(summary: dict[str, Any], ablation_rows: list[dict[str, Any]]) ->
     ab = summary.get("ablation_summary", {})
     sf = summary.get("stockfish_wdl", {})
     ci = summary.get("wilson_ci_95") or {}
-    facts = [["Run status", summary["status"]], ["Generated UTC", summary["generated_utc"]],
+    facts = [["Run status", summary["status"]], ["Run label", metadata.get("run_label")],
+             ["Generated UTC", summary["generated_utc"]], ["Source tree", metadata.get("source_tree")],
              ["Commit", metadata.get("git_commit")], ["Source changes", metadata.get("source_dirty_excluding_output")],
              ["Source digest", metadata.get("source_sha256")], ["Engine digest", metadata.get("engine_sha256")],
              ["CPU", metadata.get("cpu_model")], ["OCaml", metadata.get("ocaml_version")],
-             ["Budget", json.dumps(metadata.get("budget"))], ["Hash MB / Threads", f"{metadata.get('hash_mb')} / {metadata.get('threads')}"],
+             ["Ablation budget", json.dumps(metadata.get("budget"))],
+             ["Match budget", json.dumps(metadata.get("match_budget"))],
+             ["Hash MB / Threads", f"{metadata.get('hash_mb')} / {metadata.get('threads')}"],
              ["Perft gate", summary.get("perft_ok")], ["Search gate", summary.get("search_status")],
-             ["Stockfish", metadata.get("stockfish", {}).get("uci_name", sf.get("reason"))]]
+             ["Stockfish", metadata.get("stockfish", {}).get("uci_name", sf.get("reason"))],
+             ["Match timeouts / errors / censored", f"{sf.get('timeout_games')} / {sf.get('error_games')} / {sf.get('censored_games')}"],
+             ["Attempted / scheduled games", f"{sf.get('attempted_games')} / {sf.get('scheduled_games')}"]]
     measurements = [[row["id"], row["category"], row["depth_base"], row["depth_cuts"], row["nodes_base"], row["nodes_cuts"],
                      row["delta_nodes"], row["bestmove_base"], row["bestmove_cuts"], row["score_diff"]] for row in ablation_rows]
     intervals = []
@@ -619,7 +784,22 @@ def render_html(summary: dict[str, Any], ablation_rows: list[dict[str, Any]]) ->
     links = "".join('<li><a href="' + html.escape(Path(path).name, quote=True) + '">' + html.escape(Path(path).name) + "</a></li>" for path in summary.get("raw_paths", {}).values())
     gate_evidence = [[stage, key, value] for stage, record in (("Position", summary.get("invariant_checks", {})), ("Search", summary.get("search_checks", {}))) for key, value in record.items()]
     embedded = json.dumps(summary, indent=2, allow_nan=False)
-    return """<!doctype html>
+    pair_ci = sf.get("pair_hoeffding_ci_95")
+    bootstrap = sf.get("pair_bootstrap_percentiles_95")
+    pair_html = "<h2>Pair-level uncertainty</h2>"
+    if pair_ci:
+        pair_html += table(["Rate", "Complete pairs", "Observed", "Hoeffding lower", "Hoeffding upper"],
+                           [[key, pair_ci["n_pairs"], pair_ci[key]["estimate"], pair_ci[key]["low"], pair_ci[key]["high"]]
+                            for key in ("win_rate", "non_loss_rate")])
+        pair_html += '<p class="note">' + html.escape(pair_ci["assumptions"]) + "</p>"
+    else:
+        pair_html += "<p>No complete pairs: no pair-level numerical interval.</p>"
+    if bootstrap:
+        pair_html += table(["Exploratory pair bootstrap", "Lower", "Upper"],
+                           [[key, *bootstrap[key]] for key in ("win_rate", "non_loss_rate")])
+        pair_html += "<p>" + html.escape(bootstrap["interpretation"]) + "</p>"
+    pair_html += "<p>Legal match moves can carry bound-tagged scores. Raw move rows preserve EXACT / LOWER / UPPER and flag bound-tagged iterations as incomplete; that flag does not censor the game.</p>"
+    document = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skua audit — measured run</title><style>
 :root{color-scheme:light dark;font:15px/1.5 system-ui,sans-serif}body{max-width:1180px;margin:2rem auto;padding:0 1rem}
@@ -628,13 +808,18 @@ h1,h2{line-height:1.2}.note{border-left:4px solid #9876ce;padding:.6rem 1rem;bac
 th{white-space:nowrap}td{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}a{color:#9876ce}
 </style></head><body><h1>Skua audit</h1><p class="note">A measured run under one recorded configuration. No Elo estimate, universal performance claim or proof of pruning correctness.</p>
 """ + table(["Field", "Observed / configured"], facts) + "<h2>Invariant and search gates</h2>" + table(["Gate", "Check / scope", "Observed value"], gate_evidence) + "<p>Allocation counters cover the recorded native kernels only; setup, clocks, protocol and reporting are outside that measurement.</p><h2>Cut ablation</h2>" + table(["Status", "Positions", "Mean Δ nodes", "Median Δ nodes", "Best-move changes"], [[ab.get("status"), ab.get("positions"), ab.get("mean_delta_nodes"), ab.get("median_delta_nodes"), ab.get("bestmove_changes")]]) + "<p>Δ nodes = cuts − baseline. Score difference is cuts − baseline in centipawns from the side to move; blank when either score is mate or either search lacks a completed iteration. Depth-0 fallbacks are flagged as incomplete in the raw rows. Fewer nodes alone do not establish better play.</p>" + table(["ID", "Category", "Depth B", "Depth C", "Nodes B", "Nodes C", "Δ nodes", "Move B", "Move C", "Δ cp"], measurements) + "<h2>Stockfish paired-color games</h2>" + table(["Status", "W", "D", "L", "N", "Complete pairs", "Censored games"], [[sf.get("status"), sf.get("W"), sf.get("D"), sf.get("L"), sf.get("N"), sf.get("complete_pairs"), sf.get("censored_games")]]) + "<p>" + html.escape(sf.get("reason", sf.get("population", ""))) + "</p>" + table(["Rate", "Successes", "N", "Observed", "Wilson lower", "Wilson upper"], intervals) + "<p class=\"note\">Wilson intervals are marginal binomial reference intervals. Paired games are dependent; these intervals do not establish independent-game coverage or a global win probability. Only complete color pairs enter the reported rates. Censoring can bias the completed subset.</p><h2>Unverified / skipped / limits</h2><ul>" + warnings + "</ul><h2>Raw files</h2><ul>" + links + "</ul><details><summary>Complete summary.json embedded for standalone review</summary><pre>" + html.escape(embedded) + "</pre></details></body></html>\n"
+    heading = "<h2>Unverified / skipped / limits</h2>"
+    return document.replace(heading, pair_html + heading, 1)
 
 
 def export(summary: dict[str, Any], args: argparse.Namespace, rows: list[dict[str, Any]]) -> None:
     summary["raw_paths"] = {name: relative_name(args.output / name) for name in (
-        "ablation_nodes.csv", "stockfish_games.csv", "stockfish_games.pgn", "stockfish_moves.csv",
+        "ablation_nodes.csv", "stockfish_games.csv", "stockfish_games.pgn", "stockfish_moves.csv", "stockfish_options.jsonl",
         "invariants.json", "invariants.stdout.txt", "invariants.stderr.txt",
         "search_checks.json", "search_checks.stdout.txt", "search_checks.stderr.txt", "build_commands.txt") if (args.output / name).is_file()}
+    summary["raw_files"] = {name: {"path": name, "sha256": sha256_file(args.output / name),
+                                  "size_bytes": (args.output / name).stat().st_size}
+                            for name in summary["raw_paths"]}
     content = json.dumps(summary, indent=2, allow_nan=False) + "\n"
     if len(content.encode("utf-8")) > 20_000:
         raise AuditError("summary.json exceeded 20 KB; reduce metadata, never silently truncate measurements")
@@ -648,10 +833,21 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--invariants", type=Path, default=ROOT / "_build/default/test/test_invariants.exe")
     parser.add_argument("--search-tests", type=Path, default=ROOT / "_build/default/test/test_search.exe")
     parser.add_argument("--output", type=Path, default=ROOT / "bench/out")
+    parser.add_argument("--replace-output", action="store_true",
+                        help="Explicitly replace this harness's existing output files; default preserves evidence")
     parser.add_argument("--budget", choices=("depth", "nodes", "movetime"), default="depth")
     parser.add_argument("--depth", type=int, default=4)
     parser.add_argument("--nodes", type=int, default=100_000)
     parser.add_argument("--movetime", type=int, default=100)
+    parser.add_argument("--match-budget", choices=("depth", "nodes", "movetime"), default="nodes",
+                        help="Independent Stockfish-match budget; --budget controls ablation only")
+    parser.add_argument("--match-depth", type=int, default=4)
+    parser.add_argument("--match-nodes", type=int, default=20_000)
+    parser.add_argument("--match-movetime", type=int, default=100)
+    parser.add_argument("--run-label", default="audit", help="Stable human-readable identifier for this execution")
+    parser.add_argument("--prior-exports-unavailable", action="store_true",
+                        help="Record that earlier exported artifacts are unavailable; never reconstruct their measurements")
+    parser.add_argument("--recovery-note", default="", help="Optional factual source/artifact recovery context")
     parser.add_argument("--hash-mb", type=int, default=16)
     parser.add_argument("--threads", type=int, choices=(1,), default=1)
     parser.add_argument("--seed", type=int, default=20261225)
@@ -661,8 +857,15 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--invariant-timeout", type=float, default=600.0)
     args = parser.parse_args(argv)
-    if any(value <= 0 for value in (args.depth, args.nodes, args.movetime, args.max_plies, args.timeout, args.invariant_timeout)):
+    if any(value <= 0 for value in (args.depth, args.nodes, args.movetime, args.match_depth, args.match_nodes,
+                                    args.match_movetime, args.max_plies, args.timeout, args.invariant_timeout)):
         parser.error("budgets, timeouts and max-plies must be positive")
+    if not args.run_label or len(args.run_label) > 80 or any(not (c.isascii() and (c.isalnum() or c in "-_.")) for c in args.run_label):
+        parser.error("run-label must contain 1-80 ASCII letters, digits, dot, underscore or hyphen")
+    if len(args.recovery_note) > 500:
+        parser.error("recovery-note must be at most 500 characters")
+    if args.stockfish_sha256 and (len(args.stockfish_sha256) != 64 or any(c not in "0123456789abcdefABCDEF" for c in args.stockfish_sha256)):
+        parser.error("stockfish-sha256 must be a 64-digit hexadecimal SHA256 digest")
     if not 1 <= args.hash_mb <= 1024:
         parser.error("hash-mb must be in [1, 1024]")
     args.engine, args.invariants, args.search_tests, args.output = args.engine.resolve(), args.invariants.resolve(), args.search_tests.resolve(), args.output.resolve()
@@ -673,13 +876,18 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = arguments(argv)
-    args.output.mkdir(parents=True, exist_ok=True)
     owned = ("summary.json", "audit_report.html", "ablation_nodes.csv", "stockfish_games.csv",
-             "stockfish_moves.csv", "stockfish_games.pgn", "invariants.json", "invariants.stdout.txt", "invariants.stderr.txt",
+             "stockfish_moves.csv", "stockfish_games.pgn", "stockfish_options.jsonl", "invariants.json", "invariants.stdout.txt", "invariants.stderr.txt",
              "search_checks.json", "search_checks.stdout.txt", "search_checks.stderr.txt", "build_commands.txt")
+    existing = [name for name in owned if (args.output / name).exists() or (args.output / name).is_symlink()]
+    if existing and not args.replace_output:
+        print("audit refused: output already contains evidence (" + ", ".join(existing) +
+              "). Choose a fresh --output directory or explicitly pass --replace-output.", file=sys.stderr)
+        return 2
+    args.output.mkdir(parents=True, exist_ok=True)
     for name in owned:
         (args.output / name).unlink(missing_ok=True)
-    summary: dict[str, Any] = {"schema_version": "skua-audit/1.0", "status": "FAILED",
+    summary: dict[str, Any] = {"schema_version": "skua-audit/2.0", "status": "FAILED",
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "metadata": {}, "perft_ok": None,
         "invariant_status": "NOT_RUN", "search_status": "NOT_RUN", "ablation_summary": {"status": "NOT_RUN"},
         "stockfish_wdl": {"status": "NOT_RUN"}, "wilson_ci_95": None,
@@ -723,7 +931,7 @@ def main(argv: list[str] | None = None) -> int:
         summary["metadata"]["stockfish"] = stockfish_meta
         if wdl["status"] == "SKIPPED":
             summary["unverified_or_skipped"].append("SKIPPED: stockfish not found. No games, W/D/L or confidence intervals were fabricated.")
-        if wdl.get("censored_games") or wdl.get("error_games"):
+        if wdl.get("noncomplete_games"):
             summary["unverified_or_skipped"].append("Stockfish match is incomplete; incomplete pairs are excluded and censoring may bias the completed subset.")
         summary["status"] = "PARTIAL" if wdl["status"] == "PARTIAL" else "CHECKED_AND_MEASURED"
     except Exception as error:

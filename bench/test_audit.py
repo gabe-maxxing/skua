@@ -61,6 +61,32 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual(first["pair_bootstrap_percentiles_95"]["resampling_unit"], "whole opening pair")
         self.assertEqual(first["pair_bootstrap_percentiles_95"]["win_rate"], [0, 1])
 
+    def test_all_losses_bootstrap_does_not_replace_nonzero_pair_bound(self):
+        rows = [game(pair, color, "L") for pair in range(50) for color in ("white", "black")]
+        result = audit.pair_statistics(rows, 7, resamples=100)
+        self.assertEqual(result["pair_bootstrap_percentiles_95"]["win_rate"], [0, 0])
+        interval = result["pair_hoeffding_ci_95"]
+        self.assertEqual(interval["n_pairs"], 50)
+        self.assertEqual(interval["win_rate"]["low"], 0)
+        self.assertAlmostEqual(interval["win_rate"]["high"], 0.19206455826398416)
+        self.assertEqual(interval["win_rate"], interval["non_loss_rate"])
+        self.assertIn("not a random population sample", interval["assumptions"])
+        self.assertIsNone(audit.pair_hoeffding(0, 0, 0))
+        self.assertEqual(audit.pair_hoeffding(1, 1, 1)["win_rate"]["high"], 1)
+        with self.assertRaises(ValueError):
+            audit.pair_hoeffding(.9, .8, 2)
+
+    def test_timeouts_are_distinct_and_exclude_whole_pair(self):
+        rows = [game(1, "white", "W"), game(1, "black", None, "TIMEOUT"),
+                game(2, "white", "D"), game(2, "black", None, "ERROR")]
+        result = audit.pair_statistics(rows, 7)
+        self.assertEqual((result["W"], result["D"], result["L"], result["N"]), (0, 0, 0, 0))
+        self.assertEqual(result["timeout_games"], 1)
+        self.assertEqual(result["error_games"], 1)
+        self.assertEqual(result["noncomplete_games"], 2)
+        self.assertEqual(result["completed_games_before_pair_filter"], 2)
+        self.assertIsNone(result["pair_hoeffding_ci_95"])
+
 
 class CorpusTests(unittest.TestCase):
     def test_corpora_counts_legality_and_unique_positions(self):
@@ -114,6 +140,137 @@ class ProtocolAndGateTests(unittest.TestCase):
         self.assertEqual(result["depth"], 0)
         self.assertEqual(result["nodes"], 1)
         self.assertEqual(result["bestmove"], "a2a3")
+
+    def test_match_bound_score_is_explicit_and_never_exact(self):
+        chess = audit.require_oracle()
+        board = chess.Board()
+        info = {"nodes": 1005, "depth": 4, "lowerbound": True,
+                "score": chess.engine.PovScore(chess.engine.Cp(42), chess.WHITE)}
+        value = audit.search_result(info, board, chess.Move.from_uci("e2e4"), .1, allow_bound=True)
+        self.assertEqual(value["score_cp"], 42)
+        self.assertEqual(value["score_bound"], "LOWER")
+        self.assertFalse(value["completed"])
+        self.assertEqual(value["nodes"], 1005)
+        with self.assertRaises(audit.AuditError):
+            audit.search_result(info, board, chess.Move.from_uci("e2e4"), .1)
+
+    def test_latest_uci_score_clears_stale_python_chess_bound_flags(self):
+        self.assertEqual(audit.uci_score_bound("info depth 6 score cp 42 lowerbound nodes 1000"), "LOWER")
+        self.assertEqual(audit.uci_score_bound("info depth 6 score mate -2 upperbound nodes 1001"), "UPPER")
+        self.assertEqual(audit.uci_score_bound("info depth 6 score cp 31 nodes 1002"), "EXACT")
+        self.assertIsNone(audit.uci_score_bound("info string example score cp 42 lowerbound"))
+        self.assertIsNone(audit.uci_score_bound("info nodes 1002 time 4"))
+        merged = {"nodes": 1002, "lowerbound": True, "upperbound": True}
+        engine = SimpleNamespace(protocol=SimpleNamespace(latest_score_bound="EXACT"))
+        self.assertEqual(audit.latest_score_info(engine, merged), {"nodes": 1002})
+        engine.protocol.latest_score_bound = "UPPER"
+        self.assertEqual(audit.latest_score_info(engine, merged), {"nodes": 1002, "upperbound": True})
+        self.assertIn("lowerbound", merged)
+
+    def test_match_budget_does_not_modify_ablation(self):
+        args = audit.arguments(["--budget", "depth", "--depth", "5", "--match-budget", "nodes", "--match-nodes", "12345"])
+        match = audit.match_arguments(args)
+        self.assertEqual(audit.budget(args)["value"], 5)
+        self.assertEqual(audit.budget(match)["kind"], "nodes")
+        self.assertEqual(audit.budget(match)["value"], 12345)
+        self.assertEqual(audit.budget(audit.match_arguments(audit.arguments([])))["value"], 20000)
+
+    def test_pgn_replay_preserves_uncapturable_ep_field(self):
+        chess = audit.require_oracle()
+        board = chess.Board()
+        board.push_uci("e2e4")
+        opening = board.fen(en_passant="fen")
+        self.assertIn(" e3 ", opening)
+        final = chess.Board(opening)
+        final.push_uci("e7e5")
+        game_record = chess.pgn.Game.from_board(final)
+        game_record.headers.update({"SetUp": "1", "FEN": opening, "Result": "*"})
+        pgn = str(game_record.accept(chess.pgn.StringExporter(headers=True, variations=False, comments=True)))
+        audit.validate_game_pgn(pgn, opening, final, 1, "*")
+        with self.assertRaises(audit.AuditError):
+            audit.validate_game_pgn(pgn.replace(" e3 ", " - "), opening, final, 1, "*")
+        with self.assertRaises(audit.AuditError):
+            audit.validate_game_pgn(pgn, opening, final, 2, "*")
+
+    def test_startup_timeout_is_not_a_loss_or_draw(self):
+        chess = audit.require_oracle()
+        args = audit.arguments([])
+        opening = {"id": "test-only", "fen": chess.Board().fen(en_passant="fen")}
+        writer, options = mock.Mock(), io.StringIO()
+        with mock.patch.object(audit, "open_traced_engine", side_effect=TimeoutError("intentional test timeout")):
+            row, pgn = audit.one_game(args, opening, 1, True, Path("test-only"), writer, options)
+        self.assertEqual(row["status"], "TIMEOUT")
+        self.assertEqual(row["result"], "*")
+        self.assertIsNone(row["skua_result"])
+        self.assertEqual(row["played_plies"], 0)
+        self.assertEqual(json.loads(options.getvalue())["status"], "TIMEOUT")
+        writer.writerow.assert_not_called()
+
+    def test_per_game_failure_does_not_cancel_later_scheduled_pairs(self):
+        # All synthetic rows remain in a temporary unit-test directory.
+        with tempfile.TemporaryDirectory() as directory:
+            args = audit.arguments([])
+            args.output = Path(directory)
+            opponent = args.output / "test-only-opponent"
+            opponent.write_bytes(b"not an executable; mocked unit-test probe")
+            openings = [{"id": f"test-{number}", "fen": f"test-fen-{number}"} for number in (1, 2)]
+            calls = []
+            def result(match, opening, pair_id, white, path, moves, options):
+                calls.append((pair_id, white, match.budget, match.nodes))
+                status = "TIMEOUT" if pair_id == 1 and white else "COMPLETE"
+                return {"game_id": f"{pair_id}-{white}", "pair_id": pair_id, "fen": opening["fen"],
+                        "skua_color": "white" if white else "black", "status": status,
+                        "skua_result": None if status == "TIMEOUT" else "L"}, "test-only PGN mock"
+            probe = mock.MagicMock()
+            probe.__enter__.return_value.id = {"name": "test-only opponent"}
+            with mock.patch.object(audit, "open_traced_engine", return_value=probe), \
+                 mock.patch.object(audit, "configure", return_value={"Hash": 16, "Threads": 1}), \
+                 mock.patch.object(audit, "option_metadata", return_value={}), \
+                 mock.patch.object(audit, "one_game", side_effect=result), contextlib.redirect_stdout(io.StringIO()):
+                measured, intervals, metadata = audit.stockfish_match(args, openings, opponent)
+            self.assertEqual(len(calls), 4)
+            self.assertEqual({(pair, white) for pair, white, _, _ in calls}, {(1, True), (1, False), (2, True), (2, False)})
+            self.assertTrue(all(kind == "nodes" and value == 20000 for _, _, kind, value in calls))
+            self.assertEqual(measured["status"], "PARTIAL")
+            self.assertEqual(measured["timeout_games"], 1)
+            self.assertEqual(measured["N"], 2)
+
+    def test_export_checksums_are_standalone_relative_and_byte_exact(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            raw = output / "stockfish_games.pgn"
+            raw.write_bytes(b"unit-test-only\n")
+            summary = {"schema_version": "skua-audit/2.0", "status": "FAILED", "generated_utc": "test",
+                       "metadata": {}, "ablation_summary": {}, "stockfish_wdl": {}, "wilson_ci_95": None}
+            audit.export(summary, SimpleNamespace(output=output), [])
+            record = json.loads((output / "summary.json").read_text())["raw_files"][raw.name]
+            self.assertEqual(record["path"], raw.name)
+            self.assertEqual(record["size_bytes"], len(b"unit-test-only\n"))
+            self.assertEqual(record["sha256"], audit.sha256_file(raw))
+            raw.write_bytes(b"changed unit-test-only\n")
+            self.assertNotEqual(record["sha256"], audit.sha256_file(raw))
+
+    def test_existing_evidence_is_preserved_before_any_gate_runs(self):
+        with tempfile.TemporaryDirectory(dir=audit.ROOT / "bench") as directory:
+            output = Path(directory)
+            previous = output / "summary.json"
+            previous.write_bytes(b"previous audit evidence; must remain byte-identical\n")
+            raw = output / "stockfish_games.csv"
+            raw.write_bytes(b"previous raw evidence\n")
+            with mock.patch.object(audit, "require_oracle") as oracle, contextlib.redirect_stderr(io.StringIO()):
+                result = audit.main(["--output", directory])
+            self.assertEqual(result, 2)
+            self.assertEqual(previous.read_bytes(), b"previous audit evidence; must remain byte-identical\n")
+            self.assertEqual(raw.read_bytes(), b"previous raw evidence\n")
+            oracle.assert_not_called()
+            previous.unlink()
+            raw.unlink()
+            dangling = output / "summary.json"
+            dangling.symlink_to("missing-unit-test-target")
+            with mock.patch.object(audit, "require_oracle") as oracle, contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(audit.main(["--output", directory]), 2)
+            self.assertTrue(dangling.is_symlink())
+            oracle.assert_not_called()
 
     def test_invariant_json_must_explicitly_pass_all_three_checks(self):
         with tempfile.TemporaryDirectory() as directory:
