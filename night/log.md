@@ -1,1 +1,4 @@
 - 2026-12-26T07:55:07Z e350558 Guard PASS. make test, fake limits and live battery stop. No missing sensors.
+- 2026-12-26T08:13:27Z ca7c2fa P2 replay PASS. python bench/backfill.py reproduced 0/2/98 (W/D/L), 50 pairs, [48,2,0,0,0]. Terminal position deduplication dropped zero. Audit only.
+- 2026-12-26T08:13:27Z ee3532e Runner dry tests PASS. make test passed including 59 harness and 16 protocol tests. Two initial-position searches for each SF3 depth 1 through 6 gave identical moves and counts (28,147,280,652,1220,3784). No matches on battery.
+- 2026-12-26T08:13:27Z 9c61e76 Pool generated with 63d6318, OCaml 5.3.0, _build/default/bench/openings.exe 4000. Seeds 20261226 and 20261227. python bench/verify_pool.py bench/pool/positions.tsv passed. 32 independent UCI scores matched. First 40 positions reproduced. Review pending.
