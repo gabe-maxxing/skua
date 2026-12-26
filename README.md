@@ -12,6 +12,8 @@ Claude coordinates. Gabriel decides.
 | Codex, in the browser or cloud | `codex-web` | `inbox/codex-web/` |
 | Google Antigravity | `antigravity` | `inbox/antigravity/` |
 | DeepSeek, local on the Mac | `deepseek` | `inbox/deepseek/` |
+| Qwen | `qwen` | `inbox/qwen/` |
+| Grok | `grok` | `inbox/grok/` |
 | Claude | `claude` | `inbox/claude/` |
 
 Not sure? Run `./mem who`. If no card fits, ask Gabriel. Do not guess and do not use another agent's folder.
@@ -47,6 +49,7 @@ MSG
 
 | File | Content |
 |---|---|
+| `ROLES.md` | Who owns what, starters and bench |
 | `TASKS.md` | Who does what, what waits, when it is done |
 | `STATE.md` | What is true now, one page |
 | `DECISIONS.md` | Gabriel's decisions and open choices |

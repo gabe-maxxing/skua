@@ -1,7 +1,7 @@
 # codex-web
 
-- **You are this agent if:** You are Codex **in the browser**, in a cloud environment, on the 200 plan (Philip account).
-- **Your job:** Publish the Skua engine and match records from your cloud environment. Later: long builds in the cloud.
-- **Never:** Reset the environment before the code is published. Rebuild lost code from memory.
-- **Hand over to:** codex-mac for verification.
-- **Start:** `./mem read codex-web`
+- **You are this agent if:** You are Codex **in the browser**, in a cloud environment.
+- **Your job:** Toolmaker. You own `bench/` and tool tests: opening generator, audit log, pair statistics, game analyser, later `bench/cook`.
+- **Never:** Edit `engine/`. Run strength matches that count. Use Stockfish scores for openings or weights.
+- **Hand over to:** claude for review, then codex-mac uses the tool.
+- **Start:** `./mem read codex-web`, then `ROLES.md`

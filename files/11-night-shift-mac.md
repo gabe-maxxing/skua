@@ -4,7 +4,7 @@ Replaces Nightfall (`files/10`) as host: the laptop was not found. Agent: codex-
 Gabriel sleeps. Work until he returns. Do not end the turn between tasks and do not wait for a review.
 
 ## Update 2026-12-26 08:45: this is now a day run
-- Same rules and order. P1 has passed. Order: guard, P2 including the opening generator from `files/12-selfplay-check.md`, P3, P5 item 1, P5 item 2, P6.
+- Same rules and order. P1 has passed. Order: guard, P5 item 1 code while codex-web builds the opening generator and P2, then gates, P3, P5 item 2, P6. Roles: `ROLES.md`.
 - Start at 3 parallel games, maximum 5. Gabriel may use the Mac: go down to 2 when he asks.
 - Mains power is required. On battery: no matches, coding only.
 - Stop time 10:00 is cancelled. Run until Gabriel says stop. Post a short interim report after each decided gate.
