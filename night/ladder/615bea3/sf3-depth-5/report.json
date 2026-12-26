@@ -1,0 +1,35 @@
+{
+  "pairs": 25,
+  "mean": 0.18,
+  "pentanomial": [
+    13,
+    8,
+    3,
+    0,
+    1
+  ],
+  "t95": [
+    0.07889003286294408,
+    0.28110996713705594
+  ],
+  "bootstrap95": [
+    0.1,
+    0.28
+  ],
+  "seed": 20261226,
+  "state": "DESCRIPTIVE",
+  "decision_pair": null,
+  "log_e0": null,
+  "log_e35": null,
+  "raw_wdl": [
+    5,
+    8,
+    37
+  ],
+  "wdl": [
+    5,
+    8,
+    37
+  ],
+  "dropped": []
+}
