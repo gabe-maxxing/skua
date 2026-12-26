@@ -12,6 +12,7 @@
 - 2026-12-26: greedy method. Look for large gains first, with small matches.
 - 2026-12-26: Gabriel delegated the three-heads choice to claude. Outcome: one head by default, specialists tested late.
 - 2026-12-26: design principle from Gabriel: a small, efficiently pruned search tree, like a bonsai.
+- 2026-12-26: every 100 games must yield at least 100 stored lessons, reinforce strengths, and breed children from the better versions by crossover and mutation.
 
 ## Proposed, not yet approved
 - Learning happens between matches, never during one.
@@ -20,3 +21,4 @@
 ## Open
 - May Skua later use its own neural evaluation, trained on its own games?
 - May weights be tuned on results of games against Stockfish belts, or only on Skua against Skua? AGENTS.md bans labels derived from Stockfish. Until Gabriel decides: Skua against Skua only.
+- May breeding also learn from public human master games? The strongest published result did. Default: no, only Skua's own games.

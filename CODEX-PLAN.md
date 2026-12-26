@@ -103,23 +103,77 @@ Keep its tests. Speed work comes later, after profiling: `evaluate` scans 64 squ
 6. **Pawns:** passed, doubled, isolated, with a pawn hash.
 7. **Mop-up**, then **aspiration windows** and **check/recapture extensions**.
 
-8. **Weight tuning**, only after items 2 and 6. Fit few weights to results of Skua's own games, split by game, frozen during matches. Start with material and phase, not hundreds of weights.
+8. **Weight tuning** happens through the generations in P6.
 
 Parked: multi-cut and singular extensions, until move ordering is accepted.
 
 - Reorder only on evidence from P6 or the parked list. Tell claude why.
 
-## P6. Error memory
-- Depends on: P2. Runs beside P5, after each match, offline.
-- Replay lost and drawn games with Skua at 20x nodes. Store the first move that is at least 100 centipawns worse: FEN, played, preferred, gap, phase, motif, SHA, game id. Label `SELF-JUDGED`.
-- Split by game: 80% visible, 20% hidden. The largest visible motif suggests the next item in P5.
-- **Regression shield:** collect up to 200 confirmed mistakes (hanging pieces, missed short mates) from the visible part. Run it with a fixed node limit before every match. A patch that solves clearly fewer positions than its parent does not start a match. The shield can stop a patch, never accept one.
-- Use games against several belts, not only self-play, so the ledger sees varied opponents.
-- Never learn during a match. Never store replies to one opponent.
-- Gate: the same input gives the same ledger, and a planted hanging-piece blunder is found.
+## P6. Generations: lessons, breeding, selection
+From Gabriel: every 100 games must teach at least 100 lessons, strengths are reinforced, and better versions have children.
+- Depends on: P2, P5 items 1 and 2 decided. Breeding before those would only tune around known holes.
+- One generation = play, learn, breed, select. Nothing changes during a match.
+
+### Play
+100 games in 50 colour-swapped pairs: 40 games against the previous champion, 40 on the working belt, 20 against older champions. New openings each generation. Skua needs wins to learn from: the first 100 games had none.
+
+### Learn: `lessons/gen-NNN.jsonl`, append-only
+Replay with Skua itself at 20x nodes. Take up to two lessons per game, so up to 200:
+- **Weakness:** the first move that deeper search rates at least 100 centipawns worse.
+- **Strength:** the most valuable good move. Deeper search confirms it, and the second-best move is at least 100 centipawns worse.
+
+Fields: `lesson_id, generation, game_id, kind, fen, played, preferred, gap, phase, motif, gene_group, champion_sha, split`. Label `SELF-JUDGED`.
+- Target: 100 **distinct** lessons. Same motif and nearly the same position count once. Below 100: play more games. Never fill up with weak or repeated lessons.
+- Split by game: 80% visible, 20% hidden. Breeding never sees the hidden part.
+- Each generation gets one page, `lessons/gen-NNN.md`: counts per motif and gene group, top three weaknesses, top three strengths.
+- A lesson is evidence, not a rule. Never store "in this position play this move" in the engine.
+- The 98 Stockfish-scored positions in `files/09` are diagnosis only. Build generation 0 again from the same games with Skua's own judgement.
+
+### Regression shield, two halves
+- **Never again:** up to 200 confirmed weaknesses that are now solved.
+- **Never lose:** up to 200 confirmed strengths.
+- Fixed node limit, before every match. A child that loses clearly more than its parent is not played. The shield rejects, it never accepts.
+
+### Genome
+A versioned text file of integers, read once at start into fixed arrays. No allocation in search. Every gene has a minimum, maximum and step.
+
+| Gene group | Content |
+|---|---|
+| Material | Piece values, phase |
+| Placement | A few parameters per piece table, not 64 loose squares |
+| Pawns | Passed, doubled, isolated, advance |
+| King | Shield, open files, centre penalty, attack units |
+| Activity | Mobility per piece |
+| Search | Null-move, reduction and margin values |
+
+Keep it below about 60 genes. First test: the genome holding today's values gives identical node counts.
+
+### Breed
+Parents: the champion and the three best different survivors. 12 children, fixed seed, all logged:
+- 4 by **crossover:** each gene group comes whole from one parent, so genes that work together stay together.
+- 4 by crossover plus mutation.
+- 3 by mutation of the champion. Pick the gene groups named most by the visible weaknesses. Groups named by strengths mutate with half the step size.
+- 1 random explorer with large steps, against getting stuck.
+
+Mutation changes 1 to 3 gene groups, step from a normal distribution, clipped to the bounds.
+
+### Select
+1. Shield: discard bad children.
+2. 20 pairs each at 2,000 nodes per move. Keep the best 4. This ranks roughly and proves nothing.
+3. 60 pairs each at 5,000 nodes on new openings. Keep the best 1 as challenger, the next 2 as parents.
+4. **Final:** challenger against champion at 20,000 nodes, the standard sequential test, at most 400 pairs, new openings, hidden lessons reported.
+5. Win = new champion. No win = champion stays, survivors remain parents. A generation without progress is a normal result.
+
+- After three generations without a new champion, stop breeding and return to P5: the engine lacks a feature that numbers cannot replace.
+- Every fifth generation the champion plays generation 0 and climbs the belts, to detect going round in circles.
+- Rough cost at 182,000 nodes/s and 80 plies per game: about 2.5 hours on one core per generation, plus replay. Measure it.
+- Failing tests first: a changed seed, a missing parent or an edited old lesson file must be detected.
+
+Basis: genetic algorithms tuned both the evaluation and the search of a chess program with strong results ([David et al.](https://arxiv.org/abs/1711.08337)). Their evaluation learned from human grandmaster games, not from self-play, so transfer to this setup is `OPEN`.
 
 ## P7. The dragon: specialists, not a parliament
 - Depends on: P5 items 1 to 5 decided. Three search profiles with one shared evaluation: `attack`, `guard`, `deep`.
+- Later they can evolve as three species: crossover of search genes inside a species only.
 - **Step 1, selector.** Only **one** profile searches each move, with the full node budget. First measure whether profiles differ by opening family. Choose the profile per family from training games only, then test on unseen games **within the same families** against the best single profile.
 - Stop if no family shows a stable difference, or if the selector does not beat the best single profile. Record the negative result.
 - **Step 2, consultation**, only with extra cores and after step 1 is decided. Each head gets a full search. On disagreement, `guard` searches every candidate to equal depth and the highest score wins. No majority vote. Must beat ordinary Lazy SMP with the same number of cores at equal time.
