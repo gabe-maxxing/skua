@@ -1,0 +1,8 @@
+{
+  "mode": "material",
+  "depth": null,
+  "run": "material",
+  "engine_sha256": "e1cc0d66ef796a58cc3fcfbeb548928917a26eac50977eb9a27b1a9e70f13595",
+  "opponent_sha256": "851c2fcec499a8c79459917404e20ffcab2d137afa03f9eb2ed71622afab0963",
+  "openings_sha256": "746432a08521aed45b9517b7badd2a5065338f7819cf9d4983d1e90ec2ce4c72"
+}

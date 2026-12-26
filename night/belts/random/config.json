@@ -1,0 +1,8 @@
+{
+  "mode": "random",
+  "depth": null,
+  "run": "random",
+  "engine_sha256": "e1cc0d66ef796a58cc3fcfbeb548928917a26eac50977eb9a27b1a9e70f13595",
+  "opponent_sha256": "851c2fcec499a8c79459917404e20ffcab2d137afa03f9eb2ed71622afab0963",
+  "openings_sha256": "0b5abdfd63a2ea06bdb2cddd08532a5f6c59052500e38a675b43e4526f82355d"
+}
