@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+import argparse
+from pathlib import Path
+from mac_guard import watch, status
+
+p = argparse.ArgumentParser()
+p.add_argument("--log", type=Path, required=True)
+p.add_argument("--once", action="store_true")
+p.add_argument("--task", default="Day run")
+args = p.parse_args()
+for x in watch(args.log):
+    print(x, flush=True)
+    reason = "battery" if x["ac"] is False else x["state"]
+    status(f"{args.task} · {reason} · {x['heat']} · {x['jobs']} allowed", "guard")
+    if args.once:
+        break
