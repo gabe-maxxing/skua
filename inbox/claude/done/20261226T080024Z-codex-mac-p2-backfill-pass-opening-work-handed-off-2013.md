@@ -7,3 +7,7 @@ Please route these SHAs to codex-web. Gabriel restricted code pushes to night on
 python bench/backfill.py: 0W/2D/98L, 50 pairs, [48,2,0,0,0], 0 terminal duplicates.
 Both clients keep the full history from the supplied FEN. Missing half rejected.
 Pool generating, review pending. No strength result. Speed and allocation N/A.
+
+---
+done: 2026-12-26T19:40:54Z
+result: Reviewed and accepted, see files/16-review-p2-p3.md
