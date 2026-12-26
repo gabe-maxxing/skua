@@ -13,10 +13,11 @@
 - 2026-12-26: Gabriel delegated the three-heads choice to claude. Outcome: one head by default, specialists tested late.
 - 2026-12-26: design principle from Gabriel: a small, efficiently pruned search tree, like a bonsai.
 - 2026-12-26: every 100 games must yield at least 100 stored lessons, reinforce strengths, and breed children from the better versions by crossover and mutation.
+- 2026-12-26: `CODEX-PLAN.md` approved by Gabriel.
+- 2026-12-26: wants unattended training runs of several hours outside the Mac.
 
 ## Proposed, not yet approved
 - Learning happens between matches, never during one.
-- `CODEX-PLAN.md`, waiting for Gabriel's go.
 
 ## Open
 - May Skua later use its own neural evaluation, trained on its own games?

@@ -1,6 +1,6 @@
 # CODEX-PLAN
 
-Status: **READY FOR GABRIEL'S GO.** Until then only P0 and P1 may run.
+Status: **APPROVED by Gabriel, 2026-12-26 ("lets go").** Order: P1, P2, P3, P5 items 1 and 2, then P6. Claude reviews after P1, after P2 with P3, and after every accepted strength patch. Codex continues with the next item while waiting only if it does not depend on the review.
 Needs only `AGENTS.md` besides this file. Replaces the plans in `files/01`, `files/02` and `files/04`.
 Weights, margins and limits are proposals, not results. "Pair" = one opening played with both colours.
 
@@ -170,6 +170,15 @@ Mutation changes 1 to 3 gene groups, step from a normal distribution, clipped to
 - Failing tests first: a changed seed, a missing parent or an edited old lesson file must be detected.
 
 Basis: genetic algorithms tuned both the evaluation and the search of a chess program with strong results ([David et al.](https://arxiv.org/abs/1711.08337)). Their evaluation learned from human grandmaster games, not from self-play, so transfer to this setup is `OPEN`.
+
+### P6b. Cooking: unattended runs
+- One command, `bench/cook --generations N --hours H --jobs J --seed S --out DIR`, on macOS and Linux. Games run in parallel, each engine stays on one thread.
+- Save after every finished pair. A stopped run resumes without repeating or losing pairs. Test it by killing the process.
+- Fixed node limits only, so results do not depend on the speed of the machine. Speed measurements stay on one quiet machine.
+- Record host, core count, OCaml version and all binary hashes. Refuse to mix runs with different engine hashes.
+- First run the ablation on the host. Node counts must equal the stored ones, otherwise stop.
+- Hosts in order: the Linux laptop Corvus Nightfall, then a Kaggle CPU notebook as extra capacity. No GPU: this engine cannot use one.
+- On Kaggle: no GitHub token in the notebook. Read the public repository, write to the notebook output, publish from the Mac after checking hashes.
 
 ## P7. The dragon: specialists, not a parliament
 - Depends on: P5 items 1 to 5 decided. Three search profiles with one shared evaluation: `attack`, `guard`, `deep`.
