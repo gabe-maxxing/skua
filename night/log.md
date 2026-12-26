@@ -9,3 +9,4 @@
 - 2026-12-26T20:50:14Z c578ba8 P5 1b REJECT vs e32cc65. W/D/L 157/141/156 after dropping 5 transpositions. 227 pairs [20,48,91,47,21], 50.11%. Reverted. NPS 137717 to 140369, native 0 words/node. Growth 2.3892 to 2.3896, 0/40 missed.
 - 2026-12-26T21:01:05Z 5e1952d P5 1c zero REJECT vs e32cc65. W/D/L 52/46/68, 83 pairs [16,17,25,17,8]. Score 45.18%. NPS 140369 to 150857. Growth 2.3892 to 2.3182, 0/40 missed.
 - 2026-12-26T21:14:47Z a01443a P5 1c one REJECT vs e32cc65. W/D/L 81/51/90 after 1 exclusion, 111 pairs [16,16,51,17,11]. Score 47.97%. NPS 139782 to 144427, growth 2.3892 to 2.3847, 0/40 missed. Third consecutive rejection, strength tests paused for review.
+- 2026-12-26T21:15:53Z 6413c97 P5 1d speed FAIL, reverted. A02 depth 4 played e2a6, score 0 both. Nodes 31332 vs 31323. Suspect equal-priority capture ordering.
