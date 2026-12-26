@@ -1,0 +1,8 @@
+{
+  "run": "P5-1c-1",
+  "mode": "judge",
+  "depth": null,
+  "engine_sha256": "105f105d57761511edde5b8e33331df73119f0190bb449e37d672bc179e84d7b",
+  "opponent_sha256": "79ce496a39d6be7da24d53a105b34bb11be520f392919b1aedabe8d8264d32ca",
+  "openings_sha256": "a5bd52da6dfa87df9bb681a47ce0a99cda18aaebfea502f4ae1304251706f60d"
+}

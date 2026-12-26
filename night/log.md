@@ -8,3 +8,4 @@
 - 2026-12-26T20:27:04Z e32cc65 ladder replayed: depth 2 to 6 scores 73/47/22/13/3 percent. SF3 hung at d6 pair 21, terminated and resumed from checkpoints. Only first 25 in order counted. All 250 games checked.
 - 2026-12-26T20:50:14Z c578ba8 P5 1b REJECT vs e32cc65. W/D/L 157/141/156 after dropping 5 transpositions. 227 pairs [20,48,91,47,21], 50.11%. Reverted. NPS 137717 to 140369, native 0 words/node. Growth 2.3892 to 2.3896, 0/40 missed.
 - 2026-12-26T21:01:05Z 5e1952d P5 1c zero REJECT vs e32cc65. W/D/L 52/46/68, 83 pairs [16,17,25,17,8]. Score 45.18%. NPS 140369 to 150857. Growth 2.3892 to 2.3182, 0/40 missed.
+- 2026-12-26T21:14:47Z a01443a P5 1c one REJECT vs e32cc65. W/D/L 81/51/90 after 1 exclusion, 111 pairs [16,16,51,17,11]. Score 47.97%. NPS 139782 to 144427, growth 2.3892 to 2.3847, 0/40 missed. Third consecutive rejection, strength tests paused for review.
