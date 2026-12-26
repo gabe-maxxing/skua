@@ -1,0 +1,1 @@
+- 2026-12-26T07:55:07Z e350558 Guard PASS. make test, fake limits and live battery stop. No missing sensors.
