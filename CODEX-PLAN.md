@@ -71,6 +71,7 @@ See `files/09-game-postmortem.md`. 31 losses by tactics, 27 by a big mistake wit
 - Gate: the existing 100 games are backfilled from raw records and match P1.
 
 ## P3. Belts
+- Add Stockfish 3 at fixed depth 1 to 6 as rungs, see `files/13-stockfish3-check.md`. Never use its node limit.
 - Depends on: P2. 25 pairs each: random mover, material-only depth 1, Stockfish minus queen (one sanity rung), Stockfish at 1, 100, 1,000 and 10,000 nodes.
 - Pin the Stockfish tag and binary hash, 1 thread, fixed hash, `ucinewgame` per game.
 - Output: measured order, and the rung where Skua scores 25-75%. Repeat 25 pairs there after each accepted patch.
