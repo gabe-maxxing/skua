@@ -24,3 +24,8 @@
  (libraries engine)
  (action
   (run %{test} %{dep:../oracle/corpus.fen})))
+
+(test
+ (name test_exchange)
+ (modules test_exchange)
+ (libraries engine))

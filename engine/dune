@@ -1,6 +1,6 @@
 (library
  (name engine)
- (modules bitboard chess position evaluation transposition search))
+ (modules bitboard chess position evaluation exchange transposition search))
 
 (executable
  (name cli)
