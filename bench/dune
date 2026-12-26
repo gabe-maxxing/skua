@@ -1,3 +1,9 @@
 (executable
  (name measure)
+ (modules measure)
  (libraries engine runtime_events unix))
+
+(executable
+ (name openings)
+ (modules openings)
+ (libraries engine))
