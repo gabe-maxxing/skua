@@ -1,0 +1,20 @@
+{
+  "mode": "sf3",
+  "depth": 4,
+  "run": "e32cc65-sf3-depth-4",
+  "engine_sha256": "79ce496a39d6be7da24d53a105b34bb11be520f392919b1aedabe8d8264d32ca",
+  "opponent_sha256": "e4e938499ca8bcb538e1ab93bb6e4f73a418f5ad1bd776b9716609d5e9d0f6fe",
+  "probe": [
+    [
+      "g1f3",
+      652,
+      4
+    ],
+    [
+      "g1f3",
+      652,
+      4
+    ]
+  ],
+  "openings_sha256": "46b8c0dfe30f0d195614d5a88dd8067ef3671ddc626a4a81e51b260ea0251f6c"
+}
