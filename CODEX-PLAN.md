@@ -177,7 +177,7 @@ Basis: genetic algorithms tuned both the evaluation and the search of a chess pr
 - Fixed node limits only, so results do not depend on the speed of the machine. Speed measurements stay on one quiet machine.
 - Record host, core count, OCaml version and all binary hashes. Refuse to mix runs with different engine hashes.
 - First run the ablation on the host. Node counts must equal the stored ones, otherwise stop.
-- Hosts in order: the Linux laptop Corvus Nightfall (see `files/10-nightfall.md`), then a Kaggle CPU notebook as extra capacity. No GPU: this engine cannot use one.
+- Hosts in order: the Mac with the guard from `files/11-night-shift-mac.md`, the Linux laptop Corvus Nightfall once found, then a Kaggle CPU notebook as extra capacity. No GPU: this engine cannot use one.
 - On Kaggle: no GitHub token in the notebook. Read the public repository, write to the notebook output, publish from the Mac after checking hashes.
 
 ## P7. The dragon: specialists, not a parliament
