@@ -31,3 +31,13 @@ class Guard(unittest.TestCase):
         self.assertEqual([jobs(t) for t in (920, 1519, 1520)], [3, 3, 4])
         self.assertEqual(jobs(1530, ac=False), 0)
         self.assertEqual([jobs(t) for t in (1540, 2439, 2440)], [0, 0, 2])
+
+    def test_stable_high_swap_resumes_after_fifteen_minutes(self):
+        c = Control()
+        c.update(OK, 0)
+        self.assertEqual(c.update(dict(OK, swap=3), 10)[1], 0)
+        for t in range(20, 910, 10):
+            self.assertEqual(c.update(dict(OK, swap=3), t)[1], 0)
+        self.assertEqual(c.update(dict(OK, swap=3), 910), ("normal", 2))
+        self.assertEqual(c.update(dict(OK, swap=4), 920), ("slow", 1))
+        self.assertEqual(c.update(dict(OK, swap=6), 930), ("stop", 0))

@@ -110,14 +110,37 @@ class Control:
     def __init__(self, cap=5):
         self.cap = min(5, max(1, cap))
         self.jobs = min(3, self.cap)
-        self.base = None
+        self.window = []
+        self.stable = None
         self.since = None
         self.delay = 300
 
     def update(self, x, now):
-        if self.base is None:
-            self.base = x["swap"]
-        state = level(x, self.base)
+        # Use the low-water mark over ten minutes. Keep one preceding
+        # sample because polling jitter can straddle the left boundary.
+        swap = x["swap"]
+        while len(self.window) > 1 and self.window[1][0] <= now - 600:
+            self.window.pop(0)
+        grew = self.window and swap is not None and swap > self.window[-1][1]
+        if swap is not None:
+            self.window.append((now, swap))
+        base = min((v for _, v in self.window), default=None)
+        state = level(x, base)
+        if level(x, swap) != "normal":
+            self.stable = None
+        elif grew or self.stable is None:
+            self.stable = now
+        if not self.jobs:
+            if (
+                state == "normal"
+                and self.stable is not None
+                and now - self.stable >= 900
+            ):
+                self.window = [(now, swap)]
+                self.jobs = min(self.cap, 2)
+                self.delay = 300
+                self.since = now
+            return state, self.jobs
         if state != "normal":
             self.since = None
         elif self.since is None:
