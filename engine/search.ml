@@ -116,14 +116,8 @@ let rec quiescence s alpha beta ply qply =
   tick s ply true;
   s.pv_length.(ply) <- ply;
   let checked = Position.checked s.pos s.pos.side in
-  (* Once quiet checks expire, only tactical moves enter recursion.
-     An empty tactical list still needs a legal-move witness for stalemate. *)
-  let limited = not checked && qply >= 2 in
-  let count =
-    if limited then Position.generate_tactical s.pos s.moves.(ply)
-    else Position.generate s.pos s.moves.(ply)
-  in
-  if count = 0 && (not limited || Position.generate s.pos s.moves.(ply) = 0) then (if checked then -mate + ply else 0)
+  let count = Position.generate s.pos s.moves.(ply) in
+  if count = 0 then (if checked then -mate + ply else 0)
   else if draw s.pos then 0
   else if ply >= max_ply - 2 then (
     s.horizon_limits <- s.horizon_limits + 1;

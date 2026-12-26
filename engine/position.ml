@@ -328,7 +328,7 @@ let emit_pawn p buffer count s d =
 
 let enemy color piece = piece >= 0 && piece / 6 <> color / 6 && piece mod 6 <> 5
 
-let generate_filtered tactical p buffer =
+let generate p buffer =
   let n = ref 0 in
   let color = p.side in
   for s = 0 to 63 do
@@ -339,7 +339,7 @@ let generate_filtered tactical p buffer =
         let forward = if color = 0 then 8 else -8 in
         let d = s + forward in
         if d >= 0 && d < 64 then (
-          if p.board.(d) < 0 && (not tactical || d < 8 || d >= 56) then (
+          if p.board.(d) < 0 then (
             n := emit_pawn p buffer !n s d;
             if s lsr 3 = (if color = 0 then 1 else 6) && p.board.(d + forward) < 0
             then n := emit p buffer !n s (d + forward) 0);
@@ -351,10 +351,10 @@ let generate_filtered tactical p buffer =
         for direction = 0 to 7 do
           let d = if kind = 1 then knights.((s lsl 3) + direction)
             else next.((s lsl 3) + direction) in
-          if d >= 0 && ((not tactical && p.board.(d) < 0) || enemy color p.board.(d))
+          if d >= 0 && (p.board.(d) < 0 || enemy color p.board.(d))
           then n := emit p buffer !n s d 0
         done;
-        if not tactical && kind = 5 && s = (if color = 0 then 4 else 60) && not (checked p color) then (
+        if kind = 5 && s = (if color = 0 then 4 else 60) && not (checked p color) then (
           let base = if color = 0 then 0 else 56 in
           if p.castle land (1 lsl (color / 3)) <> 0
              && p.board.(base + 7) = color + 3
@@ -372,7 +372,7 @@ let generate_filtered tactical p buffer =
         for direction = first to last do
           let d = ref next.((s lsl 3) + direction) in
           while !d >= 0 && p.board.(!d) < 0 do
-            if not tactical then n := emit p buffer !n s !d 0;
+            n := emit p buffer !n s !d 0;
             d := next.((!d lsl 3) + direction)
           done;
           if !d >= 0 && enemy color p.board.(!d)
@@ -380,9 +380,6 @@ let generate_filtered tactical p buffer =
         done))
   done;
   !n
-
-let generate p buffer = generate_filtered false p buffer
-let generate_tactical p buffer = generate_filtered true p buffer
 
 let uci m =
   Chess.name (src m) ^ Chess.name (dst m)
