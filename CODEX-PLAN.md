@@ -30,19 +30,32 @@ A lower growth with more misses is over-pruning. These numbers guide the choice 
 
 One task = one or more small commits, one idea each. Perft unchanged. Same input gives the same move, score and node count in three fresh processes. No Stockfish code, weights or evaluations. Rollback = `git revert` of that commit. No push to main, no merge, no force-push.
 
-## P0. Publish the engine
-- `b615779` has its own history: `632765e` is not an ancestor (reported by codex-web). A fast-forward of `feat/skua-v1-bench` is impossible. Do not force, merge or rebase.
-- codex-web pushes the exact commit to `rescue/b615779`. That branch stays untouched as the archive.
-- codex-mac verifies it, then creates the working branch `feat/skua-engine` at the same commit.
-- `feat/skua-v1-bench` stays at `632765e` as the Phase 0 reference.
-- Gate: both new branches equal `b615779ba2f145704d37c8082393b41a79d1251a` on origin.
+## P0. Publish the engine: DONE
+`rescue/b615779` (archive, never move) and `feat/skua-engine` (work here) both equal `b615779ba2f145704d37c8082393b41a79d1251a`. The transport PR 4 can be closed without merging.
 
-## P1. Verify and inventory
-- Depends on: P0. Fresh clone: build, tests, depth-4 ablation, recount W/D/L from raw games.
-- Compare with Phase 0: `git diff --stat 632765e b615779`. List every rule, test, document or measurement that is missing or changed in the engine history. Propose what to bring over, as separate commits. Do not merge the histories.
-- Also deliver `docs/INVENTORY.md`: for each item in P5 to P7, state `present`, `partial` or `absent`, with file and function.
-- Gate: ablation counts equal the stored output exactly. Skip later work that already exists: test it instead.
+## P1. Verify on the Mac
+- Claude already checked, on Linux x86-64 with OCaml 4.14.1: invariant and search tests pass, 0/2/98 recounted from the PGN, all 64 ablation searches give the stored node counts and moves (486,601 and 323,499 nodes).
+- Do on the Mac with the pinned OCaml 5.3.0: `make test` and the ablation. Same counts required. List what Phase 0 has that this history lacks.
 - Out of scope: engine edits.
+
+### Inventory at b615779
+| Part | State |
+|---|---|
+| One mutable board, make/unmake, no allocation in the kernel | Present, tested |
+| Quiescence with evasions, captures, two plies of quiet checks | Present, no exchange evaluation |
+| Hash move, victim/attacker order, killers, history | Present, losing captures not separated |
+| Null move, late-move reductions, futility | Present, off by default, on in the 100 games |
+| Material, piece-square, mobility, endgame king | Present, one switch at a material threshold, not tapered |
+| Pawn structure, king safety, mop-up | Absent |
+| Hash score cutoffs | Only when the halfmove clock is 0 |
+| Aspiration, extensions, selector, error memory | Absent |
+
+### Measured weakness
+50 match openings from the audit file, all cuts on, 20,000 nodes per move:
+- **91.9% of nodes are quiescence.** Median completed depth is 4, also in the match log.
+- Hash score cutoffs happen at 0.4% of nodes.
+- At 500,000 nodes: 90.6% quiescence, depth 7, about 182,000 nodes/s on this machine.
+- Removing quiet checks from quiescence only lowers the share to 89.4%, with depth still 4. They are not the main cause. Losing captures are the next suspect: a hypothesis.
 
 ## P2. Audit log
 - Depends on: P1. Files: match runner, `bench/`.
@@ -58,20 +71,21 @@ One task = one or more small commits, one idea each. Perft unchanged. Same input
 - Output: measured order, and the rung where Skua scores 25-75%. Repeat 25 pairs there after each accepted patch.
 - Belts show progress. They never accept a patch. Full strength stays locked until the 1-node lower bound exceeds 50%.
 
-## P4. One board
-- Depends on: P1. One mutable board, `make` and `unmake`, undo stack indexed by ply.
-- Undo stores: captured piece, castling, en passant, halfmove clock, previous key.
-- Masks: two plain `int array`s of 12 (squares 0-62 and square 63). Do **not** reuse `Split.t`: `Split.toggle` builds a new pair each time. Alternative to measure: Bigarray int64 with direct monomorphic access.
-- Failing test first: corrupt one undo field on purpose, the round-trip test must catch it.
-- Tests: compare with the copying version after every make and unmake, including castling, en passant, promotion, square 63.
-- Gate: perft equal, search node counts equal, `Gc.minor_words` delta 0 over 1M nodes after warmup, nodes/s higher.
+## P4. One board: DONE in b615779
+Keep its tests. Speed work comes later, after profiling: `evaluate` scans 64 squares with full mobility at every node, and each quiescence node generates all legal moves.
 
 ## P5. Greedy queue: search and evaluation
-- Depends on: P2, P3, P4. One item at a time, in this order. Skip what P1 marks present and tested.
+- Depends on: P2, P3. One item at a time, in this order. Skip what P1 marks present and tested.
 
-1. **Quiescence with exchange evaluation.** Resolve captures at the leaves, skip losing captures, search all evasions in check. Check the exchange routine against a slow recursive oracle.
-2. **Tapered material and piece-square tables**, handwritten. `(mg * phase + eg * (24 - phase)) / 24`. Colour-mirror test.
-3. **Move ordering:** hash move, good captures, killers, history, losing captures.
+1. **Quiescence diet**, separate commits:
+   a. Exchange evaluation (SEE), checked against a slow recursive oracle. Skip losing captures when not in check.
+   b. Skip captures that cannot raise alpha even with a safe margin.
+   c. Quiet checks: test 0 and 1 ply against 2.
+   d. Generate only captures and promotions when not in check. Keep stalemate correct. Same scores required, only faster.
+   Target to report, not a gate: quiescence share, completed depth at 20,000 nodes.
+2. **Hash scores.** Allow cutoffs when the halfmove clock is low and no repetition is possible in the subtree, instead of only at 0. Keep the draw and context tests. Add new tests where a wrong reuse would change the result.
+3. **Move ordering:** move losing captures (SEE < 0) behind quiet moves.
+   Then **tapered evaluation:** replace the material threshold switch with a smooth phase. Colour-mirror test.
 4. **Pruning profile.** `tactical = in check, gives check, last move was a capture or promotion, or 2+ attackers near the king`. Quiet: null move, late-move reductions, futility on. Tactical: null move and futility off, reductions one ply less. Ablate each switch alone on 200+ positions. Then test verified null-move as a variant: when the null search fails high, continue at reduced depth instead of cutting off ([paper](https://arxiv.org/abs/0808.1125)). Include zugzwang positions.
    **Doubt rule**, a separate commit after the profile. When a cut is close, reduce the move instead of removing it.
    - Measure first: on 2,000+ positions from training games, search each at a shallow and a deeper depth. Record the error `deep - shallow` per phase and per quiet/tactical class. Fit its spread `s`.
