@@ -109,6 +109,11 @@ let quiet_cut s ply depth m piece =
   let i = (piece lsl 6) + Position.dst m in
   s.history.(i) <- min 100000 (s.history.(i) + (depth * depth))
 
+(* Material plus 200 cp is a heuristic allowance for positional changes.
+   Never apply this estimate to a mate window, promotion, check or evasion. *)
+let delta_skip stand gain alpha =
+  abs alpha < Transposition.mate_threshold && stand + gain + 200 <= alpha
+
 (* Quiescence includes all evasions while in check, promotions, safe captures and
    quiet checking moves for the first two q-plies. The latter bound prevents
    checking explosions; max_ply is an explicit heuristic horizon, never proof. *)
@@ -140,7 +145,8 @@ let rec quiescence s alpha beta ply qply =
           (* Keep evasions, promotions and checking captures. A quiet check
              remains eligible only inside the two-ply window above. *)
           let explore = checked || promote || Position.checked s.pos s.pos.side
-            || (capture && Exchange.replies s.pos (Position.dst m) (gain + 1) <= gain) in
+            || (capture && not (delta_skip stand gain !a)
+                && Exchange.replies s.pos (Position.dst m) (gain + 1) <= gain) in
           if explore then (
             let score = -quiescence s (-beta) (- !a) (ply + 1) (qply + 1) in
             Position.unmake s.pos;

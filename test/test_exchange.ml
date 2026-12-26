@@ -56,3 +56,11 @@ let () =
   done;
   if !count < 1000 || !losses < 100 then failwith "insufficient coverage";
   Printf.printf "exchange: %d oracle comparisons, %d losses\n" !count !losses
+
+let () =
+  (* The boundary is inclusive. Mate windows and positions in check are
+     protected separately by the caller. *)
+  assert (Search.delta_skip 0 100 300);
+  assert (not (Search.delta_skip 0 100 299));
+  assert (not (Search.delta_skip 0 900 300));
+  assert (not (Search.delta_skip 0 100 (Search.mate - 1)))
