@@ -12,3 +12,4 @@
 - 2026-12-26T21:15:53Z 6413c97 P5 1d speed FAIL, reverted. A02 depth 4 played e2a6, score 0 both. Nodes 31332 vs 31323. Suspect equal-priority capture ordering.
 - 2026-12-26T21:17:08Z 4ef8588 speed PASS vs e32cc65. Full move order on tactical ties. 32 positions at depth 4 x3 equal nodes, scores and moves. Aggregate UCI NPS 144602 to 186610 (+29.1%). 50 fixed searches x3 identical at 20k. Missed 0/40. Native recursive tests 0 words/node. Strength unchanged on measured set.
 - 2026-12-26T21:20:12Z Local 2a draft 66e189c failed the existing futility exercise and was reverted in 7362b9d. Flank-only taper 43ec7bc passed the unchanged suite. No parked patches to bundle.
+- 2026-12-26T21:40:23Z 615bea3 P5 2a PROVISIONAL ACCEPT vs 4ef8588. 229 pairs [17,41,80,59,32], 193/120/145 after excluding two duplicates. Score 55.24%, castled 97 vs 147. Native 0 words/node. NPS 172236 vs 172460. 98 diagnostic positions scored nonnegative in 64 vs 63.
