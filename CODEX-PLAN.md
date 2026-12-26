@@ -31,11 +31,15 @@ A lower growth with more misses is over-pruning. These numbers guide the choice 
 One task = one or more small commits, one idea each. Perft unchanged. Same input gives the same move, score and node count in three fresh processes. No Stockfish code, weights or evaluations. Rollback = `git revert` of that commit. No push to main, no merge, no force-push.
 
 ## P0. Publish the engine
-- Depends on: rescue package. Do: the message "ONLY OPEN TASK: publish b615779" plus the public-repo scan.
-- Gate: `git ls-remote origin feat/skua-v1-bench` = `b615779ba2f145704d37c8082393b41a79d1251a`.
+- `b615779` has its own history: `632765e` is not an ancestor (reported by codex-web). A fast-forward of `feat/skua-v1-bench` is impossible. Do not force, merge or rebase.
+- codex-web pushes the exact commit to `rescue/b615779`. That branch stays untouched as the archive.
+- codex-mac verifies it, then creates the working branch `feat/skua-engine` at the same commit.
+- `feat/skua-v1-bench` stays at `632765e` as the Phase 0 reference.
+- Gate: both new branches equal `b615779ba2f145704d37c8082393b41a79d1251a` on origin.
 
 ## P1. Verify and inventory
 - Depends on: P0. Fresh clone: build, tests, depth-4 ablation, recount W/D/L from raw games.
+- Compare with Phase 0: `git diff --stat 632765e b615779`. List every rule, test, document or measurement that is missing or changed in the engine history. Propose what to bring over, as separate commits. Do not merge the histories.
 - Also deliver `docs/INVENTORY.md`: for each item in P5 to P7, state `present`, `partial` or `absent`, with file and function.
 - Gate: ablation counts equal the stored output exactly. Skip later work that already exists: test it instead.
 - Out of scope: engine edits.

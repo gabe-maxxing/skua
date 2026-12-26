@@ -5,7 +5,7 @@ Agents change only the status and link of their own rows.
 
 | ID | Task | Agent | Status | Waits for | Done when |
 |---|---|---|---|---|---|
-| T1 | Publish `b615779`: codex-web pushes `rescue/b615779`, codex-mac checks it and fast-forwards the feature branch | codex-web, then codex-mac | TODO | Prompt in the codex-web chat | `origin/feat/skua-v1-bench` equals `b615779` |
+| T1 | Publish `b615779` as `rescue/b615779`, then create `feat/skua-engine` from it | codex-web, then codex-mac | DOING | Gabriel allows GitHub noreply metadata | Both branches equal `b615779` on origin |
 | T2 | Verify the published code on the Mac | codex-mac | WAITING | T1 | Fresh clone builds, tests pass, ablation node counts match, W/D/L recounted |
 | T3 | Trial DeepSeek as breaker | codex-mac | WAITING | T2 | Trial numbers reported, keep or stop |
 | T4 | Research and architecture, compact report | antigravity | DONE | - | Report delivered to claude through Gabriel |
@@ -15,4 +15,4 @@ Agents change only the status and link of their own rows.
 
 codex-web is on STANDBY until T2 is DONE. The full-strength N = 200 match stays locked until Skua beats the 1-node tier with a pair-level lower bound above 50%.
 
-**Do not merge PR 3 or push anything else to `feat/skua-v1-bench` before T1 is DONE.** It would block the fast-forward of `b615779`.
+`632765e` is not an ancestor of `b615779`, so `feat/skua-v1-bench` stays as it is. All new engine work goes on `feat/skua-engine`. PR 3 targets the old branch: leave it open until the pointer is added to the new one.
