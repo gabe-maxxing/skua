@@ -18,7 +18,7 @@ let hash_mb = ref 16
 let table = ref (Transposition.create !hash_mb)
 let position = ref (Position.of_fen Position.start)
 
-type job = { stop : bool Atomic.t; worker : Thread.t }
+type job = { finished : bool Atomic.t; stop : bool Atomic.t; worker : Thread.t }
 let active : job option ref = ref None
 
 let stop_job () =
@@ -67,6 +67,7 @@ let begin_search depth nodes milliseconds infinite =
                  "info string qnodes=%d tt_hits=%d nmp_cuts=%d lmr_searches=%d futility_skips=%d horizon_limits=%d aborted=%b"
                  state.qnodes state.tt_hits state.nmp_cuts state.lmr_searches
                  state.futility_skips state.horizon_limits state.aborted);
+         Atomic.set finished true;
          send ("bestmove " ^ (if state.best_move = 0 then "0000"
                               else Position.uci state.best_move))
        with exn ->
@@ -74,7 +75,7 @@ let begin_search depth nodes milliseconds infinite =
          Atomic.set finished true;
          exit 2);
       Atomic.set finished true) () in
-  active := Some { stop; worker };
+  active := Some { finished; stop; worker };
   if milliseconds > 0 then (
     let deadline = start +. (float_of_int milliseconds /. 1000.) in
     ignore (Thread.create (fun () ->
@@ -102,6 +103,18 @@ let set_option tokens =
   match tokens with
   | "name" :: rest ->
       let name, value = split [] rest in
+      if String.lowercase_ascii name = "genomefile" then (
+        let error reason = send ("info string genome error " ^ reason); exit 2 in
+        (match !active with
+         | Some job when not (Atomic.get job.finished) -> error "busy"
+         | _ -> stop_job ());
+        try
+          let identity = Genome.load value in
+          Transposition.clear !table;
+          send identity
+        with Invalid_argument reason -> error reason
+           | Sys_error _ -> error "file")
+      else (
       stop_job ();
       (match String.lowercase_ascii name with
        | "hash" ->
@@ -112,7 +125,7 @@ let set_option tokens =
        | "enablelmr" -> config.lmr <- boolean value; Transposition.clear !table
        | "enablefutility" -> config.futility <- boolean value; Transposition.clear !table
        | "clear hash" -> Transposition.clear !table
-       | _ -> ())
+       | _ -> ()))
   | _ -> invalid_arg "setoption requires name"
 
 let set_position tokens =
@@ -169,6 +182,7 @@ let identify () =
   send (Printf.sprintf "option name EnableLMR type check default %b" config.lmr);
   send (Printf.sprintf "option name EnableFutility type check default %b" config.futility);
   send "option name Clear Hash type button";
+  send "option name GenomeFile type string default <empty>";
   send "uciok"
 
 let protocol () =
@@ -195,7 +209,8 @@ let () =
   let diagnostic_fen = ref Position.start and perft_depth = ref (-1)
   and divide_depth = ref (-1) and legal_fen = ref "" in
   Arg.parse
-    [ ("--enable-nmp", Arg.Unit (fun () -> config.nmp <- true), "Enable experimental null-move pruning");
+    [ ("--genome-default", Arg.Unit (fun () -> print_string (Genome.default_text ()); exit 0), "Print built-in weights");
+      ("--enable-nmp", Arg.Unit (fun () -> config.nmp <- true), "Enable experimental null-move pruning");
       ("--enable-lmr", Arg.Unit (fun () -> config.lmr <- true), "Enable experimental late-move reductions");
       ("--enable-futility", Arg.Unit (fun () -> config.futility <- true), "Enable experimental futility pruning");
       ("--fen", Arg.Set_string diagnostic_fen, "FEN for diagnostic perft/divide");

@@ -3,6 +3,9 @@
    trained weights or opponent labels enter this module. *)
 let values = [| 100; 320; 330; 500; 900; 0 |]
 
+let mobility_weight = ref 2
+let tempo = ref 10
+
 let pst =
   Array.init (6 * 64) (fun i ->
       let kind = i / 64 and s = i mod 64 in
@@ -51,8 +54,8 @@ let mobility (p : Position.t) s piece =
 (* Phase units sum to 24 for the initial armies. Promotions can exceed
    the initial material, so clamp before interpolating. *)
 let units = [|0; 1; 1; 2; 4; 0|]
-let flank_advance_mg = 2
-let king_center_eg = 5
+let flank_advance_mg = ref 2
+let king_center_eg = ref 5
 
 let blend phase mg eg =
   let phase = min 24 phase in
@@ -68,19 +71,19 @@ let evaluate (p : Position.t) =
       phase := !phase + units.(kind);
       let oriented = if piece < 6 then s else s lxor 56 in
       let square = pst.((kind lsl 6) + oriented) in
-      common := !common + sign * (values.(kind) + (2 * mobility p s piece));
+      common := !common + sign * (values.(kind) + (!mobility_weight * mobility p s piece));
       if kind = 0 then (
         (* Preserve central expansion while discouraging early flank pushes. *)
         let file = oriented land 7 in
-        let advance = if file < 2 || file > 5 then flank_advance_mg else 8 in
+        let advance = if file < 2 || file > 5 then !flank_advance_mg else 8 in
         mg := !mg + sign * (square + (advance - 8) * (oriented lsr 3));
         eg := !eg + sign * square)
       else if kind = 5 then (
         let f = oriented land 7 and r = oriented lsr 3 in
         let center = 6 - abs (2 * f - 7) - abs (2 * r - 7) in
         mg := !mg + sign * square;
-        eg := !eg + sign * king_center_eg * center)
+        eg := !eg + sign * !king_center_eg * center)
       else common := !common + sign * square)
   done;
   let score = !common + blend !phase !mg !eg in
-  (if p.side = 0 then score else -score) + 10
+  (if p.side = 0 then score else -score) + !tempo

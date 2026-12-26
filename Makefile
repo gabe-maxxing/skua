@@ -18,7 +18,7 @@ test_invariants:
 test: build
 	$(DUNE) runtest --profile release
 	$(PYTHON) -m unittest discover -s bench -p 'test_*.py'
-	$(PYTHON) -m unittest discover -s test -p 'test_uci.py'
+	$(PYTHON) -m unittest discover -s test -p 'test_*.py'
 
 audit-export:
 	$(DUNE) clean
