@@ -25,3 +25,15 @@ let () =
     then failwith "phase interpolation"
   done;
   if Evaluation.blend 28 24 0 <> 24 then failwith "excess promoted material"
+
+let () =
+  let shield fen = Evaluation.shield (P.of_fen fen) 0 in
+  let intact = shield "6k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1" in
+  let pushed = shield "6k1/5ppp/8/8/8/6P1/5P1P/6K1 w - - 0 1" in
+  let missing = shield "6k1/5ppp/8/8/8/8/5P1P/6K1 w - - 0 1" in
+  let opened = shield "6k1/5p1p/8/8/8/8/5P1P/6K1 w - - 0 1" in
+  if not (intact > pushed && pushed > missing && missing > opened)
+  then failwith "shield order";
+  let p = P.of_fen "6k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1" in
+  if Evaluation.shield p 6 <> intact then failwith "shield colour";
+  if Evaluation.blend 0 intact 0 <> 0 then failwith "endgame shield"
