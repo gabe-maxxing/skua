@@ -109,6 +109,17 @@ let quiet_cut s ply depth m piece =
   let i = (piece lsl 6) + Position.dst m in
   s.history.(i) <- min 100000 (s.history.(i) + (depth * depth))
 
+(* Selection swaps can reverse equal priorities when earlier quiet moves
+   are removed. A tie requires the original layout for exact node parity. *)
+let tied scores count =
+  let found = ref false in
+  for i = 1 to count - 1 do
+    for j = 0 to i - 1 do
+      if scores.(i) = scores.(j) then found := true
+    done
+  done;
+  !found
+
 (* Quiescence includes all evasions while in check, promotions, safe captures and
    quiet checking moves for the first two q-plies. The latter bound prevents
    checking explosions; max_ply is an explicit heuristic horizon, never proof. *)
@@ -116,8 +127,14 @@ let rec quiescence s alpha beta ply qply =
   tick s ply true;
   s.pv_length.(ply) <- ply;
   let checked = Position.checked s.pos s.pos.side in
-  let count = Position.generate s.pos s.moves.(ply) in
-  if count = 0 then (if checked then -mate + ply else 0)
+  (* Once quiet checks expire, only tactical moves enter recursion.
+     An empty tactical list still needs a legal-move witness for stalemate. *)
+  let limited = not checked && qply >= 2 in
+  let count =
+    if limited then Position.generate_tactical s.pos s.moves.(ply)
+    else Position.generate s.pos s.moves.(ply)
+  in
+  if count = 0 && (not limited || Position.generate s.pos s.moves.(ply) = 0) then (if checked then -mate + ply else 0)
   else if draw s.pos then 0
   else if ply >= max_ply - 2 then (
     s.horizon_limits <- s.horizon_limits + 1;
@@ -130,6 +147,13 @@ let rec quiescence s alpha beta ply qply =
       let best = ref (if checked then -infinity else stand) in
       let i = ref 0 in
       order s ply count 0;
+      let count =
+        if limited && tied s.orders.(ply) count then (
+          let full = Position.generate s.pos s.moves.(ply) in
+          order s ply full 0;
+          full)
+        else count
+      in
       while !i < count && !a < beta do
         let m = pick s ply !i count in
         let capture = Position.is_capture s.pos m in
