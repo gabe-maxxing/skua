@@ -1,0 +1,12 @@
+{
+  "scores": {
+    "random": 1.0,
+    "material": 1.0,
+    "sf3-depth-1": 0.77,
+    "sf3-depth-2": 0.59,
+    "sf3-depth-3": 0.25,
+    "sf3-depth-4": 0.21,
+    "sf3-depth-5": 0.05
+  },
+  "nearest_sf3": "sf3-depth-2"
+}
