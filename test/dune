@@ -29,3 +29,8 @@
  (name test_exchange)
  (modules test_exchange)
  (libraries engine))
+
+(test
+ (name test_tactical)
+ (modules test_tactical)
+ (libraries engine))
