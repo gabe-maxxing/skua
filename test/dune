@@ -34,3 +34,8 @@
  (name test_tactical)
  (modules test_tactical)
  (libraries engine))
+
+(test
+ (name test_phase)
+ (modules test_phase)
+ (libraries engine))

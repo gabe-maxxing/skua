@@ -48,27 +48,39 @@ let mobility (p : Position.t) s piece =
     done);
   !count
 
+(* Phase units sum to 24 for the initial armies. Promotions can exceed
+   the initial material, so clamp before interpolating. *)
+let units = [|0; 1; 1; 2; 4; 0|]
+let flank_advance_mg = 2
+let king_center_eg = 5
+
+let blend phase mg eg =
+  let phase = min 24 phase in
+  ((mg * phase) + (eg * (24 - phase))) / 24
+
 let evaluate (p : Position.t) =
-  let score = ref 0 and phase = ref 0 in
+  let common = ref 0 and phase = ref 0 and mg = ref 0 and eg = ref 0 in
   for s = 0 to 63 do
     let piece = p.board.(s) in
     if piece >= 0 then (
       let kind = piece mod 6 in
-      if kind > 0 && kind < 5 then phase := !phase + values.(kind);
+      let sign = if piece < 6 then 1 else -1 in
+      phase := !phase + units.(kind);
       let oriented = if piece < 6 then s else s lxor 56 in
-      let v = values.(kind) + pst.((kind lsl 6) + oriented)
-              + (2 * mobility p s piece) in
-      if piece < 6 then score := !score + v else score := !score - v)
+      let square = pst.((kind lsl 6) + oriented) in
+      common := !common + sign * (values.(kind) + (2 * mobility p s piece));
+      if kind = 0 then (
+        (* Preserve central expansion while discouraging early flank pushes. *)
+        let file = oriented land 7 in
+        let advance = if file < 2 || file > 5 then flank_advance_mg else 8 in
+        mg := !mg + sign * (square + (advance - 8) * (oriented lsr 3));
+        eg := !eg + sign * square)
+      else if kind = 5 then (
+        let f = oriented land 7 and r = oriented lsr 3 in
+        let center = 6 - abs (2 * f - 7) - abs (2 * r - 7) in
+        mg := !mg + sign * square;
+        eg := !eg + sign * king_center_eg * center)
+      else common := !common + sign * square)
   done;
-  (* In sparse endings the king should approach the center. Undo its middlegame
-     table contribution before adding the small endgame term. *)
-  if !phase <= 1800 then (
-    for side = 0 to 1 do
-      let s = p.kings.(side) lxor (if side = 0 then 0 else 56) in
-      let f = s land 7 and r = s lsr 3 in
-      let center = 6 - abs (2 * f - 7) - abs (2 * r - 7) in
-      let correction = (5 * center) - pst.(320 + s) in
-      if side = 0 then score := !score + correction
-      else score := !score - correction
-    done);
-  (if p.side = 0 then !score else - !score) + 10
+  let score = !common + blend !phase !mg !eg in
+  (if p.side = 0 then score else -score) + 10
