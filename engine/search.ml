@@ -110,7 +110,7 @@ let quiet_cut s ply depth m piece =
   s.history.(i) <- min 100000 (s.history.(i) + (depth * depth))
 
 (* Quiescence includes all evasions while in check, promotions, safe captures and
-   quiet checking moves for the first two q-plies. The latter bound prevents
+   quiet checking moves for 1 q-plies. The latter bound prevents
    checking explosions; max_ply is an explicit heuristic horizon, never proof. *)
 let rec quiescence s alpha beta ply qply =
   tick s ply true;
@@ -134,11 +134,11 @@ let rec quiescence s alpha beta ply qply =
         let m = pick s ply !i count in
         let capture = Position.is_capture s.pos m in
         let promote = Position.promo m <> 0 in
-        if checked || capture || promote || qply < 2 then (
+        if checked || capture || promote || qply < 1 then (
           let gain = if capture then Exchange.gain s.pos m else 0 in
           Position.make s.pos m;
           (* Keep evasions, promotions and checking captures. A quiet check
-             remains eligible only inside the two-ply window above. *)
+             remains eligible only inside the configured window above. *)
           let explore = checked || promote || Position.checked s.pos s.pos.side
             || (capture && Exchange.replies s.pos (Position.dst m) (gain + 1) <= gain) in
           if explore then (
