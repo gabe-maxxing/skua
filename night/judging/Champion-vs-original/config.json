@@ -1,0 +1,8 @@
+{
+  "run": "Champion-vs-original",
+  "mode": "judge",
+  "depth": null,
+  "engine_sha256": "e99fef49ead1a81faacc3e4b2b624399d35a00abc6c22d6f1f2ac0f314d9f898",
+  "opponent_sha256": "e1cc0d66ef796a58cc3fcfbeb548928917a26eac50977eb9a27b1a9e70f13595",
+  "openings_sha256": "3e727c90de200db255cf8d36965565ade4afbae72fcc31cfa98d086557377691"
+}
