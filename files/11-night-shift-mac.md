@@ -3,6 +3,12 @@
 Replaces Nightfall (`files/10`) as host: the laptop was not found. Agent: codex-mac. Host: MacBook Pro M1 Pro, 16 GB, disk nearly full.
 Gabriel sleeps. Work until he returns. Do not end the turn between tasks and do not wait for a review.
 
+## Update 2026-12-26 08:45: this is now a day run
+- Same rules and order. P1 has passed. Order: guard, P2 including the opening generator from `files/12-selfplay-check.md`, P3, P5 item 1, P5 item 2, P6.
+- Start at 3 parallel games, maximum 5. Gabriel may use the Mac: go down to 2 when he asks.
+- Mains power is required. On battery: no matches, coding only.
+- Stop time 10:00 is cancelled. Run until Gabriel says stop. Post a short interim report after each decided gate.
+
 ## Permission for this night
 - Follow CODEX-PLAN.md in order: P1, P2, P3, P5 item 1 (a to d), P5 item 2 (a to c), then P6 generations.
 - Accept or reject each patch on its own gate. Accepted work is `PROVISIONAL` until claude reviews it.

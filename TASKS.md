@@ -6,11 +6,11 @@ Agents change only the status and link of their own rows.
 | ID | Task | Agent | Status | Waits for | Done when |
 |---|---|---|---|---|---|
 | T1 | Publish `b615779` as `rescue/b615779` and `feat/skua-engine` | claude | DONE | - | Both branches equal `b615779` |
-| T2 | P1: verify on the Mac with OCaml 5.3.0 | codex-mac | TODO | - | Tests pass, same node counts, Phase 0 differences listed |
+| T2 | P1: verify on the Mac with OCaml 5.3.0 | codex-mac | DONE | - | Tests pass, same node counts, Phase 0 differences listed |
 | T3 | Trial DeepSeek as breaker | codex-mac | WAITING | T2 | Trial numbers reported, keep or stop |
 | T4 | Research and architecture, compact report | antigravity | DONE | - | Report delivered to claude through Gabriel |
 | T5 | Final plan | claude | DONE | - | Approved by Gabriel on 2026-12-26 |
-| T6 | P2, P3, then P5 items 1 and 2 | codex-mac | WAITING | T2 | Each gate in the plan passes |
+| T6 | P2, P3, then P5 items 1 and 2 | codex-mac | TODO | T2 | Each gate in the plan passes |
 | T8 | P6 and P6b: generations and unattended runs | codex-mac | WAITING | T6 | Generation 1 complete, resumable |
 | T9 | Night shift on the Mac with resource guard, `files/11-night-shift-mac.md` | codex-mac | TODO | Gabriel starts it | Morning report delivered |
 | T7 | Find papers for gaps G1 to G7, `files/06-antigravity-papers.md` | antigravity | DONE | - | At most 10 papers delivered, then checked by claude |

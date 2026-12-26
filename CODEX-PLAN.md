@@ -14,6 +14,7 @@ Build the change with the largest expected gain per hour first. Look for jumps o
 - **Speed changes** need another gate, because fixed nodes cannot see them: identical node counts and scores, plus higher nodes/s on the same host.
 - **Escape from local optima:** after every five decided patches, test all compatible parked patches together once. If the bundle passes, accept the bundle.
 - Fresh openings for each final test. Never tune on the openings that judge.
+- No gate starts before the opening generator in `files/12-selfplay-check.md` exists. A repeated opening is the same game, not new evidence.
 - After three rejects in a row, stop and report to claude.
 
 ## Design principle: small tree, few mistakes
