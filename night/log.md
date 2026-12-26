@@ -11,3 +11,4 @@
 - 2026-12-26T21:14:47Z a01443a P5 1c one REJECT vs e32cc65. W/D/L 81/51/90 after 1 exclusion, 111 pairs [16,16,51,17,11]. Score 47.97%. NPS 139782 to 144427, growth 2.3892 to 2.3847, 0/40 missed. Third consecutive rejection, strength tests paused for review.
 - 2026-12-26T21:15:53Z 6413c97 P5 1d speed FAIL, reverted. A02 depth 4 played e2a6, score 0 both. Nodes 31332 vs 31323. Suspect equal-priority capture ordering.
 - 2026-12-26T21:17:08Z 4ef8588 speed PASS vs e32cc65. Full move order on tactical ties. 32 positions at depth 4 x3 equal nodes, scores and moves. Aggregate UCI NPS 144602 to 186610 (+29.1%). 50 fixed searches x3 identical at 20k. Missed 0/40. Native recursive tests 0 words/node. Strength unchanged on measured set.
+- 2026-12-26T21:20:12Z Local 2a draft 66e189c failed the existing futility exercise and was reverted in 7362b9d. Flank-only taper 43ec7bc passed the unchanged suite. No parked patches to bundle.
