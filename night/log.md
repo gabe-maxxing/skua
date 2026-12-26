@@ -14,3 +14,4 @@
 - 2026-12-26T21:20:12Z Local 2a draft 66e189c failed the existing futility exercise and was reverted in 7362b9d. Flank-only taper 43ec7bc passed the unchanged suite. No parked patches to bundle.
 - 2026-12-26T21:40:23Z 615bea3 P5 2a PROVISIONAL ACCEPT vs 4ef8588. 229 pairs [17,41,80,59,32], 193/120/145 after excluding two duplicates. Score 55.24%, castled 97 vs 147. Native 0 words/node. NPS 172236 vs 172460. 98 diagnostic positions scored nonnegative in 64 vs 63.
 - 2026-12-26T21:47:51Z 615bea3 ladder at d2 to d6 80/38/36/18/7 percent. Delta compares to b615779 except d6 which first ran at e32cc65. All 250 replayed. Prior archive corrected at f84eee7.
+- 2026-12-26T22:00:15Z fe621f7 P5 2b REJECT vs 615bea3. 125 pairs [9,24,64,17,11], W/D/L 89/69/92. More castling (85 vs 59) without more wins. Reverted. Shield design stopped per files/17. No alternate design.
