@@ -57,7 +57,11 @@ One task = one or more small commits, one idea each. Perft unchanged. Same input
 - At 500,000 nodes: 90.6% quiescence, depth 7, about 182,000 nodes/s on this machine.
 - Removing quiet checks from quiescence only lowers the share to 89.4%, with depth still 4. They are not the main cause. Losing captures are the next suspect: a hypothesis.
 
+### What the 100 games show
+See `files/09-game-postmortem.md`. 31 losses by tactics, 27 by a big mistake with the king still in the centre, 23 by a slow squeeze. Skua never castled in 57 of 98 losses. In 82 of 98 decisive positions it still sees no problem with 25 times the nodes: the evaluation is blind there. So king safety moves up.
+
 ## P2. Audit log
+- First check: the runner sends the full move history to both engines. Two draws came from Stockfish repeating while winning.
 - Depends on: P1. Files: match runner, `bench/`.
 - `games.jsonl`: run, pair, opening id and FEN, game in pair, colour, result, termination, plies, both binary hashes, opponent options, limit, threads, hash size, host, PGN hash.
 - `pairs.csv`: run, pair, opening, both scores, pair score in {0, 0.5, 1, 1.5, 2}.
@@ -83,20 +87,23 @@ Keep its tests. Speed work comes later, after profiling: `evaluate` scans 64 squ
    c. Quiet checks: test 0 and 1 ply against 2.
    d. Generate only captures and promotions when not in check. Keep stalemate correct. Same scores required, only faster.
    Target to report, not a gate: quiescence share, completed depth at 20,000 nodes.
-2. **Hash scores.** Allow cutoffs when the halfmove clock is low and no repetition is possible in the subtree, instead of only at 0. Keep the draw and context tests. Add new tests where a wrong reuse would change the result.
-3. **Move ordering:** move losing captures (SEE < 0) behind quiet moves.
-   Then **tapered evaluation:** replace the material threshold switch with a smooth phase. Colour-mirror test.
-4. **Pruning profile.** `tactical = in check, gives check, last move was a capture or promotion, or 2+ attackers near the king`. Quiet: null move, late-move reductions, futility on. Tactical: null move and futility off, reductions one ply less. Ablate each switch alone on 200+ positions. Then test verified null-move as a variant: when the null search fails high, continue at reduced depth instead of cutting off ([paper](https://arxiv.org/abs/0808.1125)). Include zugzwang positions.
+2. **King safety and tapering**, separate commits:
+   a. Smooth middlegame/endgame phase instead of the material threshold switch. Colour-mirror test.
+   b. King shield, open files at the king, a penalty for a king in the centre while queens are on, a small value for castling rights.
+   c. Pawn table: the present 8 points per rank reward any advance. Test a lower middlegame value for flank pawns.
+   Diagnostic to report: games castled, and the score Skua gives in the 98 decisive positions.
+3. **Hash scores.** Allow cutoffs when the halfmove clock is low and no repetition is possible in the subtree, instead of only at 0. Keep the draw and context tests. Add new tests where a wrong reuse would change the result.
+4. **Move ordering:** move losing captures (SEE < 0) behind quiet moves.
+5. **Pruning profile.** `tactical = in check, gives check, last move was a capture or promotion, or 2+ attackers near the king`. Quiet: null move, late-move reductions, futility on. Tactical: null move and futility off, reductions one ply less. Ablate each switch alone on 200+ positions. Then test verified null-move as a variant: when the null search fails high, continue at reduced depth instead of cutting off ([paper](https://arxiv.org/abs/0808.1125)). Include zugzwang positions.
    **Doubt rule**, a separate commit after the profile. When a cut is close, reduce the move instead of removing it.
    - Measure first: on 2,000+ positions from training games, search each at a shallow and a deeper depth. Record the error `deep - shallow` per phase and per quiet/tactical class. Fit its spread `s`.
    - Prune only when the shallow score is beyond the bound by more than `k * s`. Between 0 and `k * s`: search at reduced depth. Start with `k = 1.5`, a proposal.
    - The table is fixed integers, built offline, never changed during a match.
    - Basis: ProbCut ([Jiang and Buro, chess](https://www.cs.ubc.ca/~jiang/papers/mpc_main.pdf)). Results in chess are mixed: plain ProbCut did not strengthen Crafty, Multi-ProbCut reportedly did. Reject on the normal gate.
-5. **Pawns:** passed, doubled, isolated, with a pawn hash.
-6. **King safety:** shield and attack units, middlegame only.
+6. **Pawns:** passed, doubled, isolated, with a pawn hash.
 7. **Mop-up**, then **aspiration windows** and **check/recapture extensions**.
 
-8. **Weight tuning**, only after items 2, 5 and 6. Fit few weights to results of Skua's own games, split by game, frozen during matches. Start with material and phase, not hundreds of weights.
+8. **Weight tuning**, only after items 2 and 6. Fit few weights to results of Skua's own games, split by game, frozen during matches. Start with material and phase, not hundreds of weights.
 
 Parked: multi-cut and singular extensions, until move ordering is accepted.
 
@@ -112,7 +119,7 @@ Parked: multi-cut and singular extensions, until move ordering is accepted.
 - Gate: the same input gives the same ledger, and a planted hanging-piece blunder is found.
 
 ## P7. The dragon: specialists, not a parliament
-- Depends on: P5 items 1 to 4 decided. Three search profiles with one shared evaluation: `attack`, `guard`, `deep`.
+- Depends on: P5 items 1 to 5 decided. Three search profiles with one shared evaluation: `attack`, `guard`, `deep`.
 - **Step 1, selector.** Only **one** profile searches each move, with the full node budget. First measure whether profiles differ by opening family. Choose the profile per family from training games only, then test on unseen games **within the same families** against the best single profile.
 - Stop if no family shows a stable difference, or if the selector does not beat the best single profile. Record the negative result.
 - **Step 2, consultation**, only with extra cores and after step 1 is decided. Each head gets a full search. On disagreement, `guard` searches every candidate to equal depth and the highest score wins. No majority vote. Must beat ordinary Lazy SMP with the same number of cores at equal time.
