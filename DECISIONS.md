@@ -15,6 +15,7 @@
 - 2026-12-26: every 100 games must yield at least 100 stored lessons, reinforce strengths, and breed children from the better versions by crossover and mutation.
 - 2026-12-26: `CODEX-PLAN.md` approved by Gabriel.
 - 2026-12-26: wants unattended training runs of several hours outside the Mac.
+- 2026-12-26: training runs on Corvus Nightfall, monitored by a Codex agent over remote access.
 
 ## Proposed, not yet approved
 - Learning happens between matches, never during one.
