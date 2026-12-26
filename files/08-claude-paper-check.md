@@ -16,3 +16,7 @@ Input: `files/07-antigravity-papers-report.md`, written from memory. Checked thr
 Corrections: a selector keyed on opening family cannot be tested on families it never saw. Split by game within each family instead. L2 regularisation is an addition by the report, not part of the original Texel description as checked here.
 
 Accepted new idea: a regression shield of Skua's own worst mistakes.
+
+## Added by claude: when to doubt a cut
+[First Experimental Results of ProbCut Applied to Chess](https://www.cs.ubc.ca/~jiang/papers/mpc_main.pdf), Jiang and Buro 2003. Abstract and secondary summary checked. Used for the doubt rule in P5.4.
+No further broad paper round before P1. The next research question comes from measured failures.

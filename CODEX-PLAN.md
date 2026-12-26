@@ -69,6 +69,11 @@ One task = one or more small commits, one idea each. Perft unchanged. Same input
 2. **Tapered material and piece-square tables**, handwritten. `(mg * phase + eg * (24 - phase)) / 24`. Colour-mirror test.
 3. **Move ordering:** hash move, good captures, killers, history, losing captures.
 4. **Pruning profile.** `tactical = in check, gives check, last move was a capture or promotion, or 2+ attackers near the king`. Quiet: null move, late-move reductions, futility on. Tactical: null move and futility off, reductions one ply less. Ablate each switch alone on 200+ positions. Then test verified null-move as a variant: when the null search fails high, continue at reduced depth instead of cutting off ([paper](https://arxiv.org/abs/0808.1125)). Include zugzwang positions.
+   **Doubt rule**, a separate commit after the profile. When a cut is close, reduce the move instead of removing it.
+   - Measure first: on 2,000+ positions from training games, search each at a shallow and a deeper depth. Record the error `deep - shallow` per phase and per quiet/tactical class. Fit its spread `s`.
+   - Prune only when the shallow score is beyond the bound by more than `k * s`. Between 0 and `k * s`: search at reduced depth. Start with `k = 1.5`, a proposal.
+   - The table is fixed integers, built offline, never changed during a match.
+   - Basis: ProbCut ([Jiang and Buro, chess](https://www.cs.ubc.ca/~jiang/papers/mpc_main.pdf)). Results in chess are mixed: plain ProbCut did not strengthen Crafty, Multi-ProbCut reportedly did. Reject on the normal gate.
 5. **Pawns:** passed, doubled, isolated, with a pawn hash.
 6. **King safety:** shield and attack units, middlegame only.
 7. **Mop-up**, then **aspiration windows** and **check/recapture extensions**.
