@@ -58,34 +58,6 @@ let blend phase mg eg =
   let phase = min 24 phase in
   ((mg * phase) + (eg * (24 - phase))) / 24
 
-(* Per wing file: intact, advanced once, missing, fully open.
-   The same oriented squares serve both colours. *)
-let shield_values = [| 10; 4; -9; -18 |]
-
-let shield (p : Position.t) side =
-  let flip = if side = 0 then 0 else 56 in
-  let king = p.kings.(side / 6) lxor flip in
-  let file = king land 7 in
-  if king >= 16 || (file >= 3 && file <= 4) then 0
-  else (
-    let first = if file <= 2 then 0 else 5 in
-    let result = ref 0 in
-    for f = first to first + 2 do
-      let front = (king land 56) + 8 + f in
-      let index =
-        if p.board.(front lxor flip) = side then 0
-        else if p.board.((front + 8) lxor flip) = side then 1
-        else (
-          let sq = ref (8 + f) in
-          while !sq < 56 && p.board.(!sq) <> side && p.board.(!sq) <> 6 - side do
-            sq := !sq + 8
-          done;
-          if !sq >= 56 then 3 else 2)
-      in
-      result := !result + shield_values.(index)
-    done;
-    !result)
-
 let evaluate (p : Position.t) =
   let common = ref 0 and phase = ref 0 and mg = ref 0 and eg = ref 0 in
   for s = 0 to 63 do
@@ -110,5 +82,5 @@ let evaluate (p : Position.t) =
         eg := !eg + sign * king_center_eg * center)
       else common := !common + sign * square)
   done;
-  let score = !common + blend !phase (!mg + shield p 0 - shield p 6) !eg in
+  let score = !common + blend !phase !mg !eg in
   (if p.side = 0 then score else -score) + 10
