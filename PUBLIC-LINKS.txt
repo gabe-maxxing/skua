@@ -28,3 +28,8 @@ Measured source, exact same tree as local 2619659:
 https://github.com/gabe-maxxing/skua/tree/91acd46e8a338b711dc21e66c7a941affbcc5911
 
 Status: real non-match measurements; corrected-rule public strength matches BLOCKED, no new W/D/L.
+Review PR (not merged):
+https://github.com/gabe-maxxing/skua/pull/5
+
+Published branch:
+https://github.com/gabe-maxxing/skua/tree/tools/draw-rule-public-checks-5283c7f

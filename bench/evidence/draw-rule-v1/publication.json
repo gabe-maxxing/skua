@@ -6,7 +6,7 @@
   "local_code_head": "5283c7f6a5e3af655c7d5e1582fca0327aff9c02",
   "published_code_head": "0de426c5a6627f74e8de2caa4df7496bbec3c0d6",
   "author_exception": "Gabriel explicitly authorized publication through the connected gabe-maxxing account.",
-  "method": "Fast-forward Git Data publication; no merge, rebase or force.",
+  "method": "Git Data publication with tree-verified code commits; a new review branch was created after the target advanced. No merge, rebase or force.",
   "commits": [
     {
       "local": "76bc2c814664374c38e48744c1816cd474a8b408",
@@ -46,5 +46,11 @@
     "identical_tree": "5a703a182fdf3788e0e61e41ac90ab735cf4596c",
     "original_measurement_metadata": "bench/evidence/public-checks-v1/summary.json",
     "note": "Original measured source identifiers are preserved unchanged."
-  }
+  },
+  "publication_status": "PUBLISHED_REVIEW_BRANCH",
+  "review_branch": "tools/draw-rule-public-checks-5283c7f",
+  "review_pr": "https://github.com/gabe-maxxing/skua/pull/5",
+  "concurrent_target_head": "626bfcadf4f791bc1d139d7ad1d1d51efd471d5d",
+  "target_update": "Refused expected-head mismatch; no overwrite. New code is published for review into the target branch.",
+  "integration_required": "Reconcile the Mac actual-position-v1 policy with skua.actual-draw.v1, preserving Mac retired TT checkpoints and updated reservations."
 }
