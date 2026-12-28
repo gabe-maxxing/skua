@@ -1,0 +1,423 @@
+{
+  "git_commit": "2619659ab9b17fff626bf1755501068bc7e975c5",
+  "source_file_sha256": {
+    "bench/backfill.py": "ac6c4906b41c0078fd31a71be96b21f43733c699c203b0d19055948435bbffbc",
+    "bench/day.py": "02227d7d503ad9ef1993ecc173493aff4ce227280653fe63031fd4f33b4fff83",
+    "bench/day_game.py": "6feb45249573ba113f38b92eb522d6b14af6b316e59e46bd6f7d1d960ea6485a",
+    "bench/draw_rules.py": "4be61d49c7abfa8bb54aadc09e9c61be4f15e9ba3ee3500970463a7b32fa14b4",
+    "bench/dune": "66abe495a957ffeebfcf3f61d5fb61be257b1762b706b725a9c90508f040426b",
+    "bench/judge.py": "d5620589cd4263b2beb1a2ca7121f38c1ae45663a2bf86bf82a8530b5e74507d",
+    "bench/mac_guard.py": "7d6947e0ba51cfd156bbb65f869bf834628502746885e1ff177b5c432f82cc94",
+    "bench/old_draw_audit.py": "0b14c0ec84e81c79f5d105d364a9124ea34fe5504c95d8cdf75cd1d732d4fa59",
+    "bench/openings.epd": "43a20fd7c0ec7f384da0f3dd38bcf875d3e1a9c2900b4a773f3e1dd4a56b688b",
+    "bench/pairs.py": "eeacf4db8fb44691a4ccbeba8b8a7d2d5f6d505c2e37d4519c4c282d724462d9",
+    "bench/public_checks.py": "2232a64bdb63b7cb06f64320aa59c2cb2608ef8840282a3f2c63aa49791c41bd",
+    "bench/public_metrics.ml": "11e92a560deb256e5be25c2bc0b302af7c22631cc6d8b837a5d2de7479210576",
+    "bench/run_audit.py": "33833d89159e780c2980f75d577d7e240e8094f98c0f42b199a92a18f40c733d",
+    "bench/run_matrix.py": "5e6a0c8aeabed210e59849a7244edde5789e0c9811c3ec3837a22c7159e54ed9",
+    "bench/summary.py": "20c280df8e1d9e5c34fde187f27ceecaa6d233f2ac8e611073165dc2e78e6585",
+    "bench/test_audit.py": "6be10252b12501de9bf6e4e5e21ddb03a13908a1106d7b8066db33f258f7e8d5",
+    "bench/test_day.py": "f6e828853c7d2d5800eaab297147795d2936033d64bc91ec71cdcf24de43cb38",
+    "bench/test_draw_rule.py": "d3b42e24d1db27fb32072fa97691d04629d66dd7be37de68656125809a8c455f",
+    "bench/test_guard.py": "5234d70eab5b6b60640f2a054b9ffbc7fea3b0e3d27195d2ebbb9bc0afa3f220",
+    "bench/test_matrix.py": "0c4f726687aadbd88c4a1f212389d45cf0a1a0079b5e4f80c1230801cdf6ab5a",
+    "bench/test_pairs.py": "3566a1385b926b1a7a49ef2846dd5237647253b118e0e74c0e9985def1c78f48",
+    "bench/test_public_checks.py": "9f4bfb2bacb3ce748205acee7160c92e73b9ee050ae310ef5664a315fb074dac",
+    "bench/test_verify_audit.py": "f15d73725fcf50df387bbf5a3302a9773f05f8fe502f5596e8c1f8ae77204624",
+    "bench/verify_audit.py": "1f315e8f6389bae8ee3093d11d221d9d65b281d0f8cdaeb665de1a12ab235f93",
+    "bench/verify_pool.py": "9f5dfea833dd62a1e440d78ac0480a54f959558b474d115126035d8215ca68dc",
+    "dune-project": "59b2cc0b22e7b34fa928eb79e4753f81bca34a86cfb2eb10b2b03328c570c512",
+    "engine/bitboard.ml": "abb2cbe27450af584c8373bcf6023874fb72cbd7906b55b26128b03907b86857",
+    "engine/chess.ml": "3c7ce91b33e234ef8fe89c579f347b19f85df4645b5f2a9abca66cce86b5487f",
+    "engine/cli.ml": "8f3b8ea7fcf6f2e083edf09b835f2fb65d5ef676f183b9824615e79bb27e2d55",
+    "engine/dune": "7532c1f53d9d34b8ac7eabce8b09b7af723aaa9d5e27cd8d22376a21883bf2c9",
+    "engine/evaluation.ml": "21d694364cc3d5d0b8a7f10d1f7b00049f3ba75d7f92e503e064851322f9732f",
+    "engine/exchange.ml": "da7280f40bf5ac9cb9c2a45cf80a9e774d2fcd1ba7da88681b4b5a6b3e00a195",
+    "engine/genome.ml": "4ded0eb85305d9d63abb0aee4d3f723daaa0473ebcc397dec0048e42ab3fb9e1",
+    "engine/position.ml": "2bf55d3a32d69d4eef4a7fd2719fee5b84b555ef51d7c597c41c2bec97ff90ab",
+    "engine/search.ml": "68aedae83ed8aaca02ad63542a188156fc867658e3423caae62943889c0cc505",
+    "engine/skua.ml": "4572d073d178fe9a94eff1a6a6427d8e2ab6b0d0787e218b45f0263260eab625",
+    "engine/transposition.ml": "8f2d2d637b000b93fa5da5acca4f977ce97f1946a1f23e53facb30fae40058c2",
+    "test/test_invariants.ml": "0ea6bf052eb38385116b03132a212f51a2a998dba033db01fe60bd8201c4c82f",
+    "test/test_search.ml": "65f2b888d17c8d5c354450f60f0773fee7388d331551064451003b3b20b70fe4"
+  },
+  "source_status": "",
+  "binaries": {
+    "engine": {
+      "file": "_build/default/engine/skua.exe",
+      "sha256": "63c8c8ab30615c5def35a53d74035fc37a41e79fb73134a43e70655cbc350f4e"
+    },
+    "invariants": {
+      "file": "_build/default/test/test_invariants.exe",
+      "sha256": "8a7d5cf304d72fe5e03cf5f97438f1668bebb88947d29b1028ac2328fbe58aea"
+    },
+    "search_tests": {
+      "file": "_build/default/test/test_search.exe",
+      "sha256": "71f374e1db252668ca380de387e4c3f0dc0d24157429ed580be1b91322049c4f"
+    },
+    "metrics": {
+      "file": "_build/default/bench/public_metrics.exe",
+      "sha256": "c3a3c5ed60904545f1eafdecdcfa834803edc54ab216e373839c0772d18cfaa3"
+    }
+  },
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "load_at_start": [
+      0.15380859375,
+      0.59228515625,
+      0.49072265625
+    ],
+    "cgroup_limits": {}
+  },
+  "versions": {
+    "python": "3.12.16",
+    "chess": "1.11.2",
+    "python_chess": "1.999",
+    "ocaml": "5.3.0",
+    "dune": "3.17.2"
+  },
+  "command_argv": [
+    "python3",
+    "bench/public_checks.py",
+    "--output",
+    "bench/evidence/public-checks-v1",
+    "--engine",
+    "_build/default/engine/skua.exe",
+    "--invariants",
+    "_build/default/test/test_invariants.exe",
+    "--search-tests",
+    "_build/default/test/test_search.exe",
+    "--metrics",
+    "_build/default/bench/public_metrics.exe",
+    "--timeout",
+    "120.0",
+    "--invariant-timeout",
+    "600.0"
+  ],
+  "settings": {
+    "Hash": 16,
+    "Threads": 1,
+    "EnableNMP": true,
+    "EnableLMR": true,
+    "EnableFutility": true
+  },
+  "nodes": 20000,
+  "positions": [
+    {
+      "id": "O01",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+      "category": "Italian",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6"
+    },
+    {
+      "id": "O02",
+      "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+      "category": "Ruy Lopez",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6"
+    },
+    {
+      "id": "O03",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "category": "Scotch",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6"
+    },
+    {
+      "id": "O04",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/1B2p3/1b2P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5",
+      "category": "Four Knights",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4"
+    },
+    {
+      "id": "O05",
+      "fen": "rnbqkb1r/ppp2ppp/3p4/8/4n3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 5",
+      "category": "Petrov",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4"
+    },
+    {
+      "id": "O06",
+      "fen": "rnbqkbnr/pppp1p1p/8/8/4PppP/5N2/PPPP2P1/RNBQKB1R w KQkq - 0 5",
+      "category": "Kings Gambit",
+      "provenance": "Original legal prefix from startpos: e4 e5 f4 exf4 Nf3 g5 h4 g4"
+    },
+    {
+      "id": "O07",
+      "fen": "rnbqk1nr/pp3ppp/4p3/2ppP3/1b1P4/2N5/PPP2PPP/R1BQKBNR w KQkq c6 0 5",
+      "category": "French Winawer",
+      "provenance": "Original legal prefix from startpos: e4 e6 d4 d5 Nc3 Bb4 e5 c5"
+    },
+    {
+      "id": "O08",
+      "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR w KQkq - 1 5",
+      "category": "French Advance",
+      "provenance": "Original legal prefix from startpos: e4 e6 d4 d5 e5 c5 c3 Nc6"
+    },
+    {
+      "id": "O09",
+      "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+      "category": "Caro Kann Advance",
+      "provenance": "Original legal prefix from startpos: e4 c6 d4 d5 e5 Bf5 Nf3 e6"
+    },
+    {
+      "id": "O10",
+      "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+      "category": "Caro Kann Classical",
+      "provenance": "Original legal prefix from startpos: e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5"
+    },
+    {
+      "id": "O11",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "category": "Sicilian Najdorf",
+      "provenance": "Original legal prefix from startpos: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6"
+    },
+    {
+      "id": "O12",
+      "fen": "r1bqk1nr/pp1pppbp/2n3p1/2p5/4P3/2N3P1/PPPP1PBP/R1BQK1NR w KQkq - 2 5",
+      "category": "Closed Sicilian",
+      "provenance": "Original legal prefix from startpos: e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7"
+    },
+    {
+      "id": "O13",
+      "fen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5",
+      "category": "Queens Gambit Declined",
+      "provenance": "Original legal prefix from startpos: d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7"
+    },
+    {
+      "id": "O14",
+      "fen": "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+      "category": "Slav",
+      "provenance": "Original legal prefix from startpos: d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4"
+    },
+    {
+      "id": "O15",
+      "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+      "category": "Kings Indian",
+      "provenance": "Original legal prefix from startpos: d4 Nf6 c4 g6 Nc3 Bg7 e4 d6"
+    },
+    {
+      "id": "O16",
+      "fen": "rnbqkb1r/ppp1pp1p/6p1/3n4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+      "category": "Grunfeld",
+      "provenance": "Original legal prefix from startpos: d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5"
+    },
+    {
+      "id": "O17",
+      "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2N1P3/PP3PPP/R1BQKBNR w KQ - 1 5",
+      "category": "Nimzo Indian",
+      "provenance": "Original legal prefix from startpos: d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O"
+    },
+    {
+      "id": "O18",
+      "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR w KQkq - 2 5",
+      "category": "Catalan",
+      "provenance": "Original legal prefix from startpos: d4 Nf6 c4 e6 g3 d5 Bg2 Be7"
+    },
+    {
+      "id": "O19",
+      "fen": "r1bqk1nr/pp1pppbp/2n3p1/2p5/2P5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 2 5",
+      "category": "English Symmetrical",
+      "provenance": "Original legal prefix from startpos: c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7"
+    },
+    {
+      "id": "O20",
+      "fen": "rnbqk2r/ppp1bppp/4pn2/3p4/2P5/5NP1/PP1PPPBP/RNBQK2R w KQkq - 3 5",
+      "category": "Reti",
+      "provenance": "Original legal prefix from startpos: Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7"
+    },
+    {
+      "id": "O21",
+      "fen": "rnbqk2r/ppppb1pp/4pn2/5p2/3P4/5NP1/PPP1PPBP/RNBQK2R w KQkq - 2 5",
+      "category": "Dutch",
+      "provenance": "Original legal prefix from startpos: d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7"
+    },
+    {
+      "id": "O22",
+      "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 2 5",
+      "category": "Pirc",
+      "provenance": "Original legal prefix from startpos: e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7"
+    },
+    {
+      "id": "O23",
+      "fen": "rnbqk1nr/1pp1ppbp/p2p2p1/8/3PP3/2N1B3/PPP2PPP/R2QKBNR w KQkq - 0 5",
+      "category": "Modern",
+      "provenance": "Original legal prefix from startpos: e4 g6 d4 Bg7 Nc3 d6 Be3 a6"
+    },
+    {
+      "id": "O24",
+      "fen": "rnb1kb1r/ppp1pppp/5n2/q7/3P4/2N5/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+      "category": "Scandinavian",
+      "provenance": "Original legal prefix from startpos: e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6"
+    },
+    {
+      "id": "O25",
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "category": "Italian",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6"
+    },
+    {
+      "id": "O26",
+      "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+      "category": "Ruy Lopez",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7"
+    },
+    {
+      "id": "O27",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1b1NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+      "category": "Scotch",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4"
+    },
+    {
+      "id": "O28",
+      "fen": "r1bq1rk1/pppp1ppp/2n2n2/1B2p3/1b2P3/2N2N2/PPPP1PPP/R1BQ1RK1 w - - 8 6",
+      "category": "Four Knights",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O"
+    },
+    {
+      "id": "O29",
+      "fen": "rnbqkb1r/ppp2ppp/8/3p4/3Pn3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 6",
+      "category": "Petrov",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5"
+    },
+    {
+      "id": "O30",
+      "fen": "rnbqkb1r/pppp1p1p/5n2/4N3/4PppP/8/PPPP2P1/RNBQKB1R w KQkq - 2 6",
+      "category": "Kings Gambit",
+      "provenance": "Original legal prefix from startpos: e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6"
+    },
+    {
+      "id": "O31",
+      "fen": "rnbqk1nr/pp3ppp/4p3/2ppP3/3P4/P1b5/1PP2PPP/R1BQKBNR w KQkq - 0 6",
+      "category": "French Winawer",
+      "provenance": "Original legal prefix from startpos: e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+"
+    },
+    {
+      "id": "O32",
+      "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+      "category": "French Advance",
+      "provenance": "Original legal prefix from startpos: e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6"
+    },
+    {
+      "id": "O33",
+      "fen": "rn1qkbnr/pp3ppp/4p3/2ppPb2/3P4/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6",
+      "category": "Caro Kann Advance",
+      "provenance": "Original legal prefix from startpos: e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5"
+    },
+    {
+      "id": "O34",
+      "fen": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/6N1/PPP2PPP/R1BQKBNR w KQkq - 3 6",
+      "category": "Caro Kann Classical",
+      "provenance": "Original legal prefix from startpos: e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6"
+    },
+    {
+      "id": "O35",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "category": "Sicilian Najdorf",
+      "provenance": "Original legal prefix from startpos: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6"
+    },
+    {
+      "id": "O36",
+      "fen": "rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "category": "Sicilian Dragon",
+      "provenance": "Original legal prefix from startpos: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6"
+    },
+    {
+      "id": "O37",
+      "fen": "r1bqk1nr/pp2ppbp/2np2p1/2p5/4P3/2NP2P1/PPP2PBP/R1BQK1NR w KQkq - 0 6",
+      "category": "Closed Sicilian",
+      "provenance": "Original legal prefix from startpos: e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6"
+    },
+    {
+      "id": "O38",
+      "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+      "category": "Queens Gambit Declined",
+      "provenance": "Original legal prefix from startpos: d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O"
+    },
+    {
+      "id": "O39",
+      "fen": "rn1qkb1r/pp2pppp/2p2n2/5b2/P1pP4/2N2N2/1P2PPPP/R1BQKB1R w KQkq - 1 6",
+      "category": "Slav",
+      "provenance": "Original legal prefix from startpos: d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5"
+    },
+    {
+      "id": "O40",
+      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R w KQ - 2 6",
+      "category": "Kings Indian",
+      "provenance": "Original legal prefix from startpos: d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O"
+    },
+    {
+      "id": "O41",
+      "fen": "rnbqkb1r/ppp1pp1p/6p1/8/3PP3/2n5/PP3PPP/R1BQKBNR w KQkq - 0 6",
+      "category": "Grunfeld",
+      "provenance": "Original legal prefix from startpos: d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3"
+    },
+    {
+      "id": "O42",
+      "fen": "rnbq1rk1/ppp2ppp/4pn2/3p4/1bPP4/2NBP3/PP3PPP/R1BQK1NR w KQ d6 0 6",
+      "category": "Nimzo Indian",
+      "provenance": "Original legal prefix from startpos: d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5"
+    },
+    {
+      "id": "O43",
+      "fen": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/5NP1/PP2PPBP/RNBQK2R w KQ - 4 6",
+      "category": "Catalan",
+      "provenance": "Original legal prefix from startpos: d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O"
+    },
+    {
+      "id": "O44",
+      "fen": "r1bqk2r/pp1pppbp/2n2np1/2p5/2P5/2N2NP1/PP1PPPBP/R1BQK2R w KQkq - 4 6",
+      "category": "English Symmetrical",
+      "provenance": "Original legal prefix from startpos: c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 Nf6"
+    },
+    {
+      "id": "O45",
+      "fen": "rnbq1rk1/ppp1bppp/4pn2/3p4/2P5/5NP1/PP1PPPBP/RNBQ1RK1 w - - 5 6",
+      "category": "Reti",
+      "provenance": "Original legal prefix from startpos: Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O"
+    },
+    {
+      "id": "O46",
+      "fen": "rnbq1rk1/ppppb1pp/4pn2/5p2/3P4/5NP1/PPP1PPBP/RNBQ1RK1 w - - 4 6",
+      "category": "Dutch",
+      "provenance": "Original legal prefix from startpos: d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O"
+    },
+    {
+      "id": "O47",
+      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQK2R w KQ - 4 6",
+      "category": "Pirc",
+      "provenance": "Original legal prefix from startpos: e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O"
+    },
+    {
+      "id": "O48",
+      "fen": "rnbqk1nr/2p1ppbp/p2p2p1/1p6/3PP3/2N1B3/PPPQ1PPP/R3KBNR w KQkq b6 0 6",
+      "category": "Modern",
+      "provenance": "Original legal prefix from startpos: e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5"
+    },
+    {
+      "id": "O49",
+      "fen": "rnb1kb1r/pp2pppp/2p2n2/q7/3P4/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "category": "Scandinavian",
+      "provenance": "Original legal prefix from startpos: e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6"
+    },
+    {
+      "id": "O50",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+      "category": "Italian",
+      "provenance": "Original legal prefix from startpos: e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O"
+    }
+  ],
+  "determinism_fixture_id": "O01",
+  "determinism_processes": 100
+}
