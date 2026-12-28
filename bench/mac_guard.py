@@ -75,6 +75,7 @@ def level(x, initial):
     delta = s - initial if None not in (s, initial) else 0
     if (
         a is not True
+        or (c is not None and c < 20)
         or h == "critical"
         or (t != None and t > 42)
         or (m != None and m < 10)
@@ -84,6 +85,7 @@ def level(x, initial):
         return "stop"
     if (
         None in (*x.values(), initial)
+        or c < 25
         or h == "serious"
         or t >= 38
         or m < 20
@@ -111,6 +113,7 @@ class Control:
         self.cap = min(5, max(1, cap))
         self.jobs = min(3, self.cap)
         self.window = []
+        self.charge_window = []
         self.stable = None
         self.since = None
         self.delay = 300
@@ -126,9 +129,23 @@ class Control:
             self.window.append((now, swap))
         base = min((v for _, v in self.window), default=None)
         state = level(x, base)
+        # A weak supply may report AC and charging while the battery drains.
+        charge = x["charge"]
+        history = self.charge_window
+        while history and history[0][0] < now - 600:
+            history.pop(0)
+        falling = False
+        if charge is not None:
+            falling = bool(history and charge < history[-1][1])
+            history.append((now, charge))
+            loss = max(v for _, v in history) - charge
+            if loss >= 2:
+                state = "stop"
+            elif loss and state != "stop":
+                state = "slow"
         if level(x, swap) != "normal":
             self.stable = None
-        elif grew or self.stable is None:
+        elif grew or falling or self.stable is None:
             self.stable = now
         if not self.jobs:
             if (

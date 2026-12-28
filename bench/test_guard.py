@@ -41,3 +41,16 @@ class Guard(unittest.TestCase):
         self.assertEqual(c.update(dict(OK, swap=3), 910), ("normal", 2))
         self.assertEqual(c.update(dict(OK, swap=4), 920), ("slow", 1))
         self.assertEqual(c.update(dict(OK, swap=6), 930), ("stop", 0))
+
+    def test_ac_does_not_guarantee_charge(self):
+        for charge in (9, 19):
+            self.assertEqual(level(dict(OK, charge=charge), 0), "stop")
+        self.assertEqual(level(dict(OK, charge=20), 0), "slow")
+        self.assertEqual(level(dict(OK, charge=25), 0), "normal")
+        c = Control()
+        self.assertEqual(c.update(OK, 0), ("normal", 3))
+        self.assertEqual(c.update(dict(OK, charge=79), 60), ("slow", 1))
+        self.assertEqual(c.update(dict(OK, charge=78), 120), ("stop", 0))
+        for t in range(130, 1020, 10):
+            self.assertEqual(c.update(dict(OK, charge=78), t)[1], 0)
+        self.assertEqual(c.update(dict(OK, charge=78), 1020), ("normal", 2))
