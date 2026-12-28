@@ -1,3 +1,5 @@
+> **Old draw rule.** In the direct match 36 of 38 draws stopped before a third occurrence. The result below is historical. Do not compare it with actual-position games or use it to certify the champion. See [audit](draw-rule.md).
+
 # Day run · 26 December 2026
 
 **615bea3 beat b615779 with 57 wins, 38 draws and 31 losses.** It scored 76/126 (60.32%) across 63 fresh openings with both colours, no exclusions. The sequential test crossed log(20) at 2.996121. The descriptive paired 95% t interval is 53.1–67.5%, unadjusted for stopping. This does not estimate an exact Elo gain.

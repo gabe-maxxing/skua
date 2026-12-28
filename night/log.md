@@ -17,3 +17,4 @@
 - 2026-12-26T22:00:15Z fe621f7 P5 2b REJECT vs 615bea3. 125 pairs [9,24,64,17,11], W/D/L 89/69/92. More castling (85 vs 59) without more wins. Reverted. Shield design stopped per files/17. No alternate design.
 - 2026-12-26T22:07:57Z 615bea3 vs b615779 ACCEPT 57/38/31. 63 new pairs [6,4,22,20,11]. No exclusions. 60.32%, log e0 2.996121 > log 20. Both solved all 40 mates. Castled 22 vs 37. Median NPS 171375 vs 146203.
 - 2026-12-26T22:11:35Z debe59f GenomeFile parity PASS. b615779 sandbox 486601/323499 with default file. Champion 340140/198876 with and without file, exact moves, scores and node counts vs 615bea3. 60 harness and 20 UCI tests passed. No breeding.
+- 2026-12-28T22:34:49Z 7c4d540 Retired old draw rule and P5-3-tt without verdict. 619 premature draws in 2790 archived games. Actual-position rule passed 64 harness and 20 UCI tests.
