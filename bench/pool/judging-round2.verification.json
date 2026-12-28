@@ -1,0 +1,20 @@
+{
+  "check": "legal replay; no check, terminal/draw claim, or mate in one; |cp|<=100; exact key and ID uniqueness",
+  "counts": {
+    "judge_black": 10000,
+    "judge_white": 10000
+  },
+  "elapsed_seconds": 38.11000953599978,
+  "excluded": [
+    {
+      "file": "positions.tsv",
+      "positions": 4400,
+      "sha256": "ce5997fa59e2fe270cb777c01d6aba860e83ee8f6ad1f65dbdab65b50c25fe8c"
+    }
+  ],
+  "file": "judging-round2.tsv",
+  "positions": 20000,
+  "score_limit": "Stored scores are checked for range only; no search is replayed by this oracle.",
+  "sha256": "1d49c2106bfcb276b63b1fc94d859113282d0d13e60d6131711f9c47729cb5ca",
+  "unique_positions_in_union": 24400
+}

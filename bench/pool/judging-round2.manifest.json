@@ -1,0 +1,281 @@
+{
+  "assembly_order": "ascending shard index, then original row order; one header",
+  "base_branch": "night/2026-12-26",
+  "base_commit": "c19d3aff90cd71c2bec575c9d46dc578e3baac13",
+  "black_to_move": 10000,
+  "bytes": 3203354,
+  "cross_pool_or_internal_duplicates": 0,
+  "engine_tree": "f9e0a9ed32e8edae106bc6e798ef08500fdbc597",
+  "exact_key": "FEN placement, side, castling, legal EP; clocks omitted",
+  "excluded_pools": [
+    {
+      "file": "bench/pool/positions.tsv",
+      "judging_seed": 20261227,
+      "positions": 4400,
+      "sha256": "ce5997fa59e2fe270cb777c01d6aba860e83ee8f6ad1f65dbdab65b50c25fe8c",
+      "training_seed": 20261226
+    }
+  ],
+  "file": "bench/pool/judging-round2.tsv",
+  "generation": {
+    "advertised_cpus": 9,
+    "elapsed_seconds": 592.0171856219986,
+    "jobs": 8,
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "limits": [
+    "No playing-strength matches or claims.",
+    "No Stockfish scores, labels or external openings used.",
+    "Oracle checks legality, witnesses, endpoint filters, exact key/ID uniqueness and score bounds; it does not rerun every score.",
+    "Disjoint opening positions do not guarantee distinct later game trajectories.",
+    "Judge reservation and retirement remain the responsibility of the existing runner."
+  ],
+  "master_seed": 2026122801,
+  "positions": 20000,
+  "published_generator": {
+    "change_after_generation_started": "preflight rejects collisions among planned IDs; sampler unchanged",
+    "compatibility": "First four rows of every shard (32 rows) replayed byte-for-byte; full corpus was generated once.",
+    "executable_sha256": "6c81b0d3e5a9d71766d831e05f3a67604fdacad62f2af7d0599528e023aac37e",
+    "source_commit": "d64578a5ce6dfc2ebaf06564e492d10fc0c14831"
+  },
+  "sampler": {
+    "executable_sha256": "3f6d0e5db5f6b90ef9aa368e49dc2b359f8693d51ab6cee5b4fdca792241d4dd",
+    "futility": true,
+    "hash_mb": 16,
+    "lmr": true,
+    "max_abs_cp": 100,
+    "max_plies": 15,
+    "min_plies": 8,
+    "module": "bench/openings.ml",
+    "nmp": true,
+    "nodes_budget": 20000,
+    "require_completed_iteration": true,
+    "scorer": "Skua Search.run",
+    "source_commit": "73f8e158a8408077fc728b00a3eec27d1bcc2ca3",
+    "source_sha256": "268fe2b64098b0d6d326516b3b48d69b17489eff463a34b1a0542414cbd56340"
+  },
+  "schema": "skua.opening-pool.v1",
+  "sha256": "1d49c2106bfcb276b63b1fc94d859113282d0d13e60d6131711f9c47729cb5ca",
+  "shard_seed_rule": "master_seed + shard_index, index 0..7",
+  "shards": [
+    {
+      "command": [
+        "_build/default/bench/openings.exe",
+        "--train-count",
+        "0",
+        "--judge-count",
+        "2500",
+        "--judge-seed",
+        "2026122801",
+        "--id-prefix",
+        "judge-r2-s0-",
+        "--exclude",
+        "bench/pool/positions.tsv"
+      ],
+      "exit_code": 0,
+      "id_prefix": "judge-r2-s0-",
+      "index": 0,
+      "positions": 2500,
+      "seed": 2026122801,
+      "sha256": "a4397fee696115aa12d123de94dc78ccbe7f68323a3e6283c78ce069c9c1fcd5"
+    },
+    {
+      "command": [
+        "_build/default/bench/openings.exe",
+        "--train-count",
+        "0",
+        "--judge-count",
+        "2500",
+        "--judge-seed",
+        "2026122802",
+        "--id-prefix",
+        "judge-r2-s1-",
+        "--exclude",
+        "bench/pool/positions.tsv"
+      ],
+      "exit_code": 0,
+      "id_prefix": "judge-r2-s1-",
+      "index": 1,
+      "positions": 2500,
+      "seed": 2026122802,
+      "sha256": "b41ef7f8e071fac2073eea13c996fbb5f0a8fa4c015f9f1e2a9cdc24fb294d13"
+    },
+    {
+      "command": [
+        "_build/default/bench/openings.exe",
+        "--train-count",
+        "0",
+        "--judge-count",
+        "2500",
+        "--judge-seed",
+        "2026122803",
+        "--id-prefix",
+        "judge-r2-s2-",
+        "--exclude",
+        "bench/pool/positions.tsv"
+      ],
+      "exit_code": 0,
+      "id_prefix": "judge-r2-s2-",
+      "index": 2,
+      "positions": 2500,
+      "seed": 2026122803,
+      "sha256": "6f53ba998f571d937f728049c67b9260f7a09cf6f66344d817044d6fc2837464"
+    },
+    {
+      "command": [
+        "_build/default/bench/openings.exe",
+        "--train-count",
+        "0",
+        "--judge-count",
+        "2500",
+        "--judge-seed",
+        "2026122804",
+        "--id-prefix",
+        "judge-r2-s3-",
+        "--exclude",
+        "bench/pool/positions.tsv"
+      ],
+      "exit_code": 0,
+      "id_prefix": "judge-r2-s3-",
+      "index": 3,
+      "positions": 2500,
+      "seed": 2026122804,
+      "sha256": "f39b41da5f78889a506c0de74e496da442aaba0f38fd794d247358593de7071c"
+    },
+    {
+      "command": [
+        "_build/default/bench/openings.exe",
+        "--train-count",
+        "0",
+        "--judge-count",
+        "2500",
+        "--judge-seed",
+        "2026122805",
+        "--id-prefix",
+        "judge-r2-s4-",
+        "--exclude",
+        "bench/pool/positions.tsv"
+      ],
+      "exit_code": 0,
+      "id_prefix": "judge-r2-s4-",
+      "index": 4,
+      "positions": 2500,
+      "seed": 2026122805,
+      "sha256": "58d248e83658aee9f8bc4f81fc580db233137061166e42e5fce5eb0099d1a636"
+    },
+    {
+      "command": [
+        "_build/default/bench/openings.exe",
+        "--train-count",
+        "0",
+        "--judge-count",
+        "2500",
+        "--judge-seed",
+        "2026122806",
+        "--id-prefix",
+        "judge-r2-s5-",
+        "--exclude",
+        "bench/pool/positions.tsv"
+      ],
+      "exit_code": 0,
+      "id_prefix": "judge-r2-s5-",
+      "index": 5,
+      "positions": 2500,
+      "seed": 2026122806,
+      "sha256": "c1cf3d567bc5492a7e394eb63c2cd0b19f60917fa85e2f239eb5a65aabb67338"
+    },
+    {
+      "command": [
+        "_build/default/bench/openings.exe",
+        "--train-count",
+        "0",
+        "--judge-count",
+        "2500",
+        "--judge-seed",
+        "2026122807",
+        "--id-prefix",
+        "judge-r2-s6-",
+        "--exclude",
+        "bench/pool/positions.tsv"
+      ],
+      "exit_code": 0,
+      "id_prefix": "judge-r2-s6-",
+      "index": 6,
+      "positions": 2500,
+      "seed": 2026122807,
+      "sha256": "333035b9250b2a8a75c355ce8b3d1f912772c3899dfeaf085886d6552af8f041"
+    },
+    {
+      "command": [
+        "_build/default/bench/openings.exe",
+        "--train-count",
+        "0",
+        "--judge-count",
+        "2500",
+        "--judge-seed",
+        "2026122808",
+        "--id-prefix",
+        "judge-r2-s7-",
+        "--exclude",
+        "bench/pool/positions.tsv"
+      ],
+      "exit_code": 0,
+      "id_prefix": "judge-r2-s7-",
+      "index": 7,
+      "positions": 2500,
+      "seed": 2026122808,
+      "sha256": "caa670a3873583b79478095664934dc350f1de987e362569c5556b9288d1eca5"
+    }
+  ],
+  "split": "judge",
+  "status": "CHECKED",
+  "tests": {
+    "elapsed_seconds": 33.553,
+    "legacy_compatibility": "First four training rows match the existing pool byte-for-byte",
+    "red_commits": [
+      "473cfd0b44b2602dffcd2897017f29a1ede7314b",
+      "3deca5e1ecd92867e324bae4fbdfa4e86c27a952",
+      "ea02f9fad8483b27b31caa9a0829da35d3a611a3"
+    ],
+    "red_conditions": [
+      "Old CLI lacks explicit seed/exclusion flags",
+      "Old verifier rejects judge-only pools",
+      "Overlapping planned ID ranges are not refused before generation"
+    ],
+    "reproduce_command": [
+      ".venv/bin/python",
+      "-m",
+      "unittest",
+      "bench/test_openings.py",
+      "-v"
+    ],
+    "result": "PASS",
+    "total": 9
+  },
+  "toolchain": {
+    "chess": "1.11.2",
+    "dune": "3.17.2",
+    "ocaml": "5.3.0",
+    "python": "3.12.16",
+    "python_chess": "1.999"
+  },
+  "unique_positions_in_union": 24400,
+  "verification": {
+    "elapsed_seconds": 38.11000953599978,
+    "file": "bench/pool/judging-round2.verification.json",
+    "reproduce_command": [
+      ".venv/bin/python",
+      "bench/verify_pool.py",
+      "bench/pool/judging-round2.tsv",
+      "--against",
+      "bench/pool/positions.tsv",
+      "--expected-count",
+      "20000",
+      "--split",
+      "judge"
+    ],
+    "sha256": "4f3c56fa9a4869d1370c188f6c36ebd1f021b706b630dd9afd4452b5909a014c"
+  },
+  "white_to_move": 10000
+}
