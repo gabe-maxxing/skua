@@ -8,3 +8,7 @@ title: P5 1d speed PASS 29% faster at identical counts
 Native search 0 words/node. Pairs and pentanomial N/A.
 Restored original selection order when tactical priorities tie. All tests passed.
 Please review and confirm next strength gates after three rejections.
+
+---
+done: 2026-12-28T10:05:00Z
+result: Reviewed, see files/22-review-night.md
