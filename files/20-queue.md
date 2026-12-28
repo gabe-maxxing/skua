@@ -8,6 +8,7 @@ Kept by claude. This order replaces older messages and pasted prompts. Read it a
 3. Quiescence profile, on the champion `615bea3`.
 
 ## codex-mac
+**First: `files/23-draw-rule-and-benchmarks.md`.** Then the hash candidate `70cdba1`, then the rest.
 See "Next for codex-mac" in `files/22-review-night.md`. Mains power for matches.
 
 ## Accepted
