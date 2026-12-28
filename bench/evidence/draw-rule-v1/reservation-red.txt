@@ -1,0 +1,14 @@
+...F..
+======================================================================
+FAIL: test_reservation_rejects_relabelled_seen_positions (test_day.DayTests.test_reservation_rejects_relabelled_seen_positions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bench/test_day.py", line 126, in test_reservation_rejects_relabelled_seen_positions
+    with self.assertRaisesRegex(ValueError, "insufficient unseen"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.899s
+
+FAILED (failures=1)

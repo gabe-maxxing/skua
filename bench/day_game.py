@@ -5,6 +5,7 @@ from pathlib import Path
 import chess.engine, chess.pgn
 import random, platform
 from backfill import digest, key
+from draw_rules import CURRENT, adjudicate, opening_board, resolve
 
 SKUA = dict(Threads=1, Hash=16, EnableNMP=True, EnableLMR=True, EnableFutility=True)
 SF3 = {"Threads": 1, "Hash": 16, "Skill Level": 20, "OwnBook": False}
@@ -56,7 +57,8 @@ def choose(board, mode, rng):
 def one_game(index, black, row, settings, cancel):
     mode = settings["mode"]
     depth = settings["depth"]
-    board = chess.Board(row["fen"])
+    resolve(settings.get("draw_rule", CURRENT))
+    board, history_origin, opening_prefix = opening_board(row)
     rng = random.Random(20261226 + index)
     moves = []
     nodes = []
@@ -66,7 +68,7 @@ def one_game(index, black, row, settings, cancel):
             engines.append(
                 launch(stack, settings["opponent"], SF3 if mode == "sf3" else SKUA)
             )
-        while not (outcome := board.outcome(claim_draw=True)):
+        while not (outcome := adjudicate(board)):
             if cancel.is_set():
                 return None
             side = int(board.turn == chess.BLACK) ^ black
@@ -104,11 +106,17 @@ def one_game(index, black, row, settings, cancel):
         White=names[black],
         Black=names[1 - black],
         Result=outcome.result(),
+        Termination=outcome.termination.name,
         OpeningId=row["id"],
+        DrawRule=CURRENT,
+        OpeningPly=str(len(opening_prefix)),
     )
     pgn = str(game) + "\n\n"
     return dict(
         run=settings["run"],
+        draw_rule=CURRENT,
+        history_origin=history_origin,
+        opening_prefix=opening_prefix,
         pair=index,
         half=black + 1,
         colour=colour,

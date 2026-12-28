@@ -1,5 +1,10 @@
 # Day run · 26 December 2026
 
+> **OLD DRAW RULE — superseded for strength decisions.** All scores below were
+> produced with prospective draw claims. They are retained as historical
+> records, not comparable to `skua.actual-draw.v1`. The champion comparison and
+> patch gates require fresh runs. See [BENCHMARKS.md](../BENCHMARKS.md).
+
 **615bea3 beat b615779 with 57 wins, 38 draws and 31 losses.** It scored 76/126 (60.32%) across 63 fresh openings with both colours, no exclusions. The sequential test crossed log(20) at 2.996121. The descriptive paired 95% t interval is 53.1–67.5%, unadjusted for stopping. This does not estimate an exact Elo gain.
 
 [Match records](judging/Champion-vs-original) · [Decision log](log.md) · [Weight checks](genome)

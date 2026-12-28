@@ -7,6 +7,7 @@ from day_game import check_depth, play_pair
 from backfill import digest
 from pairs import pair_rows, save, sequential
 from mac_guard import Control, prepare, read, status
+from draw_rules import CURRENT, resolve, validate_game
 
 POOL = Path(__file__).parent / "pool" / "positions.tsv"
 
@@ -35,6 +36,8 @@ def ledger(out, rows, settings):
             break
         pair = json.loads(gzip.decompress(p.read_bytes()))
         for g in pair:
+            if settings.get("draw_rule") == CURRENT:
+                resolve(g.get("draw_rule"))
             if (g["pair"], g["opening"], g["fen"]) != (
                 i,
                 row["id"],
@@ -44,10 +47,18 @@ def ledger(out, rows, settings):
             for k in ("run", "engine_sha256", "opponent_sha256"):
                 if g[k] != settings[k]:
                     raise ValueError("changed engine or run")
+            if settings.get("draw_rule") == CURRENT:
+                validate_game(g, row)
         games.extend(pair)
     accepted, _ = pair_rows(games)
     scores = [r["score"] / 2 for r in accepted]
-    if judge:
+    fixed = settings.get("fixed_pairs")
+    if fixed is not None:
+        if type(fixed) is not int or fixed <= 0 or len(rows) < fixed:
+            raise ValueError("invalid fixed pair count")
+        count = fixed
+        done = len(scores) >= count
+    elif judge:
         verdict, count, *_ = sequential(scores)
         done = verdict != "CONTINUE"
     else:
@@ -67,6 +78,7 @@ def finalize(out, games, judge):
 
 
 def run(out, rows, settings, control, cap):
+    settings = dict(settings, draw_rule=resolve(settings.get("draw_rule", CURRENT)))
     out.mkdir(parents=True, exist_ok=True)
     manifest = out / "config.json"
     identity = {k: v for k, v in settings.items() if k not in ("engine", "opponent")}
@@ -152,7 +164,7 @@ def run(out, rows, settings, control, cap):
             if awake is not None:
                 awake.terminate()
                 awake.wait()
-    return finalize(out, games, settings["mode"] == "judge")
+    return finalize(out, games, settings["mode"] == "judge" and "fixed_pairs" not in settings)
 
 
 def main():

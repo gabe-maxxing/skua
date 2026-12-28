@@ -5,6 +5,7 @@ from pathlib import Path
 from collections import defaultdict
 import chess.pgn
 from pairs import save
+from draw_rules import CURRENT, LEGACY, adjudicate, resolve
 
 
 def key(board):
@@ -15,8 +16,9 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def backfill(root):
+def backfill(root, *, allow_legacy=False):
     meta = json.loads((root / "summary.json").read_text())["metadata"]
+    policy = resolve(meta.get("draw_rule_version"), allow_legacy=allow_legacy)
     sf = meta["stockfish"]
 
     def records(name):
@@ -53,8 +55,10 @@ def backfill(root):
         if seq != moves.pop(gid) or len(seq) != int(r["played_plies"]):
             raise ValueError(gid)
         for m in seq:
+            if adjudicate(board, policy) is not None:
+                raise ValueError("move after terminal position")
             board.push_uci(m)
-        result = board.outcome(claim_draw=True)
+        result = adjudicate(board, policy)
         if (
             not result
             or result.result() != h["Result"]
@@ -70,6 +74,8 @@ def backfill(root):
         games.append(
             dict(
                 run=h["RunLabel"],
+                draw_rule=policy,
+                history_origin="opening-fen",
                 pair=int(h["PairId"]),
                 opening=h["OpeningId"],
                 fen=r["fen"],
@@ -98,9 +104,14 @@ def backfill(root):
 
 
 if __name__ == "__main__":
-    root = Path(__file__).parent
-    games = backfill(root / "out")
-    r = save(root.parent / "night" / "baseline", games)
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=Path(__file__).parent / "out")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--allow-legacy-draw-rule", action="store_true")
+    args = parser.parse_args()
+    if args.output.exists():
+        raise SystemExit("refusing to overwrite historical evidence")
+    games = backfill(args.input, allow_legacy=args.allow_legacy_draw_rule)
+    r = save(args.output, games)
     print(r)
-    if r["raw_wdl"] != [0, 2, 98]:
-        raise SystemExit("P2 mismatch")

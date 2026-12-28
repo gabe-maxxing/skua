@@ -1,0 +1,14 @@
+F...
+======================================================================
+FAIL: test_current_ledger_rejects_old_rule_checkpoint (test_day.DayTests.test_current_ledger_rejects_old_rule_checkpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bench/test_day.py", line 81, in test_current_ledger_rejects_old_rule_checkpoint
+    with self.assertRaisesRegex(ValueError, "old draw rule"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.846s
+
+FAILED (failures=1)

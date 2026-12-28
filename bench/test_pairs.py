@@ -1,5 +1,6 @@
 import unittest
 from pairs import pair_rows, report
+from draw_rules import CURRENT, LEGACY
 
 
 class PairTests(unittest.TestCase):
@@ -24,6 +25,19 @@ class PairTests(unittest.TestCase):
         games[-1]["final"] = "1"
         rows, dropped = pair_rows(games)
         self.assertEqual((len(rows), dropped), (1, [2]))
+
+    def test_current_rule_counts_all_pairs_despite_same_final_position(self):
+        games = [dict(self.game(i, c), draw_rule=CURRENT)
+                 for i in [1, 2] for c in ("white", "black")]
+        games[-1]["final"] = "1"
+        rows, dropped = pair_rows(games)
+        self.assertEqual((len(rows), dropped), (2, []))
+
+    def test_mixed_draw_rules_are_refused(self):
+        games = [dict(self.game(1, c), draw_rule=CURRENT) for c in ("white", "black")]
+        games[1]["draw_rule"] = LEGACY
+        with self.assertRaisesRegex(ValueError, "mixed draw rules"):
+            pair_rows(games)
 
     def test_sequential(self):
         for score, expected in [(2, "ACCEPT"), (0, "REJECT"), (1, "REJECT")]:

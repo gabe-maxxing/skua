@@ -20,6 +20,7 @@ import random
 import re
 import statistics
 import sys
+from draw_rules import CURRENT, LEGACY, adjudicate, resolve
 
 SCHEMA = Path(__file__).with_name("summary.schema.json")
 KEYWORDS = {"$schema", "$id", "$defs", "$ref", "title", "description", "type",
@@ -328,7 +329,7 @@ def verify_intervals(summary, complete):
                 same(bootstrap[rate][index], value, "bootstrap " + rate)
 
 
-def verify_games(summary, files):
+def verify_games(summary, files, *, allow_legacy_draw_rule=False):
     sf = summary["stockfish_wdl"]
     if sf["status"] == "NOT_RUN":
         return {"games": 0, "plies": 0}
@@ -341,6 +342,11 @@ def verify_games(summary, files):
         require(not files["stockfish_options.jsonl"].read_text().strip(), "SKIPPED contains option records")
         require(summary["metadata"].get("stockfish", {}).get("status") == "SKIPPED", "inconsistent opponent SKIPPED metadata")
         return {"games": 0, "plies": 0}
+    try:
+        policy = resolve(summary["metadata"].get("draw_rule_version"),
+                         allow_legacy=allow_legacy_draw_rule)
+    except ValueError as error:
+        raise VerificationError(str(error)) from error
     chess = oracle()
     identities = [row["game_id"] for row in games]
     require(len(identities) == len(set(identities)), "duplicate game id")
@@ -382,6 +388,8 @@ def verify_games(summary, files):
             same(game.headers.get("OpeningId"), row["opening_id"], "PGN OpeningId")
             same(game.headers.get("Result"), row["result"], "PGN Result")
             same(game.headers.get("Termination"), row["termination"], "PGN Termination")
+            if policy == CURRENT:
+                same(game.headers.get("DrawRule"), CURRENT, "PGN draw rule")
             board = game.board()
             same(board.fen(en_passant="fen"), chess.Board(row["fen"]).fen(en_passant="fen"), "PGN starting FEN")
             trace = ply_rows.get(ident, [])
@@ -390,6 +398,7 @@ def verify_games(summary, files):
             same(len(trace), len(sequence), "per-ply CSV count")
             totals = {"skua": 0, "stockfish": 0}
             for index, (move, measured) in enumerate(zip(sequence, trace), 1):
+                require(adjudicate(board, policy) is None, "move after terminal position")
                 require(move in board.legal_moves, "illegal PGN move")
                 same(integer(measured["played_ply"], "played_ply", 1), index, "per-ply index")
                 same(measured["move"], move.uci(), "PGN/per-ply move")
@@ -412,13 +421,14 @@ def verify_games(summary, files):
             for engine in totals:
                 same(integer(row[engine + "_nodes"], "node total", 0), totals[engine], "game " + engine + " nodes")
             if row["status"] == "COMPLETE":
-                outcome = board.outcome(claim_draw=True)
-                require(outcome is not None, "COMPLETE PGN is not a terminal/claimable outcome")
+                outcome = adjudicate(board, policy)
+                require(outcome is not None, "COMPLETE PGN is not terminal under the recorded draw rule")
                 same(row["result"], outcome.result(), "PGN outcome")
+                same(row["termination"], outcome.termination.name, "PGN termination rule")
                 result = "D" if outcome.winner is None else "W" if outcome.winner == (row["skua_color"] == "white") else "L"
                 same(row["skua_result"], result, "Skua W/D/L from PGN")
             if row["status"] == "CENSORED":
-                require(board.outcome(claim_draw=True) is None, "terminal game mislabeled CENSORED")
+                require(adjudicate(board, policy) is None, "terminal game mislabeled CENSORED")
     same(pgn_count, len(games), "PGN/CSV games")
     complete = [pair for pair in groups.values() if len(pair) == 2 and all(r["status"] == "COMPLETE" for r in pair)]
     counted = [row for pair in complete for row in pair]
@@ -436,7 +446,9 @@ def verify_games(summary, files):
     same(sf["budget"], summary["metadata"]["match_budget"], "match metadata budget")
     verify_options(summary, files, by_id)
     verify_intervals(summary, complete)
-    return {"games": pgn_count, "plies": plies, "complete_pairs": len(complete)}
+    return {"games": pgn_count, "plies": plies, "complete_pairs": len(complete),
+            "draw_rule_version": policy,
+            "draw_rule_label": "old draw rule" if policy == LEGACY else "actual draw rule"}
 
 
 def verify_options(summary, files, games):
@@ -480,7 +492,7 @@ def verify_options(summary, files, games):
             require(isinstance(commands, list) and all(isinstance(line, str) and line.startswith("setoption name ") and "\n" not in line and "\r" not in line for line in commands), "invalid setoption evidence")
 
 
-def verify(summary_path, schema_path=SCHEMA):
+def verify(summary_path, schema_path=SCHEMA, *, allow_legacy_draw_rule=False):
     summary_path = Path(summary_path)
     require(summary_path.stat().st_size <= 20_000, "summary.json exceeds 20,000 bytes")
     summary = load_json(summary_path.read_text(encoding="utf-8"))
@@ -500,7 +512,7 @@ def verify(summary_path, schema_path=SCHEMA):
         expected_status = "PARTIAL" if summary["stockfish_wdl"]["status"] == "PARTIAL" else "CHECKED_AND_MEASURED"
         same(summary["status"], expected_status, "overall status")
     positions = verify_ablation(summary, files) if "ablation_nodes.csv" in files else 0
-    games = verify_games(summary, files) if "stockfish_games.csv" in files else {"games": 0, "plies": 0}
+    games = verify_games(summary, files, allow_legacy_draw_rule=allow_legacy_draw_rule) if "stockfish_games.csv" in files else {"games": 0, "plies": 0}
     return {"artifact_valid": True, "schema_version": summary["schema_version"], "run_status": summary["status"],
             "raw_files_checked": len(files), "ablation_positions_checked": positions, **games,
             "scope": "Schema, raw bytes, finite arithmetic and legal-game consistency; not execution attestation or a proof of engine correctness."}
@@ -510,9 +522,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary", type=Path, required=True)
     parser.add_argument("--schema", type=Path, default=SCHEMA)
+    parser.add_argument("--allow-legacy-draw-rule", action="store_true",
+                        help="replay old draw rule archives explicitly; never label them new measurements")
     args = parser.parse_args(argv)
     try:
-        result = verify(args.summary, args.schema)
+        result = verify(args.summary, args.schema, allow_legacy_draw_rule=args.allow_legacy_draw_rule)
     except (VerificationError, OSError, ValueError, KeyError, TypeError) as error:
         print(json.dumps({"artifact_valid": False, "error": str(error)}))
         return 1

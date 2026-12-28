@@ -1,0 +1,16 @@
+.............F
+======================================================================
+FAIL: test_untagged_match_needs_explicit_historical_replay (test_verify_audit.ArtifactTests.test_untagged_match_needs_explicit_historical_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bench/test_verify_audit.py", line 185, in test_untagged_match_needs_explicit_historical_replay
+    self.rejected("old draw rule")
+  File "bench/test_verify_audit.py", line 83, in rejected
+    with self.assertRaisesRegex(verify.VerificationError, pattern):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: VerificationError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.048s
+
+FAILED (failures=1)

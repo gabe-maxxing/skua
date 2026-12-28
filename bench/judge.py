@@ -3,6 +3,8 @@
 import argparse, fcntl, json, os
 from pathlib import Path
 from day import load_pool, run, atomic, Control, prepare, read, digest, status
+from backfill import key
+from draw_rules import CURRENT, opening_board, adjudicate
 
 
 def reserve(path, rows, identity, count=450):
@@ -14,9 +16,24 @@ def reserve(path, rows, identity, count=450):
         item = state[name]
         if item["identity"] != identity:
             raise ValueError("changed challenger or baseline")
+        if len(item["rows"]) != count:
+            raise ValueError("changed reservation size")
         return item["rows"]
     used = {r["id"] for entry in state.values() for r in entry["rows"]}
-    fresh = [r for r in rows if r["id"] not in used][:count]
+    starts = {key(opening_board(r)[0]) for entry in state.values() for r in entry["rows"]}
+    fresh = []
+    for row in rows:
+        board, _, _ = opening_board(row)
+        position = key(board)
+        if row["id"] in used or position in starts:
+            continue
+        if not board.is_valid() or adjudicate(board) is not None:
+            raise ValueError("invalid or terminal judging opening")
+        fresh.append(row)
+        used.add(row["id"])
+        starts.add(position)
+        if len(fresh) == count:
+            break
     if len(fresh) != count:
         raise ValueError("insufficient unseen openings")
     state[name] = dict(identity=identity, rows=fresh)
@@ -53,6 +70,7 @@ def main():
         depth=None,
         engine_sha256=digest(args.candidate.read_bytes()),
         opponent_sha256=digest(args.baseline.read_bytes()),
+        draw_rule=CURRENT,
     )
     if identity["engine_sha256"] == identity["opponent_sha256"]:
         raise ValueError("same build")
