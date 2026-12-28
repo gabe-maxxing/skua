@@ -3,6 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 from day import ledger, commit_pair, run
 from day_game import choose
+from draw_rule import POLICY
 from mac_guard import Control
 from backfill import digest
 import chess, random
@@ -28,6 +29,7 @@ class DayTests(unittest.TestCase):
                 engine_sha256="a",
                 opponent_sha256="b",
                 opening=row["id"],
+                draw_policy=POLICY,
                 pair=i,
                 fen=row["fen"],
                 half=k + 1,
@@ -39,6 +41,14 @@ class DayTests(unittest.TestCase):
             )
             for k, c in enumerate(("white", "black"))
         ]
+
+    def test_legacy_pair_without_manifest_is_refused(self):
+        pair = self.fake(1, self.rows[0], None, None)
+        for g in pair:
+            del g["draw_policy"]
+        commit_pair(self.out / "00001.json.gz", pair)
+        with self.assertRaisesRegex(ValueError, "draw policy"):
+            ledger(self.out, self.rows, self.options)
 
     def test_resume_and_identity(self):
         for i, r in enumerate(self.rows):

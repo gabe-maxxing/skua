@@ -1,5 +1,6 @@
 """Reconcile raw UCI moves, PGN and historical metadata without engine play."""
 
+from draw_rule import actual_outcome
 import csv, hashlib, json, io
 from pathlib import Path
 from collections import defaultdict
@@ -53,8 +54,10 @@ def backfill(root):
         if seq != moves.pop(gid) or len(seq) != int(r["played_plies"]):
             raise ValueError(gid)
         for m in seq:
+            if actual_outcome(board) is not None:
+                raise ValueError(f"{gid} continued after terminal position")
             board.push_uci(m)
-        result = board.outcome(claim_draw=True)
+        result = actual_outcome(board)
         if (
             not result
             or result.result() != h["Result"]
@@ -100,7 +103,7 @@ def backfill(root):
 if __name__ == "__main__":
     root = Path(__file__).parent
     games = backfill(root / "out")
-    r = save(root.parent / "night" / "baseline", games)
+    r = save(root.parent / "night" / "baseline-actual", games)
     print(r)
     if r["raw_wdl"] != [0, 2, 98]:
         raise SystemExit("P2 mismatch")

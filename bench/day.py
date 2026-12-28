@@ -1,5 +1,6 @@
 """Run guarded, checkpointed pairs, adjudicating only in opening order."""
 
+from draw_rule import POLICY
 import argparse, csv, fcntl, gzip, json, os, signal, subprocess, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -35,6 +36,8 @@ def ledger(out, rows, settings):
             break
         pair = json.loads(gzip.decompress(p.read_bytes()))
         for g in pair:
+            if g.get("draw_policy") != POLICY:
+                raise ValueError("incompatible draw policy")
             if (g["pair"], g["opening"], g["fen"]) != (
                 i,
                 row["id"],
@@ -70,6 +73,7 @@ def run(out, rows, settings, control, cap):
     out.mkdir(parents=True, exist_ok=True)
     manifest = out / "config.json"
     identity = {k: v for k, v in settings.items() if k not in ("engine", "opponent")}
+    identity["draw_policy"] = POLICY
     identity["openings_sha256"] = digest(json.dumps(rows, sort_keys=True).encode())
     if manifest.exists() and json.loads(manifest.read_text()) != identity:
         raise ValueError("incompatible resume")

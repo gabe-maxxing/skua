@@ -7,6 +7,7 @@ the pinned engine/configuration; wall time and movetime searches are not.
 
 from __future__ import annotations
 
+from draw_rule import actual_outcome, POLICY
 import argparse
 import csv
 import datetime as dt
@@ -117,7 +118,7 @@ def read_epd(path: Path, minimum: int, maximum: int | None = None) -> list[dict[
         ident = operations.get("id")
         if not isinstance(ident, str) or not ident or ident in ids:
             raise AuditError(f"{relative_name(path)}:{number}: missing or duplicate id")
-        if not board.is_valid() or board.is_game_over(claim_draw=True):
+        if not board.is_valid() or actual_outcome(board) is not None:
             raise AuditError(f"{relative_name(path)}:{number}: invalid or terminal fixture")
         fen = board.fen(en_passant="fen")
         # Clocks do not turn an otherwise identical opening into a new sample.
@@ -477,7 +478,7 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
             requested["stockfish"] = configure(opponent, args, skua=False, cuts=False)
             names = {"skua": skua.id.get("name", "skua-v1.0"), "stockfish": opponent.id.get("name", "Stockfish")}
             for ply in range(args.max_plies):
-                outcome = board.outcome(claim_draw=True)
+                outcome = actual_outcome(board)
                 if outcome is not None:
                     break
                 is_skua = board.turn == skua_white
@@ -499,7 +500,7 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
                                       "elapsed_ms": measured["elapsed_ms"], "engine_time_ms": measured["engine_time_ms"]})
                 board.push(response.move)
                 played += 1
-            outcome = board.outcome(claim_draw=True)
+            outcome = actual_outcome(board)
             if outcome is not None:
                 status = "COMPLETE"
                 result_text = outcome.result()
@@ -587,7 +588,7 @@ def stockfish_match(args: argparse.Namespace, openings: list[dict[str, Any]], pa
         stats.update({"status": "PARTIAL" if stats["noncomplete_games"] or stats["attempted_games"] < 2 * len(openings) else "MEASURED",
                       "planned_pairs": len(openings), "scheduled_games": len(openings) * 2,
                       "population": "Only complete paired-color games from this exact fixed opening corpus",
-                      "draw_policy": "python-chess outcome(claim_draw=True): legal claimable draws are taken symmetrically before the next search",
+                      "draw_policy": POLICY,
                       "censor_policy": "Ply caps, timeouts and engine errors retain distinct statuses without W/D/L. Both games of an incomplete pair are excluded from rates. Per-game failures do not cancel later scheduled games.",
                       "budget": budget(match_args),
                       "skua_options": {"Hash": args.hash_mb, "Threads": args.threads, **{name: True for name in CUT_OPTIONS}},

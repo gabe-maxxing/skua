@@ -1,5 +1,6 @@
 """One independently replayable pair. Only UCI move and budget data leave the opponent."""
 
+from draw_rule import actual_outcome, POLICY
 from contextlib import ExitStack
 from pathlib import Path
 import chess.engine, chess.pgn
@@ -66,7 +67,7 @@ def one_game(index, black, row, settings, cancel):
             engines.append(
                 launch(stack, settings["opponent"], SF3 if mode == "sf3" else SKUA)
             )
-        while not (outcome := board.outcome(claim_draw=True)):
+        while not (outcome := actual_outcome(board)):
             if cancel.is_set():
                 return None
             side = int(board.turn == chess.BLACK) ^ black
@@ -108,6 +109,7 @@ def one_game(index, black, row, settings, cancel):
     )
     pgn = str(game) + "\n\n"
     return dict(
+        draw_policy=POLICY,
         run=settings["run"],
         pair=index,
         half=black + 1,

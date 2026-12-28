@@ -9,6 +9,7 @@ Checksums establish file identity, not execution, authorship or playing strength
 
 from __future__ import annotations
 
+from draw_rule import actual_outcome
 import argparse
 import csv
 import hashlib
@@ -390,6 +391,7 @@ def verify_games(summary, files):
             same(len(trace), len(sequence), "per-ply CSV count")
             totals = {"skua": 0, "stockfish": 0}
             for index, (move, measured) in enumerate(zip(sequence, trace), 1):
+                require(actual_outcome(board) is None, "PGN continues after game end")
                 require(move in board.legal_moves, "illegal PGN move")
                 same(integer(measured["played_ply"], "played_ply", 1), index, "per-ply index")
                 same(measured["move"], move.uci(), "PGN/per-ply move")
@@ -412,13 +414,14 @@ def verify_games(summary, files):
             for engine in totals:
                 same(integer(row[engine + "_nodes"], "node total", 0), totals[engine], "game " + engine + " nodes")
             if row["status"] == "COMPLETE":
-                outcome = board.outcome(claim_draw=True)
-                require(outcome is not None, "COMPLETE PGN is not a terminal/claimable outcome")
+                outcome = actual_outcome(board)
+                require(outcome is not None, "COMPLETE PGN is not a terminal outcome")
+                same(row["termination"], outcome.termination.name, "PGN termination reason")
                 same(row["result"], outcome.result(), "PGN outcome")
                 result = "D" if outcome.winner is None else "W" if outcome.winner == (row["skua_color"] == "white") else "L"
                 same(row["skua_result"], result, "Skua W/D/L from PGN")
             if row["status"] == "CENSORED":
-                require(board.outcome(claim_draw=True) is None, "terminal game mislabeled CENSORED")
+                require(actual_outcome(board) is None, "terminal game mislabeled CENSORED")
     same(pgn_count, len(games), "PGN/CSV games")
     complete = [pair for pair in groups.values() if len(pair) == 2 and all(r["status"] == "COMPLETE" for r in pair)]
     counted = [row for pair in complete for row in pair]
