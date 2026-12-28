@@ -18,6 +18,7 @@
 - 2026-12-26: training runs on Corvus Nightfall, monitored by a Codex agent over remote access.
 - 2026-12-26: Nightfall not found. Training runs on the Mac overnight, with temperature, memory and disk kept within limits and progress shown in Corvus Hub. Codex may continue without review until Gabriel wakes; results are provisional.
 - 2026-12-26: Starters are claude, codex-mac, codex-web and antigravity. Bench: deepseek, qwen, grok. Details in `ROLES.md`.
+- 2026-12-28: Skua must keep improving on its own, every 6 hours, until Gabriel stops it. Benchmarks are published, including rounds without progress.
 
 ## Proposed, not yet approved
 - Learning happens between matches, never during one.

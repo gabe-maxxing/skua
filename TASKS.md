@@ -17,7 +17,8 @@ Agents change only the status and link of their own rows.
 | T10 | Opening generator and pool | codex-mac | DONE | - | Reviewed at `c19d3af`, `files/16-review-p2-p3.md` |
 | T11 | Audit log and pair statistics | codex-mac | DONE | - | Reviewed at `c19d3af` |
 | T12 | Breeding tool, game analyser, 20,000 openings, `files/18-round-2.md` | codex-web | TODO | Gabriel starts it | Reviewed pull requests |
-| T14 | GenomeFile option in the engine, `files/19-genome-contract.md` | codex-mac | TODO | P5 1a gate | Same node counts with the default file |
+| T14 | GenomeFile option in the engine, `files/19-genome-contract.md` | codex-mac | DONE | P5 1a gate | Same node counts with the default file |
+| T15 | The 6-hour loop, `files/21-forever-loop.md` | codex-web | TODO | T12 | Two scheduled rounds completed without help |
 | T13 | Scout king safety | antigravity | DONE | - | Design A accepted, `files/17-king-safety-spec.md` |
 
 The full-strength N = 200 match stays locked until Skua beats the 1-node tier with a pair-level lower bound above 50%.
