@@ -8,3 +8,7 @@ Current 615bea3: 340140 / 198876 before and after, with and without file.
 Strict error and busy exit, MD5 echo, default reset and changed pawn score tested.
 No match, pentanomial or speed gate. No merges. Tool identity work pending codex-web.
 Please confirm next step for castling rights after files/17 and review cook availability.
+
+---
+done: 2026-12-28T10:05:08Z
+result: Reviewed, see files/22-review-night.md
