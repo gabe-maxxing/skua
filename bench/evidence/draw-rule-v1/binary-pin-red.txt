@@ -1,0 +1,13 @@
+....E....
+======================================================================
+ERROR: test_match_binary_identity_checked_before_launch (test_draw_rule.DrawRuleRegression.test_match_binary_identity_checked_before_launch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bench/test_draw_rule.py", line 38, in test_match_binary_identity_checked_before_launch
+    day_game.launch(stack, binary, {}, expected_sha=original)
+TypeError: launch() got an unexpected keyword argument 'expected_sha'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.025s
+
+FAILED (errors=1)

@@ -12,7 +12,9 @@ SF3 = {"Threads": 1, "Hash": 16, "Skill Level": 20, "OwnBook": False}
 SF3_SHA = "e4e938499ca8bcb538e1ab93bb6e4f73a418f5ad1bd776b9716609d5e9d0f6fe"
 
 
-def launch(stack, path, options):
+def launch(stack, path, options, expected_sha=None):
+    if expected_sha is not None and digest(Path(path).read_bytes()) != expected_sha:
+        raise ValueError("engine binary SHA changed before launch")
     e = stack.enter_context(
         chess.engine.SimpleEngine.popen_uci(str(Path(path).resolve()), timeout=15)
     )
@@ -26,7 +28,7 @@ def check_depth(path, d):
     values = []
     for _ in range(2):
         with ExitStack() as stack:
-            e = launch(stack, path, SF3)
+            e = launch(stack, path, SF3, expected_sha=SF3_SHA)
             if e.id.get("name") != "Stockfish 3 64bit":
                 raise ValueError(e.id)
             r = e.play(
@@ -63,10 +65,11 @@ def one_game(index, black, row, settings, cancel):
     moves = []
     nodes = []
     with ExitStack() as stack:
-        engines = [launch(stack, settings["engine"], SKUA)]
+        engines = [launch(stack, settings["engine"], SKUA, expected_sha=settings["engine_sha256"])]
         if mode in ("sf3", "judge"):
             engines.append(
-                launch(stack, settings["opponent"], SF3 if mode == "sf3" else SKUA)
+                launch(stack, settings["opponent"], SF3 if mode == "sf3" else SKUA,
+                       expected_sha=settings["opponent_sha256"])
             )
         while not (outcome := adjudicate(board)):
             if cancel.is_set():

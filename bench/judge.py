@@ -5,6 +5,7 @@ from pathlib import Path
 from day import load_pool, run, atomic, Control, prepare, read, digest, status
 from backfill import key
 from draw_rules import CURRENT, opening_board, adjudicate
+from pool_io import load_pools
 
 
 def reserve(path, rows, identity, count=450):
@@ -53,6 +54,8 @@ def main():
     parser.add_argument("baseline", type=Path)
     parser.add_argument("name")
     parser.add_argument("--jobs", type=int, choices=range(1, 6), default=5)
+    parser.add_argument("--pool", type=Path, action="append",
+                        help="repeat to add checksum-pinned judging pools")
     args = parser.parse_args()
     if Path(args.name).name != args.name or args.name in ("", ".", ".."):
         raise ValueError("invalid name")
@@ -74,7 +77,10 @@ def main():
     )
     if identity["engine_sha256"] == identity["opponent_sha256"]:
         raise ValueError("same build")
-    rows = reserve(base / "reserved.json", load_pool("judge"), identity)
+    pool, pins = load_pools(args.pool or [Path(__file__).parent / "pool/positions.tsv"])
+    identity["pools"] = pins
+    identity["max_pairs"] = 400
+    rows = reserve(base / "reserved.json", pool, identity, count=400)
     settings = dict(identity, engine=str(args.candidate), opponent=str(args.baseline))
     result = run(base / args.name, rows, settings, Control(args.jobs), args.jobs)
     retire(base / "training.json", rows, args.name)

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 import threading
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -24,6 +25,19 @@ def historical_board():
 
 
 class DrawRuleRegression(unittest.TestCase):
+    def test_match_binary_identity_checked_before_launch(self):
+        from contextlib import ExitStack
+        from backfill import digest
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "engine"
+            binary.write_bytes(b"first build")
+            original = digest(binary.read_bytes())
+            binary.write_bytes(b"changed build")
+            with ExitStack() as stack, patch("day_game.chess.engine.SimpleEngine.popen_uci") as spawn:
+                with self.assertRaisesRegex(ValueError, "binary SHA"):
+                    day_game.launch(stack, binary, {}, expected_sha=original)
+                spawn.assert_not_called()
+
     def test_possible_and_actual_repetition_are_distinct(self):
         board = chess.Board()
         for move in "g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1".split():
