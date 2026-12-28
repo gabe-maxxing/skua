@@ -1,0 +1,14 @@
+...F...
+======================================================================
+FAIL: test_legacy_pair_without_manifest_is_refused (test_day.DayTests.test_legacy_pair_without_manifest_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2eab6c80b54e/skua-public-integration/bench/test_day.py", line 48, in test_legacy_pair_without_manifest_is_refused
+    with self.assertRaisesRegex(ValueError, "old draw rule"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.956s
+
+FAILED (failures=1)

@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: test_mac_entrypoint_uses_canonical_referee (test_draw_policy_compat.DrawPolicyCompatibility.test_mac_entrypoint_uses_canonical_referee)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2eab6c80b54e/skua-public-integration/bench/test_draw_policy_compat.py", line 11, in test_mac_entrypoint_uses_canonical_referee
+    self.assertEqual(POLICY, CURRENT)
+AssertionError: 'actual-position-v1' != 'skua.actual-draw.v1'
+- actual-position-v1
++ skua.actual-draw.v1
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

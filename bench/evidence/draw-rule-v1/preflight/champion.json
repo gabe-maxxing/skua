@@ -1,0 +1,106 @@
+{
+  "schema": "skua.public-match-preflight.v1",
+  "status": "BLOCKED",
+  "suite": "champion",
+  "planned_pairs": 200,
+  "planned_games": 400,
+  "early_stopping": false,
+  "draw_rule": "skua.actual-draw.v1",
+  "power_ac": null,
+  "charge": null,
+  "identity": {
+    "run": "public-actual-draw-v1-champion-public",
+    "mode": "judge",
+    "depth": null,
+    "fixed_pairs": 200,
+    "draw_rule": "skua.actual-draw.v1",
+    "engine_sha256": "63c8c8ab30615c5def35a53d74035fc37a41e79fb73134a43e70655cbc350f4e",
+    "opponent_sha256": null,
+    "declared_engine_source": "2619659ab9b17fff626bf1755501068bc7e975c5",
+    "declared_opponent_source": "b615779ba2f145704d37c8082393b41a79d1251a",
+    "source_identity_scope": "source SHA is declared; binary and tool digests are measured",
+    "engine_options": {
+      "Threads": 1,
+      "Hash": 16,
+      "EnableNMP": true,
+      "EnableLMR": true,
+      "EnableFutility": true
+    },
+    "opponent_options": {
+      "Threads": 1,
+      "Hash": 16,
+      "EnableNMP": true,
+      "EnableLMR": true,
+      "EnableFutility": true
+    },
+    "limit": {
+      "nodes": 20000,
+      "opponent_depth": null
+    },
+    "threads": 1,
+    "hash_mb": 16,
+    "host": {
+      "system": "Linux",
+      "machine": "x86_64",
+      "release": "6.18.64"
+    },
+    "command_argv": [
+      "python3",
+      "bench/public_matches.py",
+      "--suite",
+      "champion",
+      "--engine",
+      "_build/default/engine/skua.exe",
+      "--opponent",
+      "_build/pinned/b615779/skua.exe",
+      "--engine-source",
+      "2619659ab9b17fff626bf1755501068bc7e975c5",
+      "--opponent-source",
+      "b615779ba2f145704d37c8082393b41a79d1251a",
+      "--reserved",
+      "night/judging/reserved.json",
+      "--output",
+      "night/public-draw-v1/champion",
+      "--label",
+      "public",
+      "--jobs",
+      "3",
+      "--run",
+      "--pool",
+      "bench/pool/positions.tsv",
+      "--pool",
+      "bench/pool/judging-round2.tsv"
+    ],
+    "pools": [
+      {
+        "file": "bench/pool/positions.tsv",
+        "sha256": "ce5997fa59e2fe270cb777c01d6aba860e83ee8f6ad1f65dbdab65b50c25fe8c"
+      },
+      {
+        "file": "bench/pool/judging-round2.tsv",
+        "sha256": "1d49c2106bfcb276b63b1fc94d859113282d0d13e60d6131711f9c47729cb5ca"
+      }
+    ],
+    "prerequisite_gates": {},
+    "tool_sha256": {
+      "public_matches.py": "3de3a5471bc7f3acf7dc3738a8fc5971e5870bece1a3c8aa25f54ee246a8ee80",
+      "day.py": "02227d7d503ad9ef1993ecc173493aff4ce227280653fe63031fd4f33b4fff83",
+      "day_game.py": "c24ec5901a9e5f0e81cb3c9e3dbdb2cf5b8b103846d9c5da962b1e3ae45200ee",
+      "draw_rules.py": "4be61d49c7abfa8bb54aadc09e9c61be4f15e9ba3ee3500970463a7b32fa14b4",
+      "judge.py": "d67b24e58c9625ed7d787fa798fddcbaa53761276c82c7c007b7f233a5d7883c",
+      "pairs.py": "eeacf4db8fb44691a4ccbeba8b8a7d2d5f6d505c2e37d4519c4c282d724462d9",
+      "backfill.py": "ac6c4906b41c0078fd31a71be96b21f43733c699c203b0d19055948435bbffbc",
+      "mac_guard.py": "7d6947e0ba51cfd156bbb65f869bf834628502746885e1ff177b5c432f82cc94",
+      "run_audit.py": "33833d89159e780c2980f75d577d7e240e8094f98c0f42b199a92a18f40c733d",
+      "pool_io.py": "b7a077aa90b043735cd3889e1fb9fa008b0affae90a6bd7340edbf854771d3f6"
+    }
+  },
+  "selected_openings": 200,
+  "errors": [
+    "mains power not verified",
+    "current resource guard requires macOS; no telemetry override is available",
+    "opponent executable missing or not executable"
+  ],
+  "measurements": null,
+  "source_commit": "7b9cfbddfdda0325abebf1ae56324f4d72b2c041"
+}

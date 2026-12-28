@@ -1,16 +1,8 @@
-"""Automatic adjudication on the played position, never on a possible reply."""
+"""Compatibility entrypoint for the Mac referee; one canonical checkpoint policy.
 
-POLICY = "actual-position-v1"
+The earlier actual-position-v1 identifier is deliberately not accepted for
+resuming games: current checkpoints also verify the opening history and PGN.
+Archived Mac records remain unchanged and require their original verifier.
+"""
 
-
-def actual_outcome(board):
-    import chess
-
-    terminal = board.outcome(claim_draw=False)
-    if terminal is not None:
-        return terminal
-    if board.is_fifty_moves():
-        return chess.Outcome(chess.Termination.FIFTY_MOVES, None)
-    if board.is_repetition(3):
-        return chess.Outcome(chess.Termination.THREEFOLD_REPETITION, None)
-    return None
+from draw_rules import CURRENT as POLICY, adjudicate as actual_outcome

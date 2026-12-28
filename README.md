@@ -1,4 +1,8 @@
 # Algorab
+
+[Current measurements and draw-rule status](BENCHMARKS.md).
+Historical match scores use the **old draw rule** and require fresh matches.
+
 OCaml chess rules and the single-search-worker **Skua v1.0** UCI engine.
 The immutable Phase 0 implementation remains the exhaustive reference control.
 The mutable engine adds search and an auditable benchmark export. Playing

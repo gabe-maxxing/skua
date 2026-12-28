@@ -1,0 +1,20 @@
+.F...
+======================================================================
+FAIL: test_fixed_public_size_does_not_stop_at_a_sequential_win (test_day.DayTests.test_fixed_public_size_does_not_stop_at_a_sequential_win)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bench/test_day.py", line 104, in test_fixed_public_size_does_not_stop_at_a_sequential_win
+    self.assertEqual((len(games), len(scores)), (200, 100))
+AssertionError: Tuples differ: (64, 32) != (200, 100)
+
+First differing element 0:
+64
+200
+
+- (64, 32)
++ (200, 100)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.880s
+
+FAILED (failures=1)

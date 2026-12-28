@@ -1,18 +1,20 @@
 """One independently replayable pair. Only UCI move and budget data leave the opponent."""
 
-from draw_rule import actual_outcome, POLICY
 from contextlib import ExitStack
 from pathlib import Path
 import chess.engine, chess.pgn
 import random, platform
 from backfill import digest, key
+from draw_rules import CURRENT, adjudicate, opening_board, resolve
 
 SKUA = dict(Threads=1, Hash=16, EnableNMP=True, EnableLMR=True, EnableFutility=True)
 SF3 = {"Threads": 1, "Hash": 16, "Skill Level": 20, "OwnBook": False}
 SF3_SHA = "e4e938499ca8bcb538e1ab93bb6e4f73a418f5ad1bd776b9716609d5e9d0f6fe"
 
 
-def launch(stack, path, options):
+def launch(stack, path, options, expected_sha=None):
+    if expected_sha is not None and digest(Path(path).read_bytes()) != expected_sha:
+        raise ValueError("engine binary SHA changed before launch")
     e = stack.enter_context(
         chess.engine.SimpleEngine.popen_uci(str(Path(path).resolve()), timeout=15)
     )
@@ -26,7 +28,7 @@ def check_depth(path, d):
     values = []
     for _ in range(2):
         with ExitStack() as stack:
-            e = launch(stack, path, SF3)
+            e = launch(stack, path, SF3, expected_sha=SF3_SHA)
             if e.id.get("name") != "Stockfish 3 64bit":
                 raise ValueError(e.id)
             r = e.play(
@@ -57,17 +59,19 @@ def choose(board, mode, rng):
 def one_game(index, black, row, settings, cancel):
     mode = settings["mode"]
     depth = settings["depth"]
-    board = chess.Board(row["fen"])
+    resolve(settings.get("draw_rule", CURRENT))
+    board, history_origin, opening_prefix = opening_board(row)
     rng = random.Random(20261226 + index)
     moves = []
     nodes = []
     with ExitStack() as stack:
-        engines = [launch(stack, settings["engine"], SKUA)]
+        engines = [launch(stack, settings["engine"], SKUA, expected_sha=settings["engine_sha256"])]
         if mode in ("sf3", "judge"):
             engines.append(
-                launch(stack, settings["opponent"], SF3 if mode == "sf3" else SKUA)
+                launch(stack, settings["opponent"], SF3 if mode == "sf3" else SKUA,
+                       expected_sha=settings["opponent_sha256"])
             )
-        while not (outcome := actual_outcome(board)):
+        while not (outcome := adjudicate(board)):
             if cancel.is_set():
                 return None
             side = int(board.turn == chess.BLACK) ^ black
@@ -105,12 +109,17 @@ def one_game(index, black, row, settings, cancel):
         White=names[black],
         Black=names[1 - black],
         Result=outcome.result(),
+        Termination=outcome.termination.name,
         OpeningId=row["id"],
+        DrawRule=CURRENT,
+        OpeningPly=str(len(opening_prefix)),
     )
     pgn = str(game) + "\n\n"
     return dict(
-        draw_policy=POLICY,
         run=settings["run"],
+        draw_rule=CURRENT,
+        history_origin=history_origin,
+        opening_prefix=opening_prefix,
         pair=index,
         half=black + 1,
         colour=colour,

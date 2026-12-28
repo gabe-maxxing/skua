@@ -2,6 +2,7 @@
 
 import csv, json, math, random, statistics
 from collections import defaultdict
+from draw_rules import CURRENT, LEGACY, resolve
 
 
 def pair_rows(games):
@@ -12,7 +13,12 @@ def pair_rows(games):
     rows = []
     dropped = []
     run = None
+    policy = None
     for g in games:
+        value = resolve(g.get("draw_rule"), allow_legacy=True)
+        if policy is not None and value != policy:
+            raise ValueError("mixed draw rules")
+        policy = value
         if run is None:
             run = g["run"]
         if run != g["run"]:
@@ -38,7 +44,9 @@ def pair_rows(games):
         starts.add(start)
         ids.add(a["opening"])
         ends = {a["final"], b["final"]}
-        if ends & seen:
+        # Preserve historical accounting only when replaying old-policy data.
+        # Final positions are outcomes, not an independence/exclusion criterion.
+        if policy == LEGACY and ends & seen:
             dropped.append(i)
             continue
         seen.update(ends)
@@ -137,6 +145,8 @@ def save(out, games, judge=False):
         raw_wdl=wdl([g["score"] for g in games]),
         wdl=wdl([g["score"] for g in games if g["pair"] in kept]),
         dropped=dropped,
+        draw_rule=games[0].get("draw_rule", LEGACY),
+        draw_rule_label="actual draw rule" if games[0].get("draw_rule") == CURRENT else "old draw rule",
     )
     out.mkdir(exist_ok=True, parents=True)
     with (out / "pairs.csv").open("w", newline="") as f:

@@ -1,12 +1,12 @@
 import unittest, threading, tempfile, json
 from pathlib import Path
 from unittest.mock import patch
-from day import ledger, commit_pair, run
+from day import ledger, commit_pair, run, load_pool
 from day_game import choose
-from draw_rule import POLICY
 from mac_guard import Control
 from backfill import digest
 import chess, random
+from draw_rules import CURRENT
 
 
 class DayTests(unittest.TestCase):
@@ -14,22 +14,19 @@ class DayTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.out = Path(tmp.name)
-        self.rows = [
-            dict(id=str(i), fen=chess.STARTING_FEN.replace(" w ", " w ") + str(i))
-            for i in range(35)
-        ]
+        self.rows = load_pool("judge")[:35]
         self.options = dict(
-            run="test", engine_sha256="a", opponent_sha256="b", mode="random"
+            run="test", engine_sha256="a", opponent_sha256="b", mode="random", draw_rule=CURRENT
         )
 
     def fake(self, i, row, settings, cancel):
         return [
             dict(
                 run="test",
+                draw_rule=CURRENT,
                 engine_sha256="a",
                 opponent_sha256="b",
                 opening=row["id"],
-                draw_policy=POLICY,
                 pair=i,
                 fen=row["fen"],
                 half=k + 1,
@@ -43,14 +40,20 @@ class DayTests(unittest.TestCase):
         ]
 
     def test_legacy_pair_without_manifest_is_refused(self):
-        pair = self.fake(1, self.rows[0], None, None)
-        for g in pair:
-            del g["draw_policy"]
-        commit_pair(self.out / "00001.json.gz", pair)
-        with self.assertRaisesRegex(ValueError, "draw policy"):
-            ledger(self.out, self.rows, self.options)
+        games = self.fake(1, self.rows[0], None, None)
+        for game in games:
+            del game["draw_rule"]
+        commit_pair(self.out / "00001.json.gz", games)
+        settings_without_manifest = {k: v for k, v in self.options.items() if k != "draw_rule"}
+        with self.assertRaisesRegex(ValueError, "old draw rule"):
+            ledger(self.out, self.rows, settings_without_manifest)
 
     def test_resume_and_identity(self):
+        # These deliberately synthetic records test scheduler ordering only.
+        # Real-game terminal replay has independent counterexamples below.
+        replay = patch("day.validate_game")
+        replay.start()
+        self.addCleanup(replay.stop)
         for i, r in enumerate(self.rows):
             r["fen"] = f"fen{i} w - - 0 1"
         for i in (2, 1, 4):
@@ -85,6 +88,27 @@ class DayTests(unittest.TestCase):
             choose(b, "random", random.Random(1)), choose(b, "random", random.Random(1))
         )
 
+    def test_current_ledger_rejects_old_rule_checkpoint(self):
+        games = self.fake(1, self.rows[0], None, None)
+        for game in games:
+            del game["draw_rule"]
+        commit_pair(self.out / "00001.json.gz", games)
+        with self.assertRaisesRegex(ValueError, "old draw rule"):
+            ledger(self.out, self.rows, dict(self.options, draw_rule=CURRENT))
+
+    def test_fixed_public_size_does_not_stop_at_a_sequential_win(self):
+        rows = [dict(id=str(i), fen=f"synthetic-{i}") for i in range(100)]
+        settings = dict(self.options, mode="judge", fixed_pairs=100)
+        for i, row in enumerate(rows, 1):
+            games = self.fake(i, row, settings, None)
+            for game in games:
+                game["score"] = 1
+            commit_pair(self.out / f"{i:05}.json.gz", games)
+        with patch("day.validate_game"):
+            games, scores, done = ledger(self.out, rows, settings)
+        self.assertTrue(done)
+        self.assertEqual((len(games), len(scores)), (200, 100))
+
     def test_judging_sets(self):
         from judge import reserve, retire
 
@@ -98,3 +122,12 @@ class DayTests(unittest.TestCase):
         self.assertFalse({x["id"] for x in first} & {x["id"] for x in second})
         retire(self.out / "train", first, "patch")
         self.assertEqual(len(json.loads((self.out / "train").read_text())["patch"]), 10)
+
+    def test_reservation_rejects_relabelled_seen_positions(self):
+        from judge import reserve
+        file = self.out / "reserved"
+        first = [dict(id="original", fen=chess.STARTING_FEN)]
+        reserve(file, first, dict(run="first"), 1)
+        alias = [dict(id="renamed", fen=chess.STARTING_FEN)]
+        with self.assertRaisesRegex(ValueError, "insufficient unseen"):
+            reserve(file, alias, dict(run="second"), 1)

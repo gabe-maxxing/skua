@@ -1,0 +1,81 @@
+{
+  "schema": "skua.publication-map.v1",
+  "repository": "gabe-maxxing/skua",
+  "target_branch": "night/2026-12-26",
+  "upstream_base": "579ef25c71aba723013d65f045b49f7e7b7ee2d7",
+  "local_code_head": "5283c7f6a5e3af655c7d5e1582fca0327aff9c02",
+  "published_code_head": "0de426c5a6627f74e8de2caa4df7496bbec3c0d6",
+  "author_exception": "Gabriel explicitly authorized publication through the connected gabe-maxxing account.",
+  "method": "Original local changes were published as tree-identical review commits. A new integration commit is prepared directly on the concurrently advanced night parent, preserving its history. No merge, rebase or force.",
+  "commits": [
+    {
+      "local": "76bc2c814664374c38e48744c1816cd474a8b408",
+      "published": "1bcd619e4a4662726b54ca25c30d9a4e266da30f",
+      "tree": "3cd5adc4790a559051d021efe3f02c536dddf457"
+    },
+    {
+      "local": "eb90011875d580322b933ee36e53b5118e635ef8",
+      "published": "eb3e8d3af8bd828aa6d7896eec33b021f363daa6",
+      "tree": "5d13543dbe37b2d21d705c0e8fe3b0226acd8801"
+    },
+    {
+      "local": "2619659ab9b17fff626bf1755501068bc7e975c5",
+      "published": "91acd46e8a338b711dc21e66c7a941affbcc5911",
+      "tree": "5a703a182fdf3788e0e61e41ac90ab735cf4596c"
+    },
+    {
+      "local": "af43084672470a7905a3a2284e3fad5bde27a522",
+      "published": "6b457290514b4fc139fc44493fcf625deebbdb79",
+      "tree": "970146e5ab57abad4323260a50f22fc5eb43c721"
+    },
+    {
+      "local": "7b9cfbddfdda0325abebf1ae56324f4d72b2c041",
+      "published": "59a587569a30ce285680c7c3f29a8efdfcae5cfb",
+      "tree": "00248a0b187d9dde180c5e66765cced76f8708b1"
+    },
+    {
+      "local": "5283c7f6a5e3af655c7d5e1582fca0327aff9c02",
+      "published": "0de426c5a6627f74e8de2caa4df7496bbec3c0d6",
+      "tree": "5a7d3b338bbc4a50616aa599e90a699f292672dc"
+    }
+  ],
+  "verification": "Each created tree SHA was compared with the corresponding local tree SHA before its commit was created.",
+  "measurement": {
+    "local_source_commit": "2619659ab9b17fff626bf1755501068bc7e975c5",
+    "published_source_commit": "91acd46e8a338b711dc21e66c7a941affbcc5911",
+    "identical_tree": "5a703a182fdf3788e0e61e41ac90ab735cf4596c",
+    "original_measurement_metadata": "bench/evidence/public-checks-v1/summary.json",
+    "note": "Original measured source identifiers are preserved unchanged."
+  },
+  "publication_status": "INTEGRATION_TESTED",
+  "review_branch": "tools/draw-rule-public-checks-5283c7f",
+  "review_pr": "https://github.com/gabe-maxxing/skua/pull/5",
+  "concurrent_target_head": "626bfcadf4f791bc1d139d7ad1d1d51efd471d5d",
+  "target_update": "The original expected-head update was refused after concurrent Mac commits. Integration uses the new parent and a fresh expected-head check.",
+  "integration_required": null,
+  "integration_parent": "626bfcadf4f791bc1d139d7ad1d1d51efd471d5d",
+  "review_archive_head": "08f81438c3c8fdd10c6b6b4648c2123a34e489e3",
+  "integration": {
+    "canonical_draw_rule": "skua.actual-draw.v1",
+    "compatibility_entrypoint": "bench/draw_rule.py aliases the shared referee and policy; old policy-tagged checkpoints are not silently migrated.",
+    "replay_guards": "Unconditionally validate checkpoint policy and replay, including when a run manifest is missing.",
+    "retained_mac_regressions": "bench/test_draw_rule_mac.py",
+    "unchanged_paths": [
+      "engine/",
+      "night/judging/reserved.json",
+      "night/judging/P5-3-tt/",
+      "night/draw-rule.md",
+      "night/log.md"
+    ],
+    "tool_tests": 95,
+    "uci_tests": 20,
+    "binary_sha256": "63c8c8ab30615c5def35a53d74035fc37a41e79fb73134a43e70655cbc350f4e",
+    "binary_matches_original_measurement": true,
+    "evidence": [
+      "bench/evidence/draw-rule-v1/integration-policy-red.txt",
+      "bench/evidence/draw-rule-v1/integration-ledger-red.txt",
+      "bench/evidence/draw-rule-v1/integration-make-test.txt",
+      "bench/evidence/draw-rule-v1/integration-make-test-final.txt"
+    ]
+  }
+}

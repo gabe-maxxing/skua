@@ -1,0 +1,14 @@
+dune build --profile release
+dune runtest --profile release
+.venv/bin/python -m unittest discover -s bench -p 'test_*.py'
+...............................................................................................
+----------------------------------------------------------------------
+Ran 95 tests in 2.981s
+
+OK
+.venv/bin/python -m unittest discover -s test -p 'test_*.py'
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 3.935s
+
+OK

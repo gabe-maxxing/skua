@@ -1,0 +1,33 @@
+..F..F.
+======================================================================
+FAIL: test_current_rule_counts_all_pairs_despite_same_final_position (test_pairs.PairTests.test_current_rule_counts_all_pairs_despite_same_final_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bench/test_pairs.py", line 34, in test_current_rule_counts_all_pairs_despite_same_final_position
+    self.assertEqual((len(rows), dropped), (2, []))
+AssertionError: Tuples differ: (1, [2]) != (2, [])
+
+First differing element 0:
+1
+2
+
+- (1, [2])
+?  ^   -
+
++ (2, [])
+?  ^
+
+
+======================================================================
+FAIL: test_mixed_draw_rules_are_refused (test_pairs.PairTests.test_mixed_draw_rules_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bench/test_pairs.py", line 39, in test_mixed_draw_rules_are_refused
+    with self.assertRaisesRegex(ValueError, "mixed draw rules"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.505s
+
+FAILED (failures=2)

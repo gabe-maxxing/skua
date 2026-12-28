@@ -7,3 +7,8 @@
  (name openings)
  (modules openings)
  (libraries engine))
+
+(executable
+ (name public_metrics)
+ (modules public_metrics)
+ (libraries engine))

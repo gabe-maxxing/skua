@@ -1,0 +1,15 @@
+test_train00269_calls_engine_before_any_possible_repetition (test_draw_rule.DrawRuleRegression.test_train00269_calls_engine_before_any_possible_repetition) ... FAIL
+
+======================================================================
+FAIL: test_train00269_calls_engine_before_any_possible_repetition (test_draw_rule.DrawRuleRegression.test_train00269_calls_engine_before_any_possible_repetition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "bench/test_draw_rule.py", line 50, in test_train00269_calls_engine_before_any_possible_repetition
+    with self.assertRaises(ContinueSearch):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ContinueSearch not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+FAILED (failures=1)

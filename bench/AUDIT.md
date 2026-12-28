@@ -79,8 +79,11 @@ installed default evaluation remains inside the external opponent.
 
 Each opening is played twice with opposite Skua colors. Opening order and the
 first color are seeded; both engines start fresh per game. Python-chess checks
-move legality and determines game outcomes. Claimable draws are taken
-symmetrically with `outcome(claim_draw=True)`. A maximum of 400 additional plies
+move legality and determines game outcomes. The versioned policy
+`skua.actual-draw.v1` ends on mate, stalemate, insufficient material, an
+**actual third occurrence**, or a halfmove clock already at 100. A prospective
+claim does not end a game. `bench/draw_rules.py` is shared by the runners and
+verifiers. New PGNs and metadata record the version. A maximum of 400 additional plies
 is a censoring limit, **not an automatic draw**. A timeout, protocol error, or
 engine error has its own status and no W/D/L result; later scheduled games
 continue. Raw per-ply counts and timings retain any opponent node-budget
@@ -92,6 +95,13 @@ enter W/D/L rates. Raw CSV/PGN retains censored/unpaired games. Exclusions and
 censoring can bias the completed subset and are reported. Missing Stockfish
 produces `SKIPPED: stockfish not found`, null W/D/L/intervals, header-only CSVs
 and an empty PGN. No synthetic game is added to the measured artifacts.
+
+Historical exports without a policy version use the **old draw rule**
+(`legacy.claimable-draw.v0`). They are retained byte-for-byte, not comparable to
+new-rule scores, and can be verified only with `--allow-legacy-draw-rule`.
+That option replays historical accounting; it cannot certify a new match.
+New-policy paired runs count every complete reserved pair, including games
+which share a final position. Duplicate starting positions are refused.
 
 ## Statistics and limits
 

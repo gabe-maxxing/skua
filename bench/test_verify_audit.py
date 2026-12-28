@@ -19,6 +19,7 @@ import chess
 import chess.pgn
 import run_audit as audit
 import verify_audit as verify
+from draw_rules import CURRENT, LEGACY
 
 
 class ArtifactTests(unittest.TestCase):
@@ -84,6 +85,7 @@ class ArtifactTests(unittest.TestCase):
             verify.verify(self.path)
 
     def add_pair(self, censored=False, bound="EXACT"):
+        self.summary["metadata"]["draw_rule_version"] = CURRENT
         fen = "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1"
         rows, traces, pgns, options = [], [], [], []
         settings = {"Hash": 1, "Threads": 1}
@@ -115,7 +117,7 @@ class ArtifactTests(unittest.TestCase):
             traces.append(trace)
             game = chess.pgn.Game.from_board(board)
             game.headers.update(Round=ident, PairId="1", OpeningId="test-mate", Result=result,
-                                Termination=row["termination"], SetUp="1", FEN=fen)
+                                Termination=row["termination"], SetUp="1", FEN=fen, DrawRule=CURRENT)
             pgns.append(str(game))
             requested = {"skua": skua_settings, "stockfish": settings}
             options.append({"game_id": ident, "opening_id": "test-mate", "status": status,
@@ -180,6 +182,14 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual((result["games"], result["plies"], result["complete_pairs"]), (2, 2, 1))
         self.summary["stockfish_wdl"]["W"] = 2
         self.rejected("stockfish_wdl.W")
+
+    def test_untagged_match_needs_explicit_historical_replay(self):
+        self.add_pair()
+        self.summary["metadata"].pop("draw_rule_version", None)
+        self.rejected("old draw rule")
+        historical = verify.verify(self.path, allow_legacy_draw_rule=True)
+        self.assertEqual(historical["draw_rule_version"], LEGACY)
+        self.assertEqual(historical["draw_rule_label"], "old draw rule")
 
     def test_missing_pgn_game_fails_even_with_updated_digest(self):
         self.add_pair()

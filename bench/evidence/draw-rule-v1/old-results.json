@@ -1,0 +1,4322 @@
+{
+  "schema": "skua.old-draw-audit.v1",
+  "draw_rule": "legacy.claimable-draw.v0",
+  "replacement": "skua.actual-draw.v1",
+  "history_scope": "Replay from each recorded opening FEN, as the historical runner did.",
+  "runs": [
+    {
+      "path": "baseline/games.jsonl",
+      "sha256": "27d06ca2fcfa204a52254a2088ced75b268fe7c6d8a1ac1316be3a61ace8021b",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 100,
+      "raw_wdl": [
+        0,
+        2,
+        98
+      ],
+      "old_terminations": {
+        "CHECKMATE": 98,
+        "THREEFOLD_REPETITION": 2
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 98,
+        "NOT_TERMINAL": 2
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 8,
+          "half": 1,
+          "opening": "O08",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 43,
+          "half": 2,
+          "opening": "O43",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "belts/material/games.jsonl.gz",
+      "sha256": "af606e949acb512c438e4b59fb736bc0d25b934dda8f49c415260c8c8eae463d",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        50,
+        0,
+        0
+      ],
+      "old_terminations": {
+        "CHECKMATE": 50
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 50
+      },
+      "prospective_only_draws": [],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "belts/random/games.jsonl.gz",
+      "sha256": "22e771a60bcbbc1590fb90301c816af8fef28a66cb1ca7e7d8115cf8030cc472",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        50,
+        0,
+        0
+      ],
+      "old_terminations": {
+        "CHECKMATE": 50
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 50
+      },
+      "prospective_only_draws": [],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "belts/sf3-depth-1/games.jsonl.gz",
+      "sha256": "0fd06eaf58c6496bfd9233ef5e21109fa6bda75bd0002ed72d78dcb871e78eb3",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        34,
+        9,
+        7
+      ],
+      "old_terminations": {
+        "CHECKMATE": 41,
+        "THREEFOLD_REPETITION": 9
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 41,
+        "NOT_TERMINAL": 9
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 7,
+          "half": 1,
+          "opening": "train00107",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 8,
+          "half": 2,
+          "opening": "train00108",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 2,
+          "opening": "train00109",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 10,
+          "half": 2,
+          "opening": "train00110",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 14,
+          "half": 1,
+          "opening": "train00114",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 19,
+          "half": 2,
+          "opening": "train00119",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 21,
+          "half": 2,
+          "opening": "train00121",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 22,
+          "half": 2,
+          "opening": "train00122",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 25,
+          "half": 2,
+          "opening": "train00125",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "belts/sf3-depth-2/games.jsonl.gz",
+      "sha256": "95f4176d39593bfc29a1d321614493d52807f7127c49b8a7ef8b33191cf1c995",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        26,
+        7,
+        17
+      ],
+      "old_terminations": {
+        "CHECKMATE": 43,
+        "THREEFOLD_REPETITION": 7
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 43,
+        "NOT_TERMINAL": 7
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 12,
+          "half": 1,
+          "opening": "train00162",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 12,
+          "half": 2,
+          "opening": "train00162",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 17,
+          "half": 2,
+          "opening": "train00167",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 19,
+          "half": 1,
+          "opening": "train00169",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 19,
+          "half": 2,
+          "opening": "train00169",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 1,
+          "opening": "train00170",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 25,
+          "half": 2,
+          "opening": "train00175",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "belts/sf3-depth-3/games.jsonl.gz",
+      "sha256": "467290e6718c040859fad9bde02df2eaf522a43a8fc8c490facdf7177cc9c73f",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        8,
+        9,
+        33
+      ],
+      "old_terminations": {
+        "THREEFOLD_REPETITION": 8,
+        "CHECKMATE": 41,
+        "FIFTY_MOVES": 1
+      },
+      "current_terminal_counts": {
+        "NOT_TERMINAL": 9,
+        "CHECKMATE": 41
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 1,
+          "half": 1,
+          "opening": "train00201",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 4,
+          "half": 1,
+          "opening": "train00204",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 2,
+          "opening": "train00207",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 10,
+          "half": 1,
+          "opening": "train00210",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 12,
+          "half": 1,
+          "opening": "train00212",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 2,
+          "opening": "train00215",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 18,
+          "half": 2,
+          "opening": "train00218",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 2,
+          "opening": "train00220",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 24,
+          "half": 2,
+          "opening": "train00224",
+          "reason": "FIFTY_MOVES"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "belts/sf3-depth-4/games.jsonl.gz",
+      "sha256": "449334610fcc60334c0dde0610cd837c306a0aca69b8ed7f9c0c62a568f747f0",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        4,
+        13,
+        33
+      ],
+      "old_terminations": {
+        "THREEFOLD_REPETITION": 13,
+        "CHECKMATE": 37
+      },
+      "current_terminal_counts": {
+        "NOT_TERMINAL": 13,
+        "CHECKMATE": 37
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 1,
+          "half": 1,
+          "opening": "train00251",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 1,
+          "half": 2,
+          "opening": "train00251",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 4,
+          "half": 1,
+          "opening": "train00254",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 1,
+          "opening": "train00257",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 2,
+          "opening": "train00257",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 8,
+          "half": 2,
+          "opening": "train00258",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 10,
+          "half": 1,
+          "opening": "train00260",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 12,
+          "half": 2,
+          "opening": "train00262",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 14,
+          "half": 2,
+          "opening": "train00264",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 17,
+          "half": 2,
+          "opening": "train00267",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 21,
+          "half": 2,
+          "opening": "train00271",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 22,
+          "half": 1,
+          "opening": "train00272",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 24,
+          "half": 2,
+          "opening": "train00274",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "belts/sf3-depth-5/games.jsonl.gz",
+      "sha256": "a7b46b281a4c9b64bc3c0debff85954a8900ed68731a8d4faf20ec57f2d9c668",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        1,
+        3,
+        46
+      ],
+      "old_terminations": {
+        "CHECKMATE": 47,
+        "THREEFOLD_REPETITION": 3
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 47,
+        "NOT_TERMINAL": 3
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 9,
+          "half": 2,
+          "opening": "train00309",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 10,
+          "half": 1,
+          "opening": "train00310",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 18,
+          "half": 1,
+          "opening": "train00318",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "judging/Champion-vs-original/games.jsonl",
+      "sha256": "c4b88dc9a59ead8b722f8096a62c62a46bb0abcb06f1165c51debc86937d3f1c",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 126,
+      "raw_wdl": [
+        57,
+        38,
+        31
+      ],
+      "old_terminations": {
+        "CHECKMATE": 88,
+        "INSUFFICIENT_MATERIAL": 2,
+        "THREEFOLD_REPETITION": 36
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 88,
+        "INSUFFICIENT_MATERIAL": 2,
+        "NOT_TERMINAL": 36
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 3,
+          "half": 1,
+          "opening": "judge02703",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 5,
+          "half": 1,
+          "opening": "judge02705",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 12,
+          "half": 1,
+          "opening": "judge02712",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 14,
+          "half": 1,
+          "opening": "judge02714",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 14,
+          "half": 2,
+          "opening": "judge02714",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 1,
+          "opening": "judge02715",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 2,
+          "opening": "judge02715",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 16,
+          "half": 1,
+          "opening": "judge02716",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 17,
+          "half": 1,
+          "opening": "judge02717",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 17,
+          "half": 2,
+          "opening": "judge02717",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 18,
+          "half": 2,
+          "opening": "judge02718",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 21,
+          "half": 2,
+          "opening": "judge02721",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 25,
+          "half": 2,
+          "opening": "judge02725",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 26,
+          "half": 1,
+          "opening": "judge02726",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 28,
+          "half": 1,
+          "opening": "judge02728",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 28,
+          "half": 2,
+          "opening": "judge02728",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 29,
+          "half": 1,
+          "opening": "judge02729",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 32,
+          "half": 1,
+          "opening": "judge02732",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 34,
+          "half": 1,
+          "opening": "judge02734",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 34,
+          "half": 2,
+          "opening": "judge02734",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 35,
+          "half": 1,
+          "opening": "judge02735",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 35,
+          "half": 2,
+          "opening": "judge02735",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 38,
+          "half": 2,
+          "opening": "judge02738",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 40,
+          "half": 1,
+          "opening": "judge02740",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 43,
+          "half": 1,
+          "opening": "judge02743",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 44,
+          "half": 1,
+          "opening": "judge02744",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 44,
+          "half": 2,
+          "opening": "judge02744",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 45,
+          "half": 1,
+          "opening": "judge02745",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 46,
+          "half": 2,
+          "opening": "judge02746",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 47,
+          "half": 1,
+          "opening": "judge02747",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 49,
+          "half": 2,
+          "opening": "judge02749",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 51,
+          "half": 1,
+          "opening": "judge02751",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 52,
+          "half": 2,
+          "opening": "judge02752",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 55,
+          "half": 2,
+          "opening": "judge02755",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 59,
+          "half": 2,
+          "opening": "judge02759",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 60,
+          "half": 2,
+          "opening": "judge02760",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "judging/P5-1a/games.jsonl",
+      "sha256": "ee3bb145502676abe8fae33d5b8ad683af91ce4f74fee2a3ead6586a10db674d",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 148,
+      "raw_wdl": [
+        68,
+        43,
+        37
+      ],
+      "old_terminations": {
+        "CHECKMATE": 105,
+        "THREEFOLD_REPETITION": 42,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 105,
+        "NOT_TERMINAL": 42,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 4,
+          "half": 2,
+          "opening": "judge00004",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 6,
+          "half": 1,
+          "opening": "judge00006",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 2,
+          "opening": "judge00007",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 8,
+          "half": 1,
+          "opening": "judge00008",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 1,
+          "opening": "judge00009",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 10,
+          "half": 2,
+          "opening": "judge00010",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 11,
+          "half": 2,
+          "opening": "judge00011",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 1,
+          "opening": "judge00015",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 2,
+          "opening": "judge00015",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 19,
+          "half": 1,
+          "opening": "judge00019",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 1,
+          "opening": "judge00020",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 22,
+          "half": 1,
+          "opening": "judge00022",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 22,
+          "half": 2,
+          "opening": "judge00022",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 25,
+          "half": 2,
+          "opening": "judge00025",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 26,
+          "half": 1,
+          "opening": "judge00026",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 26,
+          "half": 2,
+          "opening": "judge00026",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 27,
+          "half": 2,
+          "opening": "judge00027",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 28,
+          "half": 2,
+          "opening": "judge00028",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 31,
+          "half": 1,
+          "opening": "judge00031",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 33,
+          "half": 1,
+          "opening": "judge00033",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 34,
+          "half": 1,
+          "opening": "judge00034",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 34,
+          "half": 2,
+          "opening": "judge00034",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 36,
+          "half": 2,
+          "opening": "judge00036",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 38,
+          "half": 1,
+          "opening": "judge00038",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 40,
+          "half": 2,
+          "opening": "judge00040",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 41,
+          "half": 1,
+          "opening": "judge00041",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 43,
+          "half": 1,
+          "opening": "judge00043",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 46,
+          "half": 2,
+          "opening": "judge00046",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 47,
+          "half": 1,
+          "opening": "judge00047",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 50,
+          "half": 2,
+          "opening": "judge00050",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 52,
+          "half": 2,
+          "opening": "judge00052",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 54,
+          "half": 1,
+          "opening": "judge00054",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 58,
+          "half": 1,
+          "opening": "judge00058",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 59,
+          "half": 1,
+          "opening": "judge00059",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 59,
+          "half": 2,
+          "opening": "judge00059",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 63,
+          "half": 2,
+          "opening": "judge00063",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 67,
+          "half": 2,
+          "opening": "judge00067",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 69,
+          "half": 1,
+          "opening": "judge00069",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 70,
+          "half": 2,
+          "opening": "judge00070",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 72,
+          "half": 2,
+          "opening": "judge00072",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 73,
+          "half": 1,
+          "opening": "judge00073",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 74,
+          "half": 1,
+          "opening": "judge00074",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "judging/P5-1b/games.jsonl",
+      "sha256": "63f121d3f1a2d6c24104c3dece59630914ab88e659fd10f310ea12f0ee9eff1c",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 464,
+      "raw_wdl": [
+        164,
+        144,
+        156
+      ],
+      "old_terminations": {
+        "CHECKMATE": 320,
+        "THREEFOLD_REPETITION": 135,
+        "INSUFFICIENT_MATERIAL": 9
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 320,
+        "NOT_TERMINAL": 135,
+        "INSUFFICIENT_MATERIAL": 9
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 7,
+          "half": 1,
+          "opening": "judge00457",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 1,
+          "opening": "judge00459",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 13,
+          "half": 1,
+          "opening": "judge00463",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 1,
+          "opening": "judge00465",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 16,
+          "half": 1,
+          "opening": "judge00466",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 16,
+          "half": 2,
+          "opening": "judge00466",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 17,
+          "half": 2,
+          "opening": "judge00467",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 19,
+          "half": 2,
+          "opening": "judge00469",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 22,
+          "half": 2,
+          "opening": "judge00472",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 23,
+          "half": 1,
+          "opening": "judge00473",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 24,
+          "half": 1,
+          "opening": "judge00474",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 25,
+          "half": 2,
+          "opening": "judge00475",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 26,
+          "half": 2,
+          "opening": "judge00476",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 28,
+          "half": 1,
+          "opening": "judge00478",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 28,
+          "half": 2,
+          "opening": "judge00478",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 29,
+          "half": 1,
+          "opening": "judge00479",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 30,
+          "half": 1,
+          "opening": "judge00480",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 30,
+          "half": 2,
+          "opening": "judge00480",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 31,
+          "half": 2,
+          "opening": "judge00481",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 36,
+          "half": 1,
+          "opening": "judge00486",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 40,
+          "half": 2,
+          "opening": "judge00490",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 42,
+          "half": 1,
+          "opening": "judge00492",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 44,
+          "half": 1,
+          "opening": "judge00494",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 44,
+          "half": 2,
+          "opening": "judge00494",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 47,
+          "half": 1,
+          "opening": "judge00497",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 48,
+          "half": 2,
+          "opening": "judge00498",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 49,
+          "half": 1,
+          "opening": "judge00499",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 49,
+          "half": 2,
+          "opening": "judge00499",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 50,
+          "half": 1,
+          "opening": "judge00500",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 58,
+          "half": 1,
+          "opening": "judge00508",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 59,
+          "half": 1,
+          "opening": "judge00509",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 59,
+          "half": 2,
+          "opening": "judge00509",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 61,
+          "half": 1,
+          "opening": "judge00511",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 62,
+          "half": 1,
+          "opening": "judge00512",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 62,
+          "half": 2,
+          "opening": "judge00512",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 63,
+          "half": 1,
+          "opening": "judge00513",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 65,
+          "half": 2,
+          "opening": "judge00515",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 66,
+          "half": 2,
+          "opening": "judge00516",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 70,
+          "half": 1,
+          "opening": "judge00520",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 71,
+          "half": 2,
+          "opening": "judge00521",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 72,
+          "half": 1,
+          "opening": "judge00522",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 73,
+          "half": 1,
+          "opening": "judge00523",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 73,
+          "half": 2,
+          "opening": "judge00523",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 74,
+          "half": 1,
+          "opening": "judge00524",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 75,
+          "half": 2,
+          "opening": "judge00525",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 76,
+          "half": 2,
+          "opening": "judge00526",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 78,
+          "half": 2,
+          "opening": "judge00528",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 79,
+          "half": 1,
+          "opening": "judge00529",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 79,
+          "half": 2,
+          "opening": "judge00529",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 80,
+          "half": 2,
+          "opening": "judge00530",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 84,
+          "half": 2,
+          "opening": "judge00534",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 86,
+          "half": 1,
+          "opening": "judge00536",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 87,
+          "half": 1,
+          "opening": "judge00537",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 87,
+          "half": 2,
+          "opening": "judge00537",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 88,
+          "half": 2,
+          "opening": "judge00538",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 95,
+          "half": 1,
+          "opening": "judge00545",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 97,
+          "half": 2,
+          "opening": "judge00547",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 99,
+          "half": 2,
+          "opening": "judge00549",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 101,
+          "half": 1,
+          "opening": "judge00551",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 102,
+          "half": 1,
+          "opening": "judge00552",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 103,
+          "half": 2,
+          "opening": "judge00553",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 105,
+          "half": 1,
+          "opening": "judge00555",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 106,
+          "half": 1,
+          "opening": "judge00556",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 108,
+          "half": 2,
+          "opening": "judge00558",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 111,
+          "half": 1,
+          "opening": "judge00561",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 112,
+          "half": 2,
+          "opening": "judge00562",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 113,
+          "half": 1,
+          "opening": "judge00563",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 120,
+          "half": 1,
+          "opening": "judge00570",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 120,
+          "half": 2,
+          "opening": "judge00570",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 121,
+          "half": 1,
+          "opening": "judge00571",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 122,
+          "half": 2,
+          "opening": "judge00572",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 125,
+          "half": 1,
+          "opening": "judge00575",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 125,
+          "half": 2,
+          "opening": "judge00575",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 127,
+          "half": 2,
+          "opening": "judge00577",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 130,
+          "half": 2,
+          "opening": "judge00580",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 131,
+          "half": 1,
+          "opening": "judge00581",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 134,
+          "half": 2,
+          "opening": "judge00584",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 135,
+          "half": 1,
+          "opening": "judge00585",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 136,
+          "half": 1,
+          "opening": "judge00586",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 137,
+          "half": 1,
+          "opening": "judge00587",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 137,
+          "half": 2,
+          "opening": "judge00587",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 138,
+          "half": 1,
+          "opening": "judge00588",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 138,
+          "half": 2,
+          "opening": "judge00588",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 139,
+          "half": 1,
+          "opening": "judge00589",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 140,
+          "half": 1,
+          "opening": "judge00590",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 141,
+          "half": 1,
+          "opening": "judge00591",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 142,
+          "half": 2,
+          "opening": "judge00592",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 147,
+          "half": 2,
+          "opening": "judge00597",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 148,
+          "half": 2,
+          "opening": "judge00598",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 149,
+          "half": 1,
+          "opening": "judge00599",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 150,
+          "half": 2,
+          "opening": "judge00600",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 151,
+          "half": 2,
+          "opening": "judge00601",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 152,
+          "half": 1,
+          "opening": "judge00602",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 152,
+          "half": 2,
+          "opening": "judge00602",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 153,
+          "half": 2,
+          "opening": "judge00603",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 154,
+          "half": 2,
+          "opening": "judge00604",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 155,
+          "half": 1,
+          "opening": "judge00605",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 157,
+          "half": 2,
+          "opening": "judge00607",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 162,
+          "half": 1,
+          "opening": "judge00612",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 163,
+          "half": 1,
+          "opening": "judge00613",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 165,
+          "half": 2,
+          "opening": "judge00615",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 168,
+          "half": 1,
+          "opening": "judge00618",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 169,
+          "half": 2,
+          "opening": "judge00619",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 171,
+          "half": 1,
+          "opening": "judge00621",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 172,
+          "half": 2,
+          "opening": "judge00622",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 173,
+          "half": 1,
+          "opening": "judge00623",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 176,
+          "half": 1,
+          "opening": "judge00626",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 178,
+          "half": 1,
+          "opening": "judge00628",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 182,
+          "half": 1,
+          "opening": "judge00632",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 184,
+          "half": 1,
+          "opening": "judge00634",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 186,
+          "half": 2,
+          "opening": "judge00636",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 187,
+          "half": 2,
+          "opening": "judge00637",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 188,
+          "half": 2,
+          "opening": "judge00638",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 192,
+          "half": 2,
+          "opening": "judge00642",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 194,
+          "half": 1,
+          "opening": "judge00644",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 195,
+          "half": 1,
+          "opening": "judge00645",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 195,
+          "half": 2,
+          "opening": "judge00645",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 196,
+          "half": 1,
+          "opening": "judge00646",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 196,
+          "half": 2,
+          "opening": "judge00646",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 198,
+          "half": 1,
+          "opening": "judge00648",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 199,
+          "half": 1,
+          "opening": "judge00649",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 200,
+          "half": 2,
+          "opening": "judge00650",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 204,
+          "half": 2,
+          "opening": "judge00654",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 207,
+          "half": 2,
+          "opening": "judge00657",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 208,
+          "half": 2,
+          "opening": "judge00658",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 210,
+          "half": 1,
+          "opening": "judge00660",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 210,
+          "half": 2,
+          "opening": "judge00660",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 213,
+          "half": 1,
+          "opening": "judge00663",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 213,
+          "half": 2,
+          "opening": "judge00663",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 214,
+          "half": 1,
+          "opening": "judge00664",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 217,
+          "half": 2,
+          "opening": "judge00667",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 221,
+          "half": 2,
+          "opening": "judge00671",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 224,
+          "half": 2,
+          "opening": "judge00674",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 227,
+          "half": 2,
+          "opening": "judge00677",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 231,
+          "half": 1,
+          "opening": "judge00681",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "judging/P5-1c-0/games.jsonl",
+      "sha256": "38b7028d34de90b891b1ff48fc950d8fa7a25336e856daaa250797bc3d7d6798",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 166,
+      "raw_wdl": [
+        52,
+        46,
+        68
+      ],
+      "old_terminations": {
+        "CHECKMATE": 120,
+        "THREEFOLD_REPETITION": 40,
+        "FIFTY_MOVES": 1,
+        "INSUFFICIENT_MATERIAL": 5
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 120,
+        "NOT_TERMINAL": 41,
+        "INSUFFICIENT_MATERIAL": 5
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 2,
+          "half": 1,
+          "opening": "judge00902",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 2,
+          "half": 2,
+          "opening": "judge00902",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 3,
+          "half": 2,
+          "opening": "judge00903",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 4,
+          "half": 1,
+          "opening": "judge00904",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 5,
+          "half": 2,
+          "opening": "judge00905",
+          "reason": "FIFTY_MOVES"
+        },
+        {
+          "pair": 7,
+          "half": 1,
+          "opening": "judge00907",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 8,
+          "half": 1,
+          "opening": "judge00908",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 11,
+          "half": 1,
+          "opening": "judge00911",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 16,
+          "half": 1,
+          "opening": "judge00916",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 19,
+          "half": 1,
+          "opening": "judge00919",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 1,
+          "opening": "judge00920",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 21,
+          "half": 1,
+          "opening": "judge00921",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 23,
+          "half": 2,
+          "opening": "judge00923",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 28,
+          "half": 1,
+          "opening": "judge00928",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 31,
+          "half": 1,
+          "opening": "judge00931",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 36,
+          "half": 1,
+          "opening": "judge00936",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 36,
+          "half": 2,
+          "opening": "judge00936",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 37,
+          "half": 2,
+          "opening": "judge00937",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 38,
+          "half": 1,
+          "opening": "judge00938",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 39,
+          "half": 1,
+          "opening": "judge00939",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 39,
+          "half": 2,
+          "opening": "judge00939",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 41,
+          "half": 2,
+          "opening": "judge00941",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 42,
+          "half": 2,
+          "opening": "judge00942",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 44,
+          "half": 2,
+          "opening": "judge00944",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 45,
+          "half": 1,
+          "opening": "judge00945",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 48,
+          "half": 2,
+          "opening": "judge00948",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 49,
+          "half": 2,
+          "opening": "judge00949",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 51,
+          "half": 1,
+          "opening": "judge00951",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 54,
+          "half": 2,
+          "opening": "judge00954",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 60,
+          "half": 2,
+          "opening": "judge00960",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 62,
+          "half": 1,
+          "opening": "judge00962",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 62,
+          "half": 2,
+          "opening": "judge00962",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 63,
+          "half": 2,
+          "opening": "judge00963",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 66,
+          "half": 1,
+          "opening": "judge00966",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 67,
+          "half": 1,
+          "opening": "judge00967",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 68,
+          "half": 2,
+          "opening": "judge00968",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 73,
+          "half": 1,
+          "opening": "judge00973",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 75,
+          "half": 1,
+          "opening": "judge00975",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 81,
+          "half": 1,
+          "opening": "judge00981",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 82,
+          "half": 1,
+          "opening": "judge00982",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 82,
+          "half": 2,
+          "opening": "judge00982",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "judging/P5-1c-1/games.jsonl",
+      "sha256": "40f5cb9a54034eb2d2d567d16a6ab71297ec3142be56c10ae0f0d0e186774d78",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 224,
+      "raw_wdl": [
+        82,
+        51,
+        91
+      ],
+      "old_terminations": {
+        "CHECKMATE": 173,
+        "THREEFOLD_REPETITION": 47,
+        "FIFTY_MOVES": 1,
+        "INSUFFICIENT_MATERIAL": 1,
+        "STALEMATE": 2
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 173,
+        "NOT_TERMINAL": 48,
+        "INSUFFICIENT_MATERIAL": 1,
+        "STALEMATE": 2
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 3,
+          "half": 1,
+          "opening": "judge01353",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 5,
+          "half": 2,
+          "opening": "judge01355",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 6,
+          "half": 2,
+          "opening": "judge01356",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 1,
+          "opening": "judge01357",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 2,
+          "opening": "judge01357",
+          "reason": "FIFTY_MOVES"
+        },
+        {
+          "pair": 8,
+          "half": 1,
+          "opening": "judge01358",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 8,
+          "half": 2,
+          "opening": "judge01358",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 12,
+          "half": 2,
+          "opening": "judge01362",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 2,
+          "opening": "judge01365",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 16,
+          "half": 1,
+          "opening": "judge01366",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 26,
+          "half": 1,
+          "opening": "judge01376",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 28,
+          "half": 1,
+          "opening": "judge01378",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 29,
+          "half": 2,
+          "opening": "judge01379",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 31,
+          "half": 1,
+          "opening": "judge01381",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 31,
+          "half": 2,
+          "opening": "judge01381",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 32,
+          "half": 1,
+          "opening": "judge01382",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 34,
+          "half": 1,
+          "opening": "judge01384",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 37,
+          "half": 2,
+          "opening": "judge01387",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 40,
+          "half": 1,
+          "opening": "judge01390",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 40,
+          "half": 2,
+          "opening": "judge01390",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 50,
+          "half": 1,
+          "opening": "judge01400",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 53,
+          "half": 1,
+          "opening": "judge01403",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 55,
+          "half": 2,
+          "opening": "judge01405",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 59,
+          "half": 1,
+          "opening": "judge01409",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 63,
+          "half": 1,
+          "opening": "judge01413",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 66,
+          "half": 2,
+          "opening": "judge01416",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 67,
+          "half": 1,
+          "opening": "judge01417",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 69,
+          "half": 1,
+          "opening": "judge01419",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 70,
+          "half": 1,
+          "opening": "judge01420",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 71,
+          "half": 2,
+          "opening": "judge01421",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 74,
+          "half": 1,
+          "opening": "judge01424",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 75,
+          "half": 2,
+          "opening": "judge01425",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 77,
+          "half": 2,
+          "opening": "judge01427",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 78,
+          "half": 1,
+          "opening": "judge01428",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 79,
+          "half": 1,
+          "opening": "judge01429",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 79,
+          "half": 2,
+          "opening": "judge01429",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 81,
+          "half": 1,
+          "opening": "judge01431",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 81,
+          "half": 2,
+          "opening": "judge01431",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 82,
+          "half": 1,
+          "opening": "judge01432",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 86,
+          "half": 2,
+          "opening": "judge01436",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 87,
+          "half": 2,
+          "opening": "judge01437",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 89,
+          "half": 1,
+          "opening": "judge01439",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 96,
+          "half": 1,
+          "opening": "judge01446",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 97,
+          "half": 1,
+          "opening": "judge01447",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 97,
+          "half": 2,
+          "opening": "judge01447",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 98,
+          "half": 1,
+          "opening": "judge01448",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 101,
+          "half": 2,
+          "opening": "judge01451",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 102,
+          "half": 2,
+          "opening": "judge01452",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "judging/P5-2a/games.jsonl",
+      "sha256": "b7072e8ebc377f7d360f69361b33f72897f786311f3a505674adec89ca05e531",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 462,
+      "raw_wdl": [
+        194,
+        121,
+        147
+      ],
+      "old_terminations": {
+        "CHECKMATE": 341,
+        "THREEFOLD_REPETITION": 115,
+        "FIFTY_MOVES": 1,
+        "INSUFFICIENT_MATERIAL": 5
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 341,
+        "NOT_TERMINAL": 116,
+        "INSUFFICIENT_MATERIAL": 5
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 2,
+          "half": 1,
+          "opening": "judge01802",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 2,
+          "half": 2,
+          "opening": "judge01802",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 4,
+          "half": 2,
+          "opening": "judge01804",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 5,
+          "half": 1,
+          "opening": "judge01805",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 5,
+          "half": 2,
+          "opening": "judge01805",
+          "reason": "FIFTY_MOVES"
+        },
+        {
+          "pair": 6,
+          "half": 1,
+          "opening": "judge01806",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 10,
+          "half": 1,
+          "opening": "judge01810",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 12,
+          "half": 2,
+          "opening": "judge01812",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 14,
+          "half": 1,
+          "opening": "judge01814",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 2,
+          "opening": "judge01820",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 27,
+          "half": 1,
+          "opening": "judge01827",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 27,
+          "half": 2,
+          "opening": "judge01827",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 29,
+          "half": 2,
+          "opening": "judge01829",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 32,
+          "half": 2,
+          "opening": "judge01832",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 33,
+          "half": 1,
+          "opening": "judge01833",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 35,
+          "half": 1,
+          "opening": "judge01835",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 35,
+          "half": 2,
+          "opening": "judge01835",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 37,
+          "half": 2,
+          "opening": "judge01837",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 39,
+          "half": 1,
+          "opening": "judge01839",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 40,
+          "half": 2,
+          "opening": "judge01840",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 41,
+          "half": 2,
+          "opening": "judge01841",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 44,
+          "half": 1,
+          "opening": "judge01844",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 46,
+          "half": 2,
+          "opening": "judge01846",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 47,
+          "half": 1,
+          "opening": "judge01847",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 48,
+          "half": 1,
+          "opening": "judge01848",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 53,
+          "half": 2,
+          "opening": "judge01853",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 57,
+          "half": 1,
+          "opening": "judge01857",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 57,
+          "half": 2,
+          "opening": "judge01857",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 58,
+          "half": 2,
+          "opening": "judge01858",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 60,
+          "half": 1,
+          "opening": "judge01860",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 67,
+          "half": 1,
+          "opening": "judge01867",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 74,
+          "half": 1,
+          "opening": "judge01874",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 75,
+          "half": 1,
+          "opening": "judge01875",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 79,
+          "half": 1,
+          "opening": "judge01879",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 83,
+          "half": 1,
+          "opening": "judge01883",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 86,
+          "half": 1,
+          "opening": "judge01886",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 88,
+          "half": 2,
+          "opening": "judge01888",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 89,
+          "half": 2,
+          "opening": "judge01889",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 91,
+          "half": 2,
+          "opening": "judge01891",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 94,
+          "half": 2,
+          "opening": "judge01894",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 95,
+          "half": 1,
+          "opening": "judge01895",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 96,
+          "half": 2,
+          "opening": "judge01896",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 100,
+          "half": 2,
+          "opening": "judge01900",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 102,
+          "half": 2,
+          "opening": "judge01902",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 103,
+          "half": 1,
+          "opening": "judge01903",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 105,
+          "half": 1,
+          "opening": "judge01905",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 109,
+          "half": 1,
+          "opening": "judge01909",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 111,
+          "half": 2,
+          "opening": "judge01911",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 112,
+          "half": 2,
+          "opening": "judge01912",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 114,
+          "half": 1,
+          "opening": "judge01914",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 115,
+          "half": 2,
+          "opening": "judge01915",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 117,
+          "half": 1,
+          "opening": "judge01917",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 121,
+          "half": 2,
+          "opening": "judge01921",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 122,
+          "half": 1,
+          "opening": "judge01922",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 123,
+          "half": 2,
+          "opening": "judge01923",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 124,
+          "half": 1,
+          "opening": "judge01924",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 126,
+          "half": 1,
+          "opening": "judge01926",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 128,
+          "half": 2,
+          "opening": "judge01928",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 130,
+          "half": 2,
+          "opening": "judge01930",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 133,
+          "half": 1,
+          "opening": "judge01933",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 138,
+          "half": 2,
+          "opening": "judge01938",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 139,
+          "half": 2,
+          "opening": "judge01939",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 141,
+          "half": 2,
+          "opening": "judge01941",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 142,
+          "half": 2,
+          "opening": "judge01942",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 143,
+          "half": 2,
+          "opening": "judge01943",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 144,
+          "half": 1,
+          "opening": "judge01944",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 147,
+          "half": 2,
+          "opening": "judge01947",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 149,
+          "half": 1,
+          "opening": "judge01949",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 149,
+          "half": 2,
+          "opening": "judge01949",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 151,
+          "half": 1,
+          "opening": "judge01951",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 153,
+          "half": 2,
+          "opening": "judge01953",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 156,
+          "half": 2,
+          "opening": "judge01956",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 157,
+          "half": 2,
+          "opening": "judge01957",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 158,
+          "half": 2,
+          "opening": "judge01958",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 159,
+          "half": 2,
+          "opening": "judge01959",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 160,
+          "half": 2,
+          "opening": "judge01960",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 161,
+          "half": 2,
+          "opening": "judge01961",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 162,
+          "half": 2,
+          "opening": "judge01962",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 164,
+          "half": 1,
+          "opening": "judge01964",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 166,
+          "half": 2,
+          "opening": "judge01966",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 168,
+          "half": 2,
+          "opening": "judge01968",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 169,
+          "half": 2,
+          "opening": "judge01969",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 171,
+          "half": 1,
+          "opening": "judge01971",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 172,
+          "half": 2,
+          "opening": "judge01972",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 175,
+          "half": 1,
+          "opening": "judge01975",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 176,
+          "half": 1,
+          "opening": "judge01976",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 176,
+          "half": 2,
+          "opening": "judge01976",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 179,
+          "half": 2,
+          "opening": "judge01979",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 180,
+          "half": 1,
+          "opening": "judge01980",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 182,
+          "half": 2,
+          "opening": "judge01982",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 184,
+          "half": 2,
+          "opening": "judge01984",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 185,
+          "half": 2,
+          "opening": "judge01985",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 186,
+          "half": 1,
+          "opening": "judge01986",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 188,
+          "half": 2,
+          "opening": "judge01988",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 190,
+          "half": 1,
+          "opening": "judge01990",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 191,
+          "half": 2,
+          "opening": "judge01991",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 193,
+          "half": 1,
+          "opening": "judge01993",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 194,
+          "half": 2,
+          "opening": "judge01994",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 196,
+          "half": 2,
+          "opening": "judge01996",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 197,
+          "half": 2,
+          "opening": "judge01997",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 198,
+          "half": 1,
+          "opening": "judge01998",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 199,
+          "half": 2,
+          "opening": "judge01999",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 200,
+          "half": 1,
+          "opening": "judge02000",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 202,
+          "half": 2,
+          "opening": "judge02002",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 204,
+          "half": 1,
+          "opening": "judge02004",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 209,
+          "half": 2,
+          "opening": "judge02009",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 210,
+          "half": 2,
+          "opening": "judge02010",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 217,
+          "half": 1,
+          "opening": "judge02017",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 218,
+          "half": 1,
+          "opening": "judge02018",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 218,
+          "half": 2,
+          "opening": "judge02018",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 221,
+          "half": 1,
+          "opening": "judge02021",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 223,
+          "half": 2,
+          "opening": "judge02023",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 226,
+          "half": 2,
+          "opening": "judge02026",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 227,
+          "half": 2,
+          "opening": "judge02027",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 229,
+          "half": 1,
+          "opening": "judge02029",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 230,
+          "half": 2,
+          "opening": "judge02030",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "judging/P5-2b/games.jsonl",
+      "sha256": "2a1c15ee10516fe5e0c9a0c4a61b3f01b14637530d6bf2107cc710868d35a121",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 250,
+      "raw_wdl": [
+        89,
+        69,
+        92
+      ],
+      "old_terminations": {
+        "CHECKMATE": 181,
+        "THREEFOLD_REPETITION": 68,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 181,
+        "NOT_TERMINAL": 68,
+        "INSUFFICIENT_MATERIAL": 1
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 4,
+          "half": 1,
+          "opening": "judge02254",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 5,
+          "half": 1,
+          "opening": "judge02255",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 6,
+          "half": 2,
+          "opening": "judge02256",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 2,
+          "opening": "judge02257",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 17,
+          "half": 1,
+          "opening": "judge02267",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 19,
+          "half": 2,
+          "opening": "judge02269",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 1,
+          "opening": "judge02270",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 22,
+          "half": 1,
+          "opening": "judge02272",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 22,
+          "half": 2,
+          "opening": "judge02272",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 32,
+          "half": 1,
+          "opening": "judge02282",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 35,
+          "half": 1,
+          "opening": "judge02285",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 35,
+          "half": 2,
+          "opening": "judge02285",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 36,
+          "half": 1,
+          "opening": "judge02286",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 36,
+          "half": 2,
+          "opening": "judge02286",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 38,
+          "half": 1,
+          "opening": "judge02288",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 38,
+          "half": 2,
+          "opening": "judge02288",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 39,
+          "half": 1,
+          "opening": "judge02289",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 41,
+          "half": 1,
+          "opening": "judge02291",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 41,
+          "half": 2,
+          "opening": "judge02291",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 43,
+          "half": 1,
+          "opening": "judge02293",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 43,
+          "half": 2,
+          "opening": "judge02293",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 45,
+          "half": 2,
+          "opening": "judge02295",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 46,
+          "half": 1,
+          "opening": "judge02296",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 47,
+          "half": 1,
+          "opening": "judge02297",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 49,
+          "half": 2,
+          "opening": "judge02299",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 52,
+          "half": 1,
+          "opening": "judge02302",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 53,
+          "half": 2,
+          "opening": "judge02303",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 55,
+          "half": 1,
+          "opening": "judge02305",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 55,
+          "half": 2,
+          "opening": "judge02305",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 56,
+          "half": 1,
+          "opening": "judge02306",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 57,
+          "half": 2,
+          "opening": "judge02307",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 59,
+          "half": 1,
+          "opening": "judge02309",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 59,
+          "half": 2,
+          "opening": "judge02309",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 60,
+          "half": 2,
+          "opening": "judge02310",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 62,
+          "half": 1,
+          "opening": "judge02312",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 65,
+          "half": 1,
+          "opening": "judge02315",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 69,
+          "half": 1,
+          "opening": "judge02319",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 69,
+          "half": 2,
+          "opening": "judge02319",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 75,
+          "half": 1,
+          "opening": "judge02325",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 76,
+          "half": 2,
+          "opening": "judge02326",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 79,
+          "half": 1,
+          "opening": "judge02329",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 81,
+          "half": 1,
+          "opening": "judge02331",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 81,
+          "half": 2,
+          "opening": "judge02331",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 82,
+          "half": 1,
+          "opening": "judge02332",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 82,
+          "half": 2,
+          "opening": "judge02332",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 85,
+          "half": 1,
+          "opening": "judge02335",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 86,
+          "half": 2,
+          "opening": "judge02336",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 88,
+          "half": 1,
+          "opening": "judge02338",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 89,
+          "half": 2,
+          "opening": "judge02339",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 90,
+          "half": 2,
+          "opening": "judge02340",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 91,
+          "half": 2,
+          "opening": "judge02341",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 92,
+          "half": 2,
+          "opening": "judge02342",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 93,
+          "half": 1,
+          "opening": "judge02343",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 95,
+          "half": 2,
+          "opening": "judge02345",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 100,
+          "half": 1,
+          "opening": "judge02350",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 104,
+          "half": 1,
+          "opening": "judge02354",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 106,
+          "half": 1,
+          "opening": "judge02356",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 107,
+          "half": 1,
+          "opening": "judge02357",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 107,
+          "half": 2,
+          "opening": "judge02357",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 108,
+          "half": 1,
+          "opening": "judge02358",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 112,
+          "half": 2,
+          "opening": "judge02362",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 115,
+          "half": 1,
+          "opening": "judge02365",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 116,
+          "half": 1,
+          "opening": "judge02366",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 120,
+          "half": 1,
+          "opening": "judge02370",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 120,
+          "half": 2,
+          "opening": "judge02370",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 123,
+          "half": 1,
+          "opening": "judge02373",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 123,
+          "half": 2,
+          "opening": "judge02373",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 125,
+          "half": 2,
+          "opening": "judge02375",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/615bea3/sf3-depth-2/games.jsonl.gz",
+      "sha256": "7b208d68245ff7f9d89e30e7977b8b042f72f94ecfef9cebee3879ecf8b56d57",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        37,
+        6,
+        7
+      ],
+      "old_terminations": {
+        "CHECKMATE": 44,
+        "THREEFOLD_REPETITION": 6
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 44,
+        "NOT_TERMINAL": 6
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 6,
+          "half": 2,
+          "opening": "train00156",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 1,
+          "opening": "train00159",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 11,
+          "half": 2,
+          "opening": "train00161",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 2,
+          "opening": "train00165",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 1,
+          "opening": "train00170",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 21,
+          "half": 2,
+          "opening": "train00171",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/615bea3/sf3-depth-3/games.jsonl.gz",
+      "sha256": "9d7639bf03700e5d5da94bcd01219a795470b83c42881477f36b000ab07a0540",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        14,
+        10,
+        26
+      ],
+      "old_terminations": {
+        "CHECKMATE": 40,
+        "INSUFFICIENT_MATERIAL": 1,
+        "THREEFOLD_REPETITION": 9
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 40,
+        "INSUFFICIENT_MATERIAL": 1,
+        "NOT_TERMINAL": 9
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 6,
+          "half": 2,
+          "opening": "train00206",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 8,
+          "half": 2,
+          "opening": "train00208",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 1,
+          "opening": "train00209",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 11,
+          "half": 1,
+          "opening": "train00211",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 12,
+          "half": 2,
+          "opening": "train00212",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 1,
+          "opening": "train00215",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 2,
+          "opening": "train00215",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 19,
+          "half": 1,
+          "opening": "train00219",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 23,
+          "half": 1,
+          "opening": "train00223",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/615bea3/sf3-depth-4/games.jsonl.gz",
+      "sha256": "f6ff7cc6f23f4e6dcd5d4cd9c4e09dbc65a0f37279def0d0f45dcd610bb2bce0",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        9,
+        18,
+        23
+      ],
+      "old_terminations": {
+        "INSUFFICIENT_MATERIAL": 2,
+        "THREEFOLD_REPETITION": 16,
+        "CHECKMATE": 32
+      },
+      "current_terminal_counts": {
+        "INSUFFICIENT_MATERIAL": 2,
+        "NOT_TERMINAL": 16,
+        "CHECKMATE": 32
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 1,
+          "half": 2,
+          "opening": "train00251",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 3,
+          "half": 2,
+          "opening": "train00253",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 4,
+          "half": 1,
+          "opening": "train00254",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 4,
+          "half": 2,
+          "opening": "train00254",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 5,
+          "half": 1,
+          "opening": "train00255",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 5,
+          "half": 2,
+          "opening": "train00255",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 1,
+          "opening": "train00257",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 8,
+          "half": 1,
+          "opening": "train00258",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 1,
+          "opening": "train00259",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 2,
+          "opening": "train00259",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 13,
+          "half": 2,
+          "opening": "train00263",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 15,
+          "half": 1,
+          "opening": "train00265",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 18,
+          "half": 2,
+          "opening": "train00268",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 19,
+          "half": 2,
+          "opening": "train00269",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 21,
+          "half": 2,
+          "opening": "train00271",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 22,
+          "half": 1,
+          "opening": "train00272",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/615bea3/sf3-depth-5/games.jsonl.gz",
+      "sha256": "483b0fca9622d1a60d9a2beeecb1a7a4bf4d326e28020faed46fcd8d31ae821a",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        5,
+        8,
+        37
+      ],
+      "old_terminations": {
+        "CHECKMATE": 42,
+        "THREEFOLD_REPETITION": 7,
+        "FIFTY_MOVES": 1
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 42,
+        "NOT_TERMINAL": 8
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 2,
+          "half": 1,
+          "opening": "train00302",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 3,
+          "half": 2,
+          "opening": "train00303",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 8,
+          "half": 1,
+          "opening": "train00308",
+          "reason": "FIFTY_MOVES"
+        },
+        {
+          "pair": 13,
+          "half": 1,
+          "opening": "train00313",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 14,
+          "half": 1,
+          "opening": "train00314",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 16,
+          "half": 1,
+          "opening": "train00316",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 1,
+          "opening": "train00320",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 21,
+          "half": 1,
+          "opening": "train00321",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/615bea3/sf3-depth-6/games.jsonl.gz",
+      "sha256": "38b565496988a46a3b3819fa909b3d772c700ef64b81ad3946c344c999e63dc9",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        0,
+        7,
+        43
+      ],
+      "old_terminations": {
+        "CHECKMATE": 43,
+        "THREEFOLD_REPETITION": 6,
+        "FIFTY_MOVES": 1
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 43,
+        "NOT_TERMINAL": 7
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 3,
+          "half": 1,
+          "opening": "train00353",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 1,
+          "opening": "train00359",
+          "reason": "FIFTY_MOVES"
+        },
+        {
+          "pair": 11,
+          "half": 2,
+          "opening": "train00361",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 13,
+          "half": 1,
+          "opening": "train00363",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 16,
+          "half": 1,
+          "opening": "train00366",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 22,
+          "half": 1,
+          "opening": "train00372",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 25,
+          "half": 2,
+          "opening": "train00375",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/e32cc65/sf3-depth-2/games.jsonl.gz",
+      "sha256": "54bdb0eae65f7f4ae86ff47f32c508ced674c772d7f04ef0cdc15022342d6f0b",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        31,
+        11,
+        8
+      ],
+      "old_terminations": {
+        "CHECKMATE": 39,
+        "THREEFOLD_REPETITION": 11
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 39,
+        "NOT_TERMINAL": 11
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 1,
+          "half": 2,
+          "opening": "train00151",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 4,
+          "half": 1,
+          "opening": "train00154",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 5,
+          "half": 2,
+          "opening": "train00155",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 6,
+          "half": 2,
+          "opening": "train00156",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 2,
+          "opening": "train00159",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 12,
+          "half": 1,
+          "opening": "train00162",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 17,
+          "half": 1,
+          "opening": "train00167",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 1,
+          "opening": "train00170",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 21,
+          "half": 2,
+          "opening": "train00171",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 24,
+          "half": 1,
+          "opening": "train00174",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 24,
+          "half": 2,
+          "opening": "train00174",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/e32cc65/sf3-depth-3/games.jsonl.gz",
+      "sha256": "c327a1598eabe8299de9b9f74304acf2cee300c9b3858d30b5f0ffe9b31ef36e",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        18,
+        11,
+        21
+      ],
+      "old_terminations": {
+        "CHECKMATE": 39,
+        "THREEFOLD_REPETITION": 10,
+        "FIFTY_MOVES": 1
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 39,
+        "NOT_TERMINAL": 11
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 1,
+          "half": 2,
+          "opening": "train00201",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 2,
+          "half": 1,
+          "opening": "train00202",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 2,
+          "half": 2,
+          "opening": "train00202",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 4,
+          "half": 1,
+          "opening": "train00204",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 6,
+          "half": 1,
+          "opening": "train00206",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 2,
+          "opening": "train00207",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 1,
+          "opening": "train00209",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 10,
+          "half": 1,
+          "opening": "train00210",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 14,
+          "half": 2,
+          "opening": "train00214",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 2,
+          "opening": "train00220",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 23,
+          "half": 2,
+          "opening": "train00223",
+          "reason": "FIFTY_MOVES"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/e32cc65/sf3-depth-4/games.jsonl.gz",
+      "sha256": "984d666325415acf3bd4949a7568c733a84364791c0fcc10acf32bcfc8986f2e",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        5,
+        12,
+        33
+      ],
+      "old_terminations": {
+        "THREEFOLD_REPETITION": 12,
+        "CHECKMATE": 38
+      },
+      "current_terminal_counts": {
+        "NOT_TERMINAL": 12,
+        "CHECKMATE": 38
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 1,
+          "half": 1,
+          "opening": "train00251",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 1,
+          "half": 2,
+          "opening": "train00251",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 6,
+          "half": 2,
+          "opening": "train00256",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 1,
+          "opening": "train00257",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 7,
+          "half": 2,
+          "opening": "train00257",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 10,
+          "half": 1,
+          "opening": "train00260",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 10,
+          "half": 2,
+          "opening": "train00260",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 13,
+          "half": 2,
+          "opening": "train00263",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 16,
+          "half": 1,
+          "opening": "train00266",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 20,
+          "half": 1,
+          "opening": "train00270",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 21,
+          "half": 2,
+          "opening": "train00271",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 23,
+          "half": 1,
+          "opening": "train00273",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/e32cc65/sf3-depth-5/games.jsonl.gz",
+      "sha256": "8c39e38766835062a23403dd97a86cc66bc92872eab1f970ff7d7a8f6bd9cca8",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        3,
+        7,
+        40
+      ],
+      "old_terminations": {
+        "THREEFOLD_REPETITION": 7,
+        "CHECKMATE": 43
+      },
+      "current_terminal_counts": {
+        "NOT_TERMINAL": 7,
+        "CHECKMATE": 43
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 1,
+          "half": 1,
+          "opening": "train00301",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 1,
+          "half": 2,
+          "opening": "train00301",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 11,
+          "half": 2,
+          "opening": "train00311",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 13,
+          "half": 1,
+          "opening": "train00313",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 13,
+          "half": 2,
+          "opening": "train00313",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 23,
+          "half": 1,
+          "opening": "train00323",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 25,
+          "half": 1,
+          "opening": "train00325",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    },
+    {
+      "path": "ladder/e32cc65/sf3-depth-6/games.jsonl.gz",
+      "sha256": "02cdfd37d704af77d4d06118ad25fe2f9fdd73e10b13247c855cec602fd18936",
+      "draw_rule": "legacy.claimable-draw.v0",
+      "label": "old draw rule",
+      "games": 50,
+      "raw_wdl": [
+        0,
+        3,
+        47
+      ],
+      "old_terminations": {
+        "CHECKMATE": 47,
+        "THREEFOLD_REPETITION": 3
+      },
+      "current_terminal_counts": {
+        "CHECKMATE": 47,
+        "NOT_TERMINAL": 3
+      },
+      "prospective_only_draws": [
+        {
+          "pair": 7,
+          "half": 2,
+          "opening": "train00357",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 9,
+          "half": 1,
+          "opening": "train00359",
+          "reason": "THREEFOLD_REPETITION"
+        },
+        {
+          "pair": 25,
+          "half": 2,
+          "opening": "train00375",
+          "reason": "THREEFOLD_REPETITION"
+        }
+      ],
+      "usable_for_new_rule_strength": false
+    }
+  ],
+  "games": 2790,
+  "prospective_only_draws": 619,
+  "new_rule_wdl": null,
+  "limitation": "No continuations were played. This is not a new-rule score or a prediction of outcomes."
+}

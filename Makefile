@@ -3,8 +3,9 @@ PYTHON ?= python3
 AUDIT_ARGS ?=
 MATRIX_ARGS ?=
 AUDIT_OUT ?= bench/out
+PUBLIC_OUT ?= bench/evidence/public-checks-replay
 
-.PHONY: all build test test_invariants audit-export audit-matrix audit-verify clean
+.PHONY: all build test test_invariants audit-export audit-matrix audit-verify public-checks clean
 
 all: build
 
@@ -32,6 +33,9 @@ audit-matrix: build
 
 audit-verify:
 	$(PYTHON) bench/verify_audit.py --summary $(AUDIT_OUT)/summary.json
+
+public-checks: build
+	$(PYTHON) bench/public_checks.py --output $(PUBLIC_OUT)
 
 clean:
 	$(DUNE) clean

@@ -7,7 +7,6 @@ the pinned engine/configuration; wall time and movetime searches are not.
 
 from __future__ import annotations
 
-from draw_rule import actual_outcome, POLICY
 import argparse
 import csv
 import datetime as dt
@@ -27,6 +26,7 @@ import subprocess
 import sys
 import time
 from typing import Any
+from draw_rules import CURRENT, DESCRIPTION, adjudicate
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_COMMIT = "632765e29492f369711d1329c5af9153d4270dbe"
@@ -118,7 +118,7 @@ def read_epd(path: Path, minimum: int, maximum: int | None = None) -> list[dict[
         ident = operations.get("id")
         if not isinstance(ident, str) or not ident or ident in ids:
             raise AuditError(f"{relative_name(path)}:{number}: missing or duplicate id")
-        if not board.is_valid() or actual_outcome(board) is not None:
+        if not board.is_valid() or board.is_game_over(claim_draw=True):
             raise AuditError(f"{relative_name(path)}:{number}: invalid or terminal fixture")
         fen = board.fen(en_passant="fen")
         # Clocks do not turn an otherwise identical opening into a new sample.
@@ -478,7 +478,7 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
             requested["stockfish"] = configure(opponent, args, skua=False, cuts=False)
             names = {"skua": skua.id.get("name", "skua-v1.0"), "stockfish": opponent.id.get("name", "Stockfish")}
             for ply in range(args.max_plies):
-                outcome = actual_outcome(board)
+                outcome = adjudicate(board)
                 if outcome is not None:
                     break
                 is_skua = board.turn == skua_white
@@ -500,7 +500,7 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
                                       "elapsed_ms": measured["elapsed_ms"], "engine_time_ms": measured["engine_time_ms"]})
                 board.push(response.move)
                 played += 1
-            outcome = actual_outcome(board)
+            outcome = adjudicate(board)
             if outcome is not None:
                 status = "COMPLETE"
                 result_text = outcome.result()
@@ -533,7 +533,7 @@ def one_game(args: argparse.Namespace, opening: dict[str, Any], pair_id: int,
                          "SetUp": "1", "FEN": opening["fen"],
                          "RunLabel": args.run_label, "BudgetKind": args.budget,
                          "BudgetValue": str(budget(args)["value"]), "HashMB": str(args.hash_mb),
-                         "Threads": str(args.threads)})
+                         "Threads": str(args.threads), "DrawRule": CURRENT})
     pgn = str(game.accept(chess.pgn.StringExporter(headers=True, variations=False, comments=True)))
     validate_game_pgn(pgn, opening["fen"], board, played, result_text)
     if option_writer is not None:
@@ -588,7 +588,8 @@ def stockfish_match(args: argparse.Namespace, openings: list[dict[str, Any]], pa
         stats.update({"status": "PARTIAL" if stats["noncomplete_games"] or stats["attempted_games"] < 2 * len(openings) else "MEASURED",
                       "planned_pairs": len(openings), "scheduled_games": len(openings) * 2,
                       "population": "Only complete paired-color games from this exact fixed opening corpus",
-                      "draw_policy": POLICY,
+                      "draw_policy": DESCRIPTION,
+                      "draw_rule_version": CURRENT,
                       "censor_policy": "Ply caps, timeouts and engine errors retain distinct statuses without W/D/L. Both games of an incomplete pair are excluded from rates. Per-game failures do not cancel later scheduled games.",
                       "budget": budget(match_args),
                       "skua_options": {"Hash": args.hash_mb, "Threads": args.threads, **{name: True for name in CUT_OPTIONS}},
@@ -660,6 +661,7 @@ def machine_metadata(args: argparse.Namespace) -> dict[str, Any]:
     if args.replace_output:
         requested.append("--replace-output")
     return {"base_commit": BASE_COMMIT, "git_commit": command_output(["git", "rev-parse", "HEAD"]),
+            "draw_rule_version": CURRENT,
             "source_tree": command_output(["git", "rev-parse", "HEAD^{tree}"]),
             "run_label": args.run_label,
             "recovery_provenance": {"prior_exports_unavailable": args.prior_exports_unavailable,

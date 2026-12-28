@@ -1,0 +1,43 @@
+Latest integrated tools:
+https://github.com/gabe-maxxing/skua/tree/night/2026-12-26
+
+Latest BENCHMARKS.md:
+https://github.com/gabe-maxxing/skua/blob/night/2026-12-26/BENCHMARKS.md
+
+Final integration checks: 95 tool tests + 20 UCI tests passed; measured engine binary unchanged.
+
+Skua — corrected draw rule and public checks
+
+Code (immutable published commit):
+https://github.com/gabe-maxxing/skua/tree/0de426c5a6627f74e8de2caa4df7496bbec3c0d6
+
+BENCHMARKS.md:
+https://github.com/gabe-maxxing/skua/blob/0de426c5a6627f74e8de2caa4df7496bbec3c0d6/BENCHMARKS.md
+
+Measured summary.json:
+https://raw.githubusercontent.com/gabe-maxxing/skua/0de426c5a6627f74e8de2caa4df7496bbec3c0d6/bench/evidence/public-checks-v1/summary.json
+
+Raw speed.csv:
+https://raw.githubusercontent.com/gabe-maxxing/skua/0de426c5a6627f74e8de2caa4df7496bbec3c0d6/bench/evidence/public-checks-v1/speed.csv
+
+Raw heap.csv:
+https://raw.githubusercontent.com/gabe-maxxing/skua/0de426c5a6627f74e8de2caa4df7496bbec3c0d6/bench/evidence/public-checks-v1/heap.csv
+
+Raw determinism.csv:
+https://raw.githubusercontent.com/gabe-maxxing/skua/0de426c5a6627f74e8de2caa4df7496bbec3c0d6/bench/evidence/public-checks-v1/determinism.csv
+
+Complete test log:
+https://github.com/gabe-maxxing/skua/blob/0de426c5a6627f74e8de2caa4df7496bbec3c0d6/bench/evidence/draw-rule-v1/make-test-final.txt
+
+Historical draw-rule audit (not corrected W/D/L):
+https://github.com/gabe-maxxing/skua/blob/0de426c5a6627f74e8de2caa4df7496bbec3c0d6/bench/evidence/draw-rule-v1/old-results.json
+
+Measured source, exact same tree as local 2619659:
+https://github.com/gabe-maxxing/skua/tree/91acd46e8a338b711dc21e66c7a941affbcc5911
+
+Status: real non-match measurements; corrected-rule public strength matches BLOCKED, no new W/D/L.
+Review PR (not merged):
+https://github.com/gabe-maxxing/skua/pull/5
+
+Published branch:
+https://github.com/gabe-maxxing/skua/tree/tools/draw-rule-public-checks-5283c7f
