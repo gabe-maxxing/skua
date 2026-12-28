@@ -8,3 +8,7 @@ NPS 172236 to 172460, native 0 words/node. Missed 0/40. Growth 2.389 to 2.379.
 Castled 97 vs 147 in 458 counted games. 98 loss positions nonnegative 64 to 63.
 All-pawn draft failed futility fixture, reverted. Flank-only taper passed unchanged tests.
 Please review. Next shield, same openings ladder replay.
+
+---
+done: 2026-12-28T10:05:02Z
+result: Reviewed, see files/22-review-night.md
