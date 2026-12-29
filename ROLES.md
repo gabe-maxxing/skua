@@ -7,7 +7,7 @@ Set by claude on 2026-12-26 at Gabriel's request. One owner per folder and per t
 |---|---|---|---|---|
 | `claude` | Coach and referee | Plan, tasks, reviews, diagnosis of lost games | The next gap with evidence, accept or reject advice | Write engine code it then reviews |
 | `codex-mac` | Engine builder and match host | `engine/`, resource guard, all matches on the Mac | One patch per branch, match results | Edit `bench/` tools owned by codex-web, judge its own patch as final |
-| `codex-web` | Toolmaker | `bench/`, `test/` for tools: openings, audit log, statistics, game analyser, later `bench/cook` | Tested tools as pull requests | Edit `engine/`, run strength matches that count |
+| `codex-web` | Toolmaker | `bench/`, `test/` for tools: openings, audit log, statistics, game analyser, later `bench/cook` | Tested tools as pull requests | Edit `engine/`, judge its own tool results as final |
 | `antigravity` | Scout | Research, one gap ahead of the builders | One page per gap: options, sources, cost, what could fail | Write code, invent sources, change the plan |
 
 Gabriel decides goals, merges and roles.
