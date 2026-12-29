@@ -1,0 +1,104 @@
+diff --git a/engine/search.ml b/engine/search.ml
+index a7e9fec..30d1235 100644
+--- a/engine/search.ml
++++ b/engine/search.ml
+@@ -192,11 +192,10 @@ let rec negamax s depth alpha beta ply allow_null pv_node =
+       let hit = Transposition.matches s.tt s.pos slot in
+       let tt_move = if hit then s.tt.move.(slot) else 0 in
+       let tt_score = if hit then Transposition.from_table s.tt.score.(slot) ply else 0 in
+-      (* Board hashes omit reversible history and the fifty-move counter. Use
+-         scores only immediately after an irreversible move and outside null
+-         subtrees; matching moves can still order legal moves everywhere. *)
+-      let tt_cut = hit && not pv_node && Transposition.score_context s.pos
+-        && s.tt.context.(slot) = 1 && s.tt.depth.(slot) >= depth
++      (* Move hints are independent of score eligibility. *)
++      let tt_cut = hit && not pv_node && s.tt.depth.(slot) >= depth
++        && s.tt.context.(slot) <> 0
++        && s.tt.context.(slot) = Transposition.score_context s.pos
+         && (s.tt.bound.(slot) = Transposition.exact
+             || (s.tt.bound.(slot) = Transposition.lower && tt_score >= beta)
+             || (s.tt.bound.(slot) = Transposition.upper && tt_score <= alpha)) in
+diff --git a/engine/transposition.ml b/engine/transposition.ml
+index 986b8ba..902404f 100644
+--- a/engine/transposition.ml
++++ b/engine/transposition.ml
+@@ -55,7 +55,22 @@ let from_table score ply =
+   if score >= mate_threshold then score - ply
+   else if score <= -mate_threshold then score + ply else score
+ 
+-let score_context (p : Position.t) = p.half = 0 && p.null_floor = 0
++(* Context 0 never cuts. Starting at the current board, each reversible
++   move can be undone from its 12-bit source/destination pair. Require
++   unchanged castling rights and retain the original ep square. A nonzero
++   prefix encodes the clock by length. At most 7 + 4*12 bits, no extra slots. *)
++let score_context (p : Position.t) =
++  if p.null_floor <> 0 || p.half > 4 || p.half > p.ply then 0
++  else if p.half = 0 then 1
++  else
++    let first = (p.ply - p.half) * Position.undo_width in
++    if p.undo.(first + 4) <> p.castle then 0
++    else (
++      let key = ref (2 + p.undo.(first + 5)) in
++      for i = p.ply - p.half to p.ply - 1 do
++        key := (!key lsl 12) lor p.undo.(i * Position.undo_width)
++      done;
++      !key)
+ 
+ let store t p depth score bound move ply =
+   let i = index t p in
+@@ -66,7 +81,7 @@ let store t p depth score bound move ply =
+     t.score.(i) <- to_table score ply;
+     t.bound.(i) <- bound;
+     t.move.(i) <- move;
+-    t.context.(i) <- if score_context p then 1 else 0;
++    t.context.(i) <- score_context p;
+     t.age.(i) <- t.generation)
+ 
+ let hashfull t =
+diff --git a/test/test_search.ml b/test/test_search.ml
+index 0636767..d723e3e 100644
+--- a/test/test_search.ml
++++ b/test/test_search.ml
+@@ -217,6 +217,42 @@ let test_tt () =
+   let got, nodes, _ = probe p tt 2 (-S.infinity) S.infinity in
+   ensure (got <> 1234 && nodes > 1) "TT reused a score across repetition history"
+ 
++let () =
++  let cycle moves =
++    let p = P.of_fen P.start in
++    List.iter (fun m -> P.make p (P.parse_move p m)) moves;
++    p
++  in
++  let a = cycle ["g1f3"; "g8f6"; "f3g1"; "f6g8"] in
++  let b = cycle ["b1c3"; "b8c6"; "c3b1"; "c6b8"] in
++  let tt = T.create 1 in
++  ensure (P.fen a = P.fen b) "cycle fixture";
++  let check p q expected =
++    T.clear tt;
++    T.store tt p 8 1234 T.exact 0 0;
++    let score, nodes, _ = probe q tt 2 (-S.infinity) S.infinity in
++    if expected then ensure (score = 1234 && nodes = 1) "same short history missed"
++    else ensure (score <> 1234 && nodes > 1) "unsafe short history hit"
++  in
++  check a b false;
++  check a (P.of_fen (P.fen a)) false;
++  check a a true;
++  let short = cycle ["g1f3"] in
++  check short short true;
++  P.make a (P.parse_move a "g1f3");
++  check a a false;
++  let after fen m =
++    let p = P.of_fen fen in P.make p (P.parse_move p m); p
++  in
++  let ep = after "7k/8/8/3pP3/8/8/8/K7 w - d6 0 1" "a1b1" in
++  let plain = after "7k/8/8/3pP3/8/8/8/K7 w - - 0 1" "a1b1" in
++  ensure (P.fen ep = P.fen plain) "ep fixture";
++  check ep plain false;
++  let lost = after "4k3/8/8/8/8/8/8/4K2R w K - 0 1" "h1h2" in
++  let none = after "4k3/8/8/8/8/8/8/4K2R w - - 0 1" "h1h2" in
++  ensure (P.fen lost = P.fen none) "rights fixture";
++  check lost none false
++
+ let test_cuts () =
+   for bits = 1 to 7 do
+     let config : S.config = {
