@@ -1,0 +1,278 @@
+diff --git a/Makefile b/Makefile
+index 1afb801..f199419 100644
+--- a/Makefile
++++ b/Makefile
+@@ -18,7 +18,7 @@ test_invariants:
+ test: build
+ 	$(DUNE) runtest --profile release
+ 	$(PYTHON) -m unittest discover -s bench -p 'test_*.py'
+-	$(PYTHON) -m unittest discover -s test -p 'test_uci.py'
++	$(PYTHON) -m unittest discover -s test -p 'test_*.py'
+ 
+ audit-export:
+ 	$(DUNE) clean
+diff --git a/engine/dune b/engine/dune
+index dd6ef18..ebbb2b5 100644
+--- a/engine/dune
++++ b/engine/dune
+@@ -1,6 +1,6 @@
+ (library
+  (name engine)
+- (modules bitboard chess position evaluation exchange transposition search))
++ (modules bitboard chess position evaluation genome exchange transposition search))
+ 
+ (executable
+  (name cli)
+diff --git a/engine/evaluation.ml b/engine/evaluation.ml
+index e964be4..f76ee14 100644
+--- a/engine/evaluation.ml
++++ b/engine/evaluation.ml
+@@ -3,6 +3,9 @@
+    trained weights or opponent labels enter this module. *)
+ let values = [| 100; 320; 330; 500; 900; 0 |]
+ 
++let mobility_weight = ref 2
++let tempo = ref 10
++
+ let pst =
+   Array.init (6 * 64) (fun i ->
+       let kind = i / 64 and s = i mod 64 in
+@@ -57,7 +60,7 @@ let evaluate (p : Position.t) =
+       if kind > 0 && kind < 5 then phase := !phase + values.(kind);
+       let oriented = if piece < 6 then s else s lxor 56 in
+       let v = values.(kind) + pst.((kind lsl 6) + oriented)
+-              + (2 * mobility p s piece) in
++              + (!mobility_weight * mobility p s piece) in
+       if piece < 6 then score := !score + v else score := !score - v)
+   done;
+   (* In sparse endings the king should approach the center. Undo its middlegame
+@@ -71,4 +74,4 @@ let evaluate (p : Position.t) =
+       if side = 0 then score := !score + correction
+       else score := !score - correction
+     done);
+-  (if p.side = 0 then !score else - !score) + 10
++  (if p.side = 0 then !score else - !score) + !tempo
+diff --git a/engine/genome.ml b/engine/genome.ml
+new file mode 100644
+index 0000000..6a5a438
+--- /dev/null
++++ b/engine/genome.ml
+@@ -0,0 +1,47 @@
++(* File parsing and validation are confined to the idle UCI thread. *)
++let names = [| "pawn"; "knight"; "bishop"; "rook"; "queen"; "mobility"; "tempo" |]
++let defaults = [| 100; 320; 330; 500; 900; 2; 10 |]
++let weights = Array.copy defaults
++let version = "skua-genome 1"
++
++let default_text () =
++  let buf = Buffer.create 128 in
++  Printf.bprintf buf "%s\n" version;
++  Array.iteri (fun i name -> Printf.bprintf buf "%s\t%d\n" name defaults.(i)) names;
++  Buffer.contents buf
++
++let decimal text =
++  let n = String.length text in
++  let start = if n > 0 && text.[0] = '-' then 1 else 0 in
++  if n = start then invalid_arg "integer";
++  for i = start to n - 1 do
++    if text.[i] < '0' || text.[i] > '9' then invalid_arg "integer"
++  done;
++  match int_of_string_opt text with
++  | Some v when v >= -10000 && v <= 10000 -> v
++  | _ -> invalid_arg "integer range"
++
++let load path =
++  let bytes =
++    if path = "" || path = "<empty>" then default_text ()
++    else In_channel.with_open_bin path (fun ic ->
++      let n = In_channel.length ic in
++      if n > 65536L then invalid_arg "file too long";
++      match In_channel.really_input_string ic (Int64.to_int n) with
++      | Some data -> data | None -> invalid_arg "short read")
++  in
++  let lines = Array.of_list (String.split_on_char '\n' bytes) in
++  if lines.(0) <> version then invalid_arg "version";
++  let count = Array.length names in
++  let len = Array.length lines in
++  if len <> count + 1 && not (len = count + 2 && lines.(len-1) = "")
++  then invalid_arg "line count";
++  let parsed = Array.mapi (fun i name ->
++    match String.split_on_char '\t' lines.(i + 1) with
++    | [key; text] when key = name -> decimal text
++    | _ -> invalid_arg "name or order") names in
++  Array.blit parsed 0 weights 0 count;
++  Array.blit parsed 0 Evaluation.values 0 5;
++  Evaluation.mobility_weight := weights.(5);
++  Evaluation.tempo := weights.(6);
++  Printf.sprintf "info string genome %d %s" count (Digest.to_hex (Digest.string bytes))
+diff --git a/engine/skua.ml b/engine/skua.ml
+index a2af505..ef99f8d 100644
+--- a/engine/skua.ml
++++ b/engine/skua.ml
+@@ -18,7 +18,7 @@ let hash_mb = ref 16
+ let table = ref (Transposition.create !hash_mb)
+ let position = ref (Position.of_fen Position.start)
+ 
+-type job = { stop : bool Atomic.t; worker : Thread.t }
++type job = { finished : bool Atomic.t; stop : bool Atomic.t; worker : Thread.t }
+ let active : job option ref = ref None
+ 
+ let stop_job () =
+@@ -67,6 +67,7 @@ let begin_search depth nodes milliseconds infinite =
+                  "info string qnodes=%d tt_hits=%d nmp_cuts=%d lmr_searches=%d futility_skips=%d horizon_limits=%d aborted=%b"
+                  state.qnodes state.tt_hits state.nmp_cuts state.lmr_searches
+                  state.futility_skips state.horizon_limits state.aborted);
++         Atomic.set finished true;
+          send ("bestmove " ^ (if state.best_move = 0 then "0000"
+                               else Position.uci state.best_move))
+        with exn ->
+@@ -74,7 +75,7 @@ let begin_search depth nodes milliseconds infinite =
+          Atomic.set finished true;
+          exit 2);
+       Atomic.set finished true) () in
+-  active := Some { stop; worker };
++  active := Some { finished; stop; worker };
+   if milliseconds > 0 then (
+     let deadline = start +. (float_of_int milliseconds /. 1000.) in
+     ignore (Thread.create (fun () ->
+@@ -102,6 +103,18 @@ let set_option tokens =
+   match tokens with
+   | "name" :: rest ->
+       let name, value = split [] rest in
++      if String.lowercase_ascii name = "genomefile" then (
++        let error reason = send ("info string genome error " ^ reason); exit 2 in
++        (match !active with
++         | Some job when not (Atomic.get job.finished) -> error "busy"
++         | _ -> stop_job ());
++        try
++          let identity = Genome.load value in
++          Transposition.clear !table;
++          send identity
++        with Invalid_argument reason -> error reason
++           | Sys_error _ -> error "file")
++      else (
+       stop_job ();
+       (match String.lowercase_ascii name with
+        | "hash" ->
+@@ -112,7 +125,7 @@ let set_option tokens =
+        | "enablelmr" -> config.lmr <- boolean value; Transposition.clear !table
+        | "enablefutility" -> config.futility <- boolean value; Transposition.clear !table
+        | "clear hash" -> Transposition.clear !table
+-       | _ -> ())
++       | _ -> ()))
+   | _ -> invalid_arg "setoption requires name"
+ 
+ let set_position tokens =
+@@ -169,6 +182,7 @@ let identify () =
+   send (Printf.sprintf "option name EnableLMR type check default %b" config.lmr);
+   send (Printf.sprintf "option name EnableFutility type check default %b" config.futility);
+   send "option name Clear Hash type button";
++  send "option name GenomeFile type string default <empty>";
+   send "uciok"
+ 
+ let protocol () =
+@@ -195,7 +209,8 @@ let () =
+   let diagnostic_fen = ref Position.start and perft_depth = ref (-1)
+   and divide_depth = ref (-1) and legal_fen = ref "" in
+   Arg.parse
+-    [ ("--enable-nmp", Arg.Unit (fun () -> config.nmp <- true), "Enable experimental null-move pruning");
++    [ ("--genome-default", Arg.Unit (fun () -> print_string (Genome.default_text ()); exit 0), "Print built-in weights");
++      ("--enable-nmp", Arg.Unit (fun () -> config.nmp <- true), "Enable experimental null-move pruning");
+       ("--enable-lmr", Arg.Unit (fun () -> config.lmr <- true), "Enable experimental late-move reductions");
+       ("--enable-futility", Arg.Unit (fun () -> config.futility <- true), "Enable experimental futility pruning");
+       ("--fen", Arg.Set_string diagnostic_fen, "FEN for diagnostic perft/divide");
+diff --git a/test/test_genome.py b/test/test_genome.py
+new file mode 100644
+index 0000000..bfc1be5
+--- /dev/null
++++ b/test/test_genome.py
+@@ -0,0 +1,89 @@
++"""Engine-side UCI parameter file contract."""
++
++import hashlib
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++import chess.engine
++
++ENGINE = Path(__file__).resolve().parents[1] / "_build/default/engine/skua.exe"
++
++
++class GenomeTest(unittest.TestCase):
++    def setUp(self):
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.file = Path(tmp.name) / "weights file.txt"
++        self.data = subprocess.check_output([ENGINE, "--genome-default"])
++        self.file.write_bytes(self.data)
++
++    def send(self, data):
++        self.file.write_bytes(data)
++        return subprocess.run(
++            [ENGINE],
++            input=f"uci\nsetoption name GenomeFile value {self.file}\nisready\nquit\n",
++            text=True,
++            capture_output=True,
++            timeout=10,
++        )
++
++    def test_good_and_identity(self):
++        result = self.send(self.data)
++        self.assertEqual(result.returncode, 0)
++        self.assertIn(
++            "option name GenomeFile type string default <empty>", result.stdout
++        )
++        self.assertIn(
++            f"info string genome {len(self.data.splitlines())-1} {hashlib.md5(self.data).hexdigest()}",
++            result.stdout,
++        )
++
++    def test_strict(self):
++        lines = self.data.splitlines(keepends=True)
++        for data in [
++            b"",
++            b"bad\n" + b"".join(lines[1:]),
++            self.data + b"\n",
++            self.data + b"#comment\n",
++            self.data.replace(b"pawn\t", b"unknown\t", 1),
++            b"".join(lines[:-1]),
++            b"".join([lines[0], lines[1], lines[1], *lines[3:]]),
++            b"".join([lines[0], lines[2], lines[1], *lines[3:]]),
++            *[
++                self.data.replace(b"\t100\n", b"\t" + v + b"\n", 1)
++                for v in [b"2.0", b"1_0", b"0x64", b"1 ", b"999999999999999999999999"]
++            ],
++        ]:
++            r = self.send(data)
++            self.assertNotEqual(r.returncode, 0)
++            self.assertIn("info string genome error", r.stdout)
++            self.assertNotIn("readyok", r.stdout)
++
++    def test_change_and_reset(self):
++        b = chess.Board("7k/8/8/8/8/8/P7/K7 w - - 0 1")
++        with chess.engine.SimpleEngine.popen_uci(str(ENGINE), timeout=10) as e:
++
++            def score():
++                return (
++                    e.analyse(b, chess.engine.Limit(depth=1))["score"].white().score()
++                )
++
++            before = score()
++            self.file.write_bytes(self.data.replace(b"pawn\t100\n", b"pawn\t125\n"))
++            e.configure({"GenomeFile": str(self.file)})
++            self.assertEqual(score() - before, 25)
++            e.configure({"GenomeFile": "<empty>"})
++            self.assertEqual(score(), before)
++
++    def test_refuse_while_busy(self):
++        r = subprocess.run(
++            [ENGINE],
++            input=f"go infinite\nsetoption name GenomeFile value {self.file}\nquit\n",
++            text=True,
++            capture_output=True,
++            timeout=10,
++        )
++        self.assertNotEqual(r.returncode, 0)
++        self.assertIn("info string genome error busy", r.stdout)

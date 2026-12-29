@@ -1,0 +1,8 @@
+skua-genome 1
+pawn	100
+knight	320
+bishop	330
+rook	500
+queen	900
+mobility	2
+tempo	10
