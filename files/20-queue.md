@@ -1,5 +1,7 @@
 **Newest order: `files/24-matches-on-linux.md`. It goes first for both builders.**
 
+After that: `files/25-personalities.md`.
+
 # Current queue
 
 Kept by claude. This order replaces older messages and pasted prompts. Read it again after every finished item.
